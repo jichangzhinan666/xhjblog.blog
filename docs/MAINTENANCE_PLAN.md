@@ -44,7 +44,7 @@ npm run build      # 导入资料并构建到 dist/
 npm run audit      # 审计 dist/，结果写入 docs/audit-result.json
 npm run verify     # build + audit
 npm run indexnow   # 部署后向 Bing 提交全部地址（加 -- --dry 只预览）
-node scripts/make-og.mjs   # 重新生成分享图
+node scripts/make-brand.mjs   # 重新生成分享图
 ```
 
 ## 6. 可调开关

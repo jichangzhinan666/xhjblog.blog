@@ -137,7 +137,7 @@ const dup = (arr, key) => { const m = new Map(); arr.forEach((p) => { const k = 
   add('M1', 'Sitemap 覆盖全部可索引页且无多余地址', missing.length || extra.length || !sm ? 'FAIL' : 'PASS', `sitemap ${locs.length} 条，可索引页 ${indexable.length} 个，缺 ${missing.length}，多 ${extra.length}`, [...missing, ...extra]);
   const rb = existsSync(join(dist, 'robots.txt')) ? readFileSync(join(dist, 'robots.txt'), 'utf8') : '';
   add('M2', 'robots.txt 存在并声明 Sitemap', /Sitemap:\s*https:\/\/xhjblog\.blog\/sitemap\.xml/.test(rb) && !/Disallow:\s*\/\s*$/m.test(rb) ? 'PASS' : 'FAIL', rb.replace(/\s+/g, ' ').trim());
-  add('M3', 'RSS、favicon、og.png、404 存在', ['rss.xml', 'favicon.svg', 'og.png', '404.html'].every((f) => existsSync(join(dist, f))) ? 'PASS' : 'FAIL', ['rss.xml', 'favicon.svg', 'og.png', '404.html'].map((f) => `${f}:${existsSync(join(dist, f)) ? '有' : '无'}`).join(' '));
+  add('M3', 'RSS、favicon、og.png、404 存在', ['rss.xml', 'favicon.ico', 'logo-mark.png', 'og.png', '404.html'].every((f) => existsSync(join(dist, f))) ? 'PASS' : 'FAIL', ['rss.xml', 'favicon.ico', 'logo-mark.png', 'og.png', '404.html'].map((f) => `${f}:${existsSync(join(dist, f)) ? '有' : '无'}`).join(' '));
 }
 // 10 内容量
 {

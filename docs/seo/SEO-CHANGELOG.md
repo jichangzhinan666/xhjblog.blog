@@ -51,7 +51,7 @@
 
 **数据与脚本**
 - `scripts/import-brands.mjs`：年付价正则修复；新增派生字段（`yearlyMin` `hasYearlySmall` `hasUnlimitedPack` `cycles` `isZhuanxian` `lineTags` `unlimitedDevices` `ownClient` `nodeTotal` `advantage` `compat`）；多段列表的优势与适用人群抽取；去除内部审核标记；删除未使用且有异常的 `minMonthly`
-- `scripts/make-og.mjs`：新名称与配色
+- `scripts/make-brand.mjs`：新名称与配色
 - `scripts/audit.mjs`：未改逻辑（F1 的期望值沿用）
 
 **配置与库**

@@ -1,6 +1,6 @@
 {
  "summary": {
-  "ranAt": "2026-12-17T10:17:31.806Z",
+  "ranAt": "2026-12-17T10:24:27.619Z",
   "htmlPages": 115,
   "indexable": 114,
   "pass": 22,
@@ -134,7 +134,7 @@
    "id": "I1",
    "name": "图片带 alt",
    "status": "PASS",
-   "detail": "img 标签共 199 个，缺 alt 0 个",
+   "detail": "img 标签共 314 个，缺 alt 0 个",
    "evidence": []
   },
   {
@@ -155,7 +155,7 @@
    "id": "M3",
    "name": "RSS、favicon、og.png、404 存在",
    "status": "PASS",
-   "detail": "rss.xml:有 favicon.svg:有 og.png:有 404.html:有",
+   "detail": "rss.xml:有 favicon.ico:有 logo-mark.png:有 og.png:有 404.html:有",
    "evidence": []
   },
   {

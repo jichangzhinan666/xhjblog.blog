@@ -8,7 +8,7 @@
 npm run dev        # 本地开发
 npm run verify     # 导入资料 + 构建 + 审计（提交前必跑）
 npm run indexnow   # 部署后向 Bing 提交全部地址；加 -- --dry 只预览
-node scripts/make-og.mjs   # 重新生成分享图
+node scripts/make-brand.mjs   # 重新生成分享图
 ```
 
 ## 2. 资料库更新
