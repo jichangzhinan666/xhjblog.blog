@@ -68,8 +68,9 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
   <rect width="1200" height="630" fill="#150f33"/><rect width="1200" height="630" fill="url(#a)"/><rect width="1200" height="630" fill="url(#b)" opacity=".7"/>
   <text x="192" y="124" font-family="${font}" font-size="40" font-weight="700" fill="#fff">小火箭博客</text>
   <text x="192" y="162" font-family="${font}" font-size="22" fill="#b9aef0">xhjblog.blog · 非 Shadowrocket 官方</text>
-  <text x="80" y="310" font-family="${font}" font-size="70" font-weight="700" fill="#fff">2027 小火箭机场推荐</text>
-  <text x="80" y="392" font-family="${font}" font-size="36" fill="url(#t)">Shadowrocket 订阅、VPN 梯子与节点选购指南</text>
+  <text x="80" y="262" font-family="${font}" font-size="38" font-weight="700" letter-spacing="5" fill="url(#t)">2026-2027</text>
+  <text x="80" y="340" font-family="${font}" font-size="62" font-weight="700" fill="#fff">Shadowrocket 小火箭机场推荐</text>
+  <text x="80" y="408" font-family="${font}" font-size="32" fill="#d4ccf5">订阅、安装、下载及 VPN 梯子与优质节点选购指南</text>
   <rect x="80" y="470" width="1040" height="2" fill="#ffffff" opacity=".15"/>
   <text x="80" y="536" font-family="${font}" font-size="28" fill="#d4ccf5">34 家机场品牌库 · 订阅兼容性 · 配置教程与排障</text>
 </svg>`;

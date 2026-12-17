@@ -48,33 +48,46 @@ const symptoms = [
 ];
 ---
 <Base
-  title="2027小火箭机场推荐｜Shadowrocket订阅、VPN与梯子选购指南"
-  description="小火箭博客提供2027小火箭机场推荐、Shadowrocket订阅选购、小火箭VPN与梯子知识，整理主流机场套餐价格、节点线路、客户端兼容性、订阅配置及网络故障排查指南。"
+  title="2026-2027 Shadowrocket 小火箭机场推荐｜下载、安装与订阅指南"
+  description="2026-2027 Shadowrocket 小火箭机场推荐与客户端知识指南，提供正版下载、设备安装、订阅配置、小火箭VPN、梯子选购、机场套餐价格及节点线路比较，帮助读者了解适合自身需求的网络服务。"
   path="/"
   jsonld={clean([websiteLd(), personLd(), faqLd(faq)])}
 >
   <!-- 01 首屏 -->
   <section class="hero">
     <div class="wrap hero-in">
-      <div>
-        <span class="eyebrow">第三方资讯站 · 非 Shadowrocket 官方</span>
-        <h1>2027 小火箭机场推荐</h1>
-        <p class="hero-sub">Shadowrocket 订阅、VPN 梯子与优质节点选购指南</p>
-        <p class="hero-slogan">从客户端配置到机场服务，探索适合苹果设备的网络连接方案。</p>
+      <div class="hero-main">
+        <span class="eyebrow">SHADOWROCKET · 小火箭知识百科与机场选购指南</span>
+        <h1><span class="h1-year">2026-2027</span> <span class="h1-main"><span class="h1-en">Shadowrocket</span> <span class="h1-cn">小火箭机场推荐</span></span></h1>
+        <p class="hero-sub"><b>Shadowrocket</b> <b>订阅</b>、<b>安装</b>、<b>下载</b>及 <b>VPN</b> 梯子与优质节点选购指南</p>
+        <p class="hero-slogan">从正版客户端下载到机场订阅，探索更高效的网络连接体验。</p>
+        <div class="hero-body">
+          <p>深入探索 Shadowrocket 小火箭客户端生态，全面覆盖正版软件下载、设备安装教学、机场订阅配置、VPN 梯子选购及节点线路分析。</p>
+          <p>本站汇集主流机场品牌的套餐价格、代理协议、专线网络、节点分布及客户端兼容性资料，结合小火箭订阅政策、网络性能观察与多平台使用指南，为读者提供从客户端安装、机场选购到网络连接优化的一站式知识参考。</p>
+        </div>
+        <nav class="hero-tags" aria-label="首屏快捷入口">
+          <a href="/download/">Shadowrocket 正版下载</a>
+          <a href="/academy/">小火箭安装教学</a>
+          <a href="#tuijian">小火箭机场推荐</a>
+          <a href="/shadowrocket-dingyue/">Shadowrocket 订阅</a>
+          <a href="/xiaohuojian-vpn/">小火箭 VPN 梯子</a>
+        </nav>
         <div class="cta">
-          <a class="btn btn-p" href="/jichang/">探索小火箭机场</a>
-          <a class="btn btn-g" href="/academy/">查看小火箭使用指南</a>
+          <a class="btn btn-p" href="/jichang/">探索小火箭机场推荐</a>
+          <a class="btn btn-g" href="/download/">Shadowrocket 下载与安装</a>
         </div>
       </div>
-      <div class="pad" aria-label="选小火箭机场前的三项核对">
-        <div class="pad-h"><span>PRE-FLIGHT CHECK</span><span>3 项</span></div>
+      <div class="pad" aria-label="Shadowrocket 连接指南：四个知识引导">
+        <div class="pad-h"><span>SHADOWROCKET · CONNECTION GUIDE</span><span>4 项</span></div>
         <ol>
-          <li><b>订阅链接拿得到吗</b><span>资料库里 {total} 家都需要购买后联系客服获取，没有一家被确认可直接导入。</span></li>
-          <li><b>协议小火箭认不认</b><span>{listed} 家写明了协议，集中在 VLESS、Shadowsocks、Trojan、Hysteria2；其余 {total - listed} 家需向客服确认。</span></li>
-          <li><b>用不了时有没有退路</b><span>官方 iOS 客户端、最短付款周期和退款条件，决定了试错成本。</span></li>
+          <li><a href="/download/"><b>Shadowrocket 正版下载与安装</b><span>核对正版应用身份、商店地区、设备兼容性及可靠的软件获取渠道。</span></a></li>
+          <li><a href="/jianrong/"><b>小火箭订阅与机场兼容性</b><span>了解机场订阅提供方式、第三方导入政策及指定套餐申请条件。</span></a></li>
+          <li><a href="/xieyi/"><b>VPN 梯子与代理协议选择</b><span>深入了解 Shadowsocks、VLESS、Trojan 等协议及实际客户端兼容性。</span></a></li>
+          <li><a href="/blog/xiaohuojian-jichang-zenme-xuan/"><b>优质节点与机场选购指南</b><span>综合线路架构、套餐价格、节点延迟、设备支持及售后政策进行选择。</span></a></li>
         </ol>
       </div>
     </div>
+    <p class="wrap hero-note">第三方资讯站 · 非 Shadowrocket 官方 · 不提供安装包、账号或节点 · 机场资料含推广链接，推荐排序是站长的主观推荐，不是测速名次</p>
     <div class="stats">
       <div class="wrap">
         <dl>
@@ -251,6 +264,14 @@ const symptoms = [
             <p>{COMPAT[l].desc}</p>
           </div>
         ))}
+      </div>
+      <div class="callout" style="margin-top:1.2rem">
+        <p><strong>资料说明：选机场前先核对三件事</strong></p>
+        <ul>
+          <li><strong>订阅链接拿得到吗</strong>：资料库里 {total} 家都需要购买后联系客服获取，没有一家被确认可直接导入。</li>
+          <li><strong>协议小火箭认不认</strong>：{listed} 家写明了协议，集中在 VLESS、Shadowsocks、Trojan、Hysteria2；其余 {total - listed} 家需向客服确认。</li>
+          <li><strong>用不了时有没有退路</strong>：官方 iOS 客户端、最短付款周期和退款条件，决定了试错成本。</li>
+        </ul>
       </div>
       <p class="small muted" style="margin-top:1rem">分级依据是站长资料库与站长确认。本站没有对任何一家做过实际导入测试，所以不存在“本站实测兼容”的机场。</p>
     </div>

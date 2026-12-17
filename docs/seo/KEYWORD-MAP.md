@@ -12,6 +12,22 @@
 
 这组词意图高度相近，不拆成多个页面，避免自己和自己竞争。
 
+2026-12-17 首屏改版后，首页 Title 为“2026-2027 Shadowrocket 小火箭机场推荐｜下载、安装与订阅指南”，H1 为“2026-2027 Shadowrocket 小火箭机场推荐”。首页新增覆盖的词与承接页的分工：
+
+| 词 | 首页的角色 | 深入承接的页面 |
+|---|---|---|
+| 小火箭机场推荐、机场推荐小火箭、机场推荐 | 主攻 | 首页自身（`#tuijian`），`/jichang/` 为品牌库 |
+| Shadowrocket、Shadowrocket 小火箭、小火箭 | 品牌词，首页承接综合意图 | `/shadowrocket/`（客户端功能与全貌） |
+| Shadowrocket 下载 | 只在 Title 后半、首屏标签和按钮里出现，作为入口 | `/download/` |
+| Shadowrocket 安装 | 入口 | `/academy/`、`/download/iphone/` 等设备页 |
+| Shadowrocket 订阅 | 入口 | `/shadowrocket-dingyue/`、`/jianrong/` |
+| 小火箭VPN、小火箭梯子 | 入口 | `/xiaohuojian-vpn/`、`/xiaohuojian-tizi/` |
+
+内部竞争检查结果：
+
+- 首页 Title 的前半段仍是“小火箭机场推荐”，下载、安装、订阅只出现在后半段，各专题页的 Title 以各自的词开头，没有两页 Title 以同一个词开头。
+- 有一处需要留意：首页 H1 现在以“Shadowrocket 小火箭”开头，与 `/shadowrocket/` 的主词重合。两页意图不同（首页是机场推荐，`/shadowrocket/` 是客户端知识），首页用“Shadowrocket 客户端知识中心”作锚文本链接过去。上线后如果 Bing 对“Shadowrocket 小火箭”一词在两页之间来回切换，再考虑把 `/shadowrocket/` 的 Title 改成以“Shadowrocket 是什么”开头。
+
 ## 2. 独立专题页（各有独立搜索意图）
 
 | URL | 主关键词 | 意图 |

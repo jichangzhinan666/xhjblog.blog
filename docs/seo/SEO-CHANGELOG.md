@@ -136,3 +136,31 @@ Mac 支持的说法按 App Store 当前标注（macOS 10.15 或更高版本）�
 ### 没有做的事
 
 没有部署；没有提交 IndexNow；没有提供任何安装文件或第三方客户端下载地址；没有使用截图；没有使用 Course 结构化数据（原因见 `ACADEMY-CONTENT-PLAN.md`）。
+
+## 10. 2026-12-17 追加：首页首屏标题、内容与 SEO 参数
+
+只改了首页首屏和首页的 Title、描述；导航、背景、按钮样式、数据条、品牌卡片和其他模块没有动。
+
+| 位置 | 修改前 | 修改后 |
+|---|---|---|
+| Title | 2027小火箭机场推荐｜Shadowrocket订阅、VPN与梯子选购指南 | 2026-2027 Shadowrocket 小火箭机场推荐｜下载、安装与订阅指南（41 字符） |
+| Meta Description | 小火箭博客提供2027小火箭机场推荐、Shadowrocket订阅选购…… | 2026-2027 Shadowrocket 小火箭机场推荐与客户端知识指南，提供正版下载、设备安装、订阅配置……（100 字符，按指令原文） |
+| 顶部标识 | 第三方资讯站 · 非 Shadowrocket 官方 | SHADOWROCKET · 小火箭知识百科与机场选购指南 |
+| H1 | 2027 小火箭机场推荐 | 2026-2027 Shadowrocket 小火箭机场推荐（一个 H1，视觉上分两行） |
+| 副标题 | Shadowrocket 订阅、VPN 梯子与优质节点选购指南 | Shadowrocket 订阅、安装、下载及 VPN 梯子与优质节点选购指南 |
+| 宣传语 | 从客户端配置到机场服务，探索适合苹果设备的网络连接方案。 | 从正版客户端下载到机场订阅，探索更高效的网络连接体验。 |
+| 首屏正文 | 无 | 两段，按指令原文 |
+| 快捷标签 | 无 | 五个，分别指向 `/download/`、`/academy/`、`#tuijian`、`/shadowrocket-dingyue/`、`/xiaohuojian-vpn/` |
+| 按钮一 | 探索小火箭机场 → `/jichang/` | 探索小火箭机场推荐 → `/jichang/` |
+| 按钮二 | 查看小火箭使用指南 → `/academy/` | Shadowrocket 下载与安装 → `/download/` |
+| 右侧卡片 | PRE-FLIGHT CHECK，三项提示，不可点击 | SHADOWROCKET · CONNECTION GUIDE，四项引导，分别链接 `/download/`、`/jianrong/`、`/xieyi/`、`/blog/xiaohuojian-jichang-zenme-xuan/` |
+| 非官方说明 | 在首屏顶部标识里 | 移到首屏底部一行，并补上推广关系与排序性质；页面最顶部的通栏声明不变 |
+| 分享图 og.png | 2027 小火箭机场推荐 | 2026-2027 / Shadowrocket 小火箭机场推荐 |
+
+原右侧卡片里的三条资料（34 家都需购买后联系客服获取订阅、20 家写明协议及其余 14 家需确认、退路由官方客户端与付款周期决定）没有删除，移到首页“订阅兼容性的五个等级”模块下的“资料说明”框里，数字仍由资料库计算。
+
+“小火箭机场推荐”标签指向首页自己的推荐模块 `#tuijian`，因为首页就是这个词的承接页；第一个按钮指向品牌库 `/jichang/`。
+
+样式：H1 字号改为随宽度变化（桌面 2.5rem 封顶），Shadowrocket 与年份用蓝紫渐变字；窄屏下 H1 在“Shadowrocket”和“小火箭机场推荐”之间换行，不会断在词中间；480px 以下两个按钮各占一行。没有新增图片、字体或脚本。
+
+修改的文件：`src/pages/index.astro`、`src/styles/global.css`、`scripts/make-brand.mjs`、`public/og.png`、`docs/seo/KEYWORD-MAP.md`。

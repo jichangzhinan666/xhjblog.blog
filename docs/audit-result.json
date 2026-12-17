@@ -1,6 +1,6 @@
 {
  "summary": {
-  "ranAt": "2026-12-17T10:45:09.676Z",
+  "ranAt": "2026-12-17T10:48:27.614Z",
   "htmlPages": 123,
   "indexable": 122,
   "pass": 24,
@@ -162,7 +162,7 @@
    "id": "W1",
    "name": "可索引页正文汉字数 ≥ 400",
    "status": "PASS",
-   "detail": "偏薄 0 个；全站正文汉字约 251600",
+   "detail": "偏薄 0 个；全站正文汉字约 251961",
    "evidence": []
   },
   {
@@ -624,10 +624,10 @@
   },
   {
    "path": "/",
-   "title": "2027小火箭机场推荐｜Shadowrocket订阅、VPN与梯子选购指南",
-   "descLen": 85,
-   "h1": "2027 小火箭机场推荐",
-   "hans": 13277
+   "title": "2026-2027 Shadowrocket 小火箭机场推荐｜下载、安装与订阅指南",
+   "descLen": 100,
+   "h1": "2026-2027    Shadowrocket   小火箭机场推荐",
+   "hans": 13638
   },
   {
    "path": "/iphone-xiaohuojian/",
