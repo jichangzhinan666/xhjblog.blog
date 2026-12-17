@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { CATEGORIES, fmtDate, SITE } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('posts')).sort((a, b) => a.data.order - b.data.order);
+  return Object.keys(CATEGORIES).map((cat) => ({ params: { cat }, props: { list: all.filter((p) => p.data.category === cat) } }));
+}
+const { cat } = Astro.params as { cat: string };
+const { list } = Astro.props;
+const c = CATEGORIES[cat];
+const path = `/zhuanti/${cat}/`;
+const INTRO: Record<string, { title: string; description: string; h1: string; body: string[] }> = {
+  rumen: {
+    title: '小火箭入门｜是什么、怎么下载、官网与购买',
+    description: '小火箭入门专题：Shadowrocket 到底是什么、为什么国区 App Store 搜不到、怎么用非中国区 Apple ID 正规购买，以及搜索结果里那些“小火箭官网”“电脑版”是怎么回事。',
+    h1: '小火箭入门：从弄清它是什么开始',
+    body: ['第一次接触小火箭的人，最容易在三个地方走弯路：把它当成自带线路的加速器、在假官网上下载来路不明的安装包、为了省几块钱去用共享 Apple ID。这个专题把这三件事讲清楚。', '读完这里的文章，你应该能回答：小火箭是做什么的、它从哪里来、怎么合规地装上，以及它和机场各自负责什么。'],
+  },
+  dingyue: {
+    title: '小火箭订阅与配置｜导入、规则、全局路由',
+    description: '小火箭订阅与配置专题：订阅链接怎么添加和更新、配置文件的结构、规则怎么写、全局路由的配置/代理/直连/场景四种模式各在什么时候用。',
+    h1: '小火箭订阅与配置：把节点加进去，把流量分清楚',
+    body: ['装好小火箭之后的工作只有两件：把机场的订阅加进去，让该走代理的流量走代理。前者是订阅管理，后者是配置文件和规则。', '这个专题按操作顺序排列。只想尽快用上，看导入订阅那一篇就够；想弄明白“为什么这个网站没走代理”，再看配置文件和全局路由。'],
+  },
+  paizhang: {
+    title: '小火箭故障排查｜节点超时、连不上、订阅失败',
+    description: '小火箭故障排查专题：节点全部超时或全红、显示已连接却打不开网页、订阅更新失败或提示失效，按症状给出从易到难的排查顺序和每一步的判断依据。',
+    h1: '小火箭故障排查：按症状找原因',
+    body: ['小火箭的故障大致分三层：手机当前的网络、小火箭自己的设置、机场那一侧的订阅和节点。排查的原则是从离你最近、最容易验证的一层开始。', '每篇文章对应一种症状。如果不确定自己属于哪一种，先看故障症状索引。'],
+  },
+  xuangou: {
+    title: '小火箭机场选购｜订阅、协议、流量与续费',
+    description: '小火箭机场选购专题：以 Shadowrocket 用户的视角看机场该比什么，订阅怎么拿、协议怎么看、流量和倍率怎么算、续费续的到底是什么，以及小火箭与 Clash 的差别。',
+    h1: '小火箭机场选购：先确认能用，再比价格',
+    body: ['多数机场推荐文章比的是价格和节点数。对小火箭用户来说，这两项之前还有更要紧的：订阅链接给不给、协议和格式小火箭认不认。', '这个专题不推荐具体哪一家，只讲判断方法。具体品牌的资料在机场适配档案里。'],
+  },
+  anquan: {
+    title: '小火箭安全与避坑｜假官网、共享账号、免费订阅',
+    description: '小火箭安全与避坑专题：怎么识别冒充 Shadowrocket 官网的站点，共享 Apple ID 可能带来的锁机与隐私风险，免费订阅和订阅转换服务为什么要谨慎对待。',
+    h1: '小火箭安全与避坑：便宜和方便背后的代价',
+    body: ['围绕小火箭的搜索结果里，冒充官网的下载站、兜售共享账号的商城、每日更新的免费节点，占了很大比例。它们解决的是“省事”和“省钱”，带来的问题往往在之后才出现。', '这个专题不做道德评判，只把每种做法的机制和可能的后果摆出来。'],
+  },
+};
+const meta = INTRO[cat];
+const others = Object.entries(CATEGORIES).filter(([k]) => k !== cat);
+---
+<Base
+  title={meta.title}
+  description={meta.description}
+  path={path}
+  crumbs={[{ name: '博客', href: '/blog/' }, { name: c.name, href: path }]}
+  jsonld={[{ '@type': 'CollectionPage', name: meta.title, url: SITE.url + path, inLanguage: 'zh-CN', hasPart: list.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `${SITE.url}/blog/${p.id}/` })) }]}
+>
+  <div class="wrap page">
+    <header class="page-h">
+      <h1>{meta.h1}</h1>
+      {meta.body.map((t) => <p class="lead">{t}</p>)}
+    </header>
+    <h2>本专题的 {list.length} 篇文章</h2>
+    <p class="muted">{c.desc}文章按建议的阅读顺序排列，每篇开头都写明了它要解决的问题；已经清楚的部分可以直接跳过，文末的常见问题收录了与该主题相关的高频疑问。</p>
+    <div class="grid g2">
+      {list.map((p, i) => (
+        <div class="card link">
+          <div class="num">{String(i + 1).padStart(2, '0')} · 解决的问题：{p.data.intent}</div>
+          <h3><a href={`/blog/${p.id}/`}>{p.data.title}</a></h3>
+          <p>{p.data.description}</p>
+          <p class="meta">更新于 {fmtDate(p.data.updated)}</p>
+        </div>
+      ))}
+    </div>
+    <h2>读完之后</h2>
+    <p>博客文章解决的是“怎么理解”和“怎么操作”。涉及具体机场的订阅获取方式、协议与套餐资料，请到<a href="/jichang/">机场适配档案</a>查对应的档案页；想核对节点链接里的参数，可以使用<a href="/gongju/jiexi/">节点链接解析器</a>；每种协议在小火箭里的字段含义，见<a href="/xieyi/">协议手册</a>。这些页面里关于机场的内容都来自同一份资料库，资料日期和推广关系在<a href="/fangfa/">编辑方法与披露</a>中有说明。</p>
+    <h2>其他专题</h2>
+    <div class="filters">
+      {others.map(([k, o]) => <a class="chip" href={`/zhuanti/${k}/`}>{o.name}</a>)}
+      <a class="chip" href="/guzhang/">故障症状索引</a>
+      <a class="chip" href="/jichang/">机场适配档案</a>
+    </div>
+  </div>
+</Base>

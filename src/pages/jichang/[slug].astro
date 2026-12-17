@@ -1,0 +1,201 @@
+---
+import Base from '../../layouts/Base.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import { BRANDS, FEATURED, FIT, fitOf, subShort, yuan, or, PROTO_SLUG, SOURCE_DATE, AUDIT_DATE, hasIOS, askList, SITE, type Brand } from '../../lib/site';
+import { articleLd } from '../../lib/schema';
+import { testOf } from '../../data/tests';
+
+export function getStaticPaths() {
+  return BRANDS.map((b) => ({ params: { slug: b.slug }, props: { b } }));
+}
+const { b } = Astro.props as { b: Brand };
+const fit = fitOf(b);
+const path = `/jichang/${b.slug}/`;
+const protoText = b.protocols.length ? b.protocols.join('、') : null;
+
+const PROTO_NOTE: Record<string, string> = {
+  Shadowsocks: '在小火箭里对应 Shadowsocks 节点类型。订阅应带加密算法和密码；如果用的是 2022 系列算法，密码是一段 Base64 密钥，手动填写时不能改动任何字符。',
+  VLESS: '在小火箭里对应 VLESS 节点类型。常见组合是 VLESS + REALITY 或 VLESS + TLS；REALITY 节点需要公钥和 Short ID 随订阅一起下发，缺少任何一项都会表现为超时。',
+  Trojan: '在小火箭里对应 Trojan 节点类型，依赖 TLS。订阅里应带密码和 SNI（小火箭里叫 Peer 名称），SNI 不对会握手失败。',
+  Hysteria2: '在小火箭里对应 Hysteria2 节点类型，走 QUIC（UDP）。所在网络如果限制 UDP，这类节点会全部超时，换成同一机场的 TCP 类协议节点即可判断。',
+};
+
+const title = `${b.name}小火箭怎么用｜订阅获取、协议与套餐资料`;
+const desc = `${b.name}在 Shadowrocket（小火箭）上的使用档案：订阅${subShort(b)}，${protoText ? `资料所列协议为 ${protoText}` : '资料未收录节点协议'}${b.entry ? `，周期套餐月付 ¥${b.entry.monthly} 起（${b.entry.gbPerMonth} GB/月）` : ''}。资料日期 ${SOURCE_DATE}，以官网为准。`;
+
+const asks = askList(b);
+const sameProto = BRANDS.filter((x) => x.slug !== b.slug && x.protocols.length && x.protocols.some((p) => b.protocols.includes(p)));
+const related = (sameProto.length ? sameProto : BRANDS.filter((x) => x.slug !== b.slug && fitOf(x) === fit))
+  .sort((x, y) => Math.abs(x.rank - b.rank) - Math.abs(y.rank - b.rank)).slice(0, 4);
+const prev = BRANDS.find((x) => x.rank === b.rank - 1);
+const next = BRANDS.find((x) => x.rank === b.rank + 1);
+const tr = testOf(b.slug);
+const testKind = b.test ? (/品牌方/.test(b.test.label) ? '品牌方提供' : '站长记录') : null;
+---
+<Base
+  title={title}
+  description={desc}
+  path={path}
+  ogType="article"
+  crumbs={[{ name: '机场适配档案', href: '/jichang/' }, { name: b.name, href: path }]}
+  jsonld={[articleLd({ path, title, description: desc, published: SITE.built, modified: SITE.updated, type: 'Article' })]}
+  published={SITE.built}
+  modified={SITE.updated}
+>
+  <div class="wrap page">
+    <header class="page-h">
+      <h1>{b.name}小火箭使用档案：订阅获取、协议与套餐资料</h1>
+      <p class="lead">
+        {b.name}{b.enName ? `（${b.enName}）` : ''}{b.founded ? `，资料记录的成立时间为 ${b.founded}` : ''}。
+        从小火箭用户的角度看这家机场：订阅{subShort(b)}；{protoText ? `资料所列节点协议为 ${protoText}，小火箭均有对应的节点类型` : '资料没有收录节点协议，需要向客服确认'}。
+      </p>
+      <p class="byline"><span>{b.featured ? `站长推荐排序 第 ${b.rank} 位（共 ${FEATURED.length} 位）` : '收录资料 · 未列入推荐排序'}</span><span>资料原始日期 {SOURCE_DATE}</span><span>文本审计 {AUDIT_DATE}</span><span class={`tag tag-${fit}`}>{FIT[fit].label}</span></p>
+    </header>
+
+    <div class="cols">
+      <article class="prose">
+        <div class="callout warn">
+          <p><strong>资料状态：</strong>本页字段来自站长整理的资料库，是 {SOURCE_DATE} 的历史记录，没有重新向{b.name}核实。价格、优惠、订阅政策和退款规则以官网结算页与客服答复为准。</p>
+        </div>
+
+        <h2 id="fit">在小火箭上用{b.name}，先看这三项</h2>
+        <ul class="checks">
+          <li>
+            <b>订阅链接怎么拿 <span class={`tag tag-${fit === 'policy' ? 'policy' : b.subConfirmed ? 'listed' : 'n'}`}>{fit === 'policy' ? '资格待确认' : b.subConfirmed ? '站长已确认' : '需联系客服'}</span></b>
+            {b.subConfirmed ? `站长于 ${b.subConfirmed} 确认：${b.subGet}。` : `资料原文：${or(b.subGet)}。`}{b.usage ? `默认使用方式是“${b.usage}”。` : ''}
+            {fit === 'policy'
+              ? '资料库记录到的近期反馈是，这家机场对可申请订阅的套餐可能设有付款周期和金额门槛，具体条件以官方最新政策为准。只打算用小火箭的话，下单前务必先向客服确认你要买的那一档能否申请订阅。'
+              : '也就是说，买完套餐后小火箭里还不能直接用，要先向客服申请开通第三方客户端或索取订阅链接。'}
+          </li>
+          <li>
+            <b>节点协议 <span class={`tag tag-${b.protocols.length ? 'listed' : 'unlisted'}`}>{b.protocols.length ? '已列明' : '未收录'}</span></b>
+            {b.protocols.length
+              ? (<>资料所列协议：{b.protocolsRaw}。{b.protocols.map((p) => (<><br /><a href={`/xieyi/${PROTO_SLUG[p]}/`}><strong>{p}</strong></a>：{PROTO_NOTE[p]}</>))}</>)
+              : (<>资料库没有收录{b.name}的节点协议，只写了“{or(b.thirdParty)}”。开通订阅时请客服说明协议类型，对照<a href="/xieyi/">协议手册</a>确认小火箭里对应的节点类型。</>)}
+          </li>
+          <li>
+            <b>订阅用不了时的退路</b>
+            {b.systems.length ? (hasIOS(b) ? `资料列出的支持系统包含 iOS（${b.systems.join('、')}），订阅出问题时可以先改用资料所列的 iOS 客户端。` : `资料列出的支持系统为 ${b.systems.join('、')}，未包含 iOS。`) : '资料没有列出支持的系统，是否有官方 iOS 客户端需要确认。'}
+            退款：{or(b.support.refund)}。试用：{or(b.support.trial)}。
+          </li>
+        </ul>
+
+        <h2 id="ask">开通订阅前，建议向{b.name}客服确认的 {asks.length} 个问题</h2>
+        <p>这份清单是根据{b.name}资料里缺失或带条件的字段生成的，可以直接复制发给客服。</p>
+        <ol>
+          {asks.map((q) => <li>{q}</li>)}
+        </ol>
+
+        <h2 id="import">拿到{b.name}的订阅后，怎么加进小火箭</h2>
+        <ol class="steps">
+          <li>复制客服给的订阅链接。先别急着导入，可以把订阅内容或单条节点链接贴进<a href="/gongju/jiexi/">节点链接解析器</a>，看协议、端口和必要参数是否齐全。</li>
+          <li>打开小火箭，点右上角加号，类型选 Subscribe，把链接粘贴到 URL 一栏，备注填“{b.name}”方便区分，保存。</li>
+          <li>回到首页，等节点列表出现后做一次连通性测试。{b.protocols.includes('Hysteria2') ? '这家机场资料里有 Hysteria2，如果只有这类节点超时，多半是当前网络限制了 UDP。' : '如果全部超时，先看'}<a href="/blog/jiedian-quanbu-chaoshi/">节点全部超时的排查顺序</a>。</li>
+          <li>选一个节点，全局路由保持“配置”，打开顶部开关。第一次连接时系统会请求添加 VPN 配置，允许即可。</li>
+        </ol>
+        <p>完整图文步骤见<a href="/blog/daoru-dingyue/">小火箭怎么导入订阅链接</a>。</p>
+
+        <h2 id="plans">{b.name}套餐资料</h2>
+        {b.plans.map((g) => (
+          <>
+            <h3>{g.group}</h3>
+            {g.note && <p>{g.note}</p>}
+            {g.items.length > 0 && (g.items.every((i) => !i.detail)
+              ? <ul>{g.items.map((i) => <li>{i.name}</li>)}</ul>
+              : (
+                <div class="tbl"><table><thead><tr><th>名称</th><th>资料记录</th></tr></thead><tbody>
+                  {g.items.map((i) => <tr><td>{i.detail ? i.name : '说明'}</td><td>{i.detail || i.name}</td></tr>)}
+                </tbody></table></div>
+              ))}
+          </>
+        ))}
+        {b.trafficRules.length > 0 && (<><h3>流量规则</h3><ul>{b.trafficRules.map((r) => <li>{r}</li>)}</ul></>)}
+        <p class="small muted">以上为资料库历史标价，不含优惠码折扣。小火箭的订阅信息里通常能看到已用流量和到期时间，可用<a href="/gongju/liuliang/">订阅流量信息解读</a>换算。</p>
+
+        <h2 id="line">线路、设备与客服</h2>
+        <dl class="kv">
+          <dt>节点地区</dt><dd>{or(b.regions)}</dd>
+          <dt>各地区节点数</dt><dd>{or(b.nodeCounts)}</dd>
+          <dt>线路类型</dt><dd>{or(b.lineType)}</dd>
+          <dt>倍率</dt><dd>{or(b.multiplier)}</dd>
+          <dt>设备数</dt><dd>{or(b.devices)}</dd>
+          <dt>支持系统</dt><dd>{b.systems.length ? b.systems.join('、') : '未收录'}</dd>
+          <dt>第三方客户端</dt><dd>{or(b.thirdParty)}</dd>
+          <dt>客服渠道</dt><dd>{or(b.support.channel)}{b.support.hours ? `（${b.support.hours}）` : ''}</dd>
+          <dt>付款方式</dt><dd>{or(b.support.pay)}</dd>
+          <dt>退款</dt><dd>{or(b.support.refund)}</dd>
+          <dt>试用</dt><dd>{or(b.support.trial)}</dd>
+        </dl>
+
+        {SITE.showCoupons && b.coupon.code && (
+          <>
+            <h2 id="coupon">{b.name}优惠码（待结算页确认）</h2>
+            <dl class="kv">
+              <dt>优惠码</dt><dd><code>{b.coupon.code}</code></dd>
+              <dt>资料记录的折扣</dt><dd>{or(b.coupon.discount)}</dd>
+              <dt>适用套餐</dt><dd>{or(b.coupon.applies)}</dd>
+              <dt>不适用</dt><dd>{or(b.coupon.excludes)}</dd>
+              <dt>使用限制</dt><dd>{or(b.coupon.limit)}</dd>
+            </dl>
+            <p class="small muted">优惠码来自资料库 {SOURCE_DATE} 的记录，本站没有在结算页复核。是否有效、折扣多少，以你在结算页填入后显示的金额为准。</p>
+          </>
+        )}
+
+        <h2 id="test">测试记录</h2>
+        {tr ? (
+          <>
+            <p>站长提供了一张{b.name}的节点延迟测试图：北京时间 {tr.window}（{tr.windowLabel}），{tr.sample.nodes} 个节点里 {tr.sample.ok} 个有读数{tr.sample.timeout ? `、${tr.sample.timeout} 个超时（${tr.timeouts.join('、')}）` : '、没有超时'}，平均延迟 {tr.avg} ms，最低 {tr.min} ms，最高 {tr.max} ms。{tr.speedtest ? '另有一份四个节点的 Cloudflare 测速报告。' : ''}</p>
+            <div class="tbl"><table>
+              <thead><tr><th>地区</th><th>节点数</th><th>有读数</th><th>平均延迟</th><th>最低 / 最高</th></tr></thead>
+              <tbody>{tr.regions.map((r) => <tr><td>{r.name}</td><td>{r.nodes}</td><td>{r.ok}</td><td>{r.avg != null ? `${r.avg.toFixed(1)} ms` : '无读数'}</td><td>{r.min != null ? `${r.min} / ${r.max} ms` : '—'}</td></tr>)}</tbody>
+            </table></div>
+            <p><a class="btn btn-o" href={`/ceshi/${b.slug}/`}>查看{b.name}测速原图与逐项解读</a></p>
+            <p class="small muted">这是站长的测试记录，测试地点只标注为中国，未注明省市与运营商，未经第三方独立核验。读数是客户端显示的延迟，不是下载速度；单次样本只反映当时的情况，不能用来和其他机场比较快慢。</p>
+          </>
+        ) : b.test ? (
+          <>
+            <p>资料库附有一条{b.name}的历史测试记录，来源类型为<strong>{testKind}</strong>：{b.test.label.replace(/[【】]/g, ' ').trim()}。{b.test.conclusion ? `资料给出的结论是：${b.test.conclusion}` : ''}</p>
+            <p class="small muted">{testKind === '品牌方提供' ? '这是品牌方自己提供的测速，不是站长的测试，测试线路和条件由品牌方选择。' : '这是站长的文字记录，没有附图，未经第三方独立核验。'}单次样本只反映当时、当地的情况，不能用来和其他机场比较快慢，更不代表你在小火箭上的实际体验。有测速图的机场见<a href="/ceshi/">测速记录</a>。</p>
+          </>
+        ) : (
+          <p>资料库没有收录{b.name}的测试记录，站长也没有提供过它的测速图。因此本页不对它的速度和稳定性做任何描述，建议用最短周期套餐自己在晚高峰验证。读图方法见<a href="/blog/cesutu-zenme-kan/">机场测速图怎么看</a>。</p>
+        )}
+
+        <div class="callout aff">
+          <p><strong>前往{b.name}官网：</strong><a href={b.aff} rel="sponsored nofollow noopener" target="_blank">{new URL(b.aff).hostname}</a>（推广链接，通过它购买时站长可能获得佣金）。请只在官网注册和付款，价格与优惠以结算页为准。</p>
+        </div>
+
+        <AuthorCard />
+      </article>
+
+      <aside>
+        <div class="toc">
+          <p>{b.name}档案目录</p>
+          <ol>
+            <li><a href="#fit">小火箭适配三项</a></li>
+            <li><a href="#ask">开通前问客服</a></li>
+            <li><a href="#import">导入步骤</a></li>
+            <li><a href="#plans">套餐资料</a></li>
+            <li><a href="#line">线路、设备与客服</a></li>
+            {SITE.showCoupons && b.coupon.code && <li><a href="#coupon">优惠码</a></li>}
+            <li><a href="#test">测试记录</a></li>
+          </ol>
+        </div>
+        <div class="side-box">
+          <p><strong>{sameProto.length ? '资料所列协议相同的机场' : '同一适配状态的机场'}</strong></p>
+          <ul>
+            {related.map((r) => <li><a href={`/jichang/${r.slug}/`}>{r.name}</a> <span class="muted small">{r.protocols.join(' / ') || '协议未收录'}</span></li>)}
+          </ul>
+        </div>
+        <div class="side-box">
+          <p><strong>继续查看</strong></p>
+          <ul>
+            {prev && <li>上一份：<a href={`/jichang/${prev.slug}/`}>{prev.name}</a></li>}
+            {next && <li>下一份：<a href={`/jichang/${next.slug}/`}>{next.name}</a></li>}
+            <li><a href="/jichang/">返回全部 34 家</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>

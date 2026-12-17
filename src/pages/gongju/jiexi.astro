@@ -1,0 +1,243 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import { SITE } from '../../lib/site';
+import { faqLd, clean } from '../../lib/schema';
+
+const path = '/gongju/jiexi/';
+const faq = [
+  { q: '把节点链接粘贴到这里安全吗？', a: '解析完全在你的浏览器里进行，页面加载完成后不发出任何网络请求，可以断网使用来验证。密码和 UUID 默认只显示首尾各四位。即便如此，仍然建议不要在公共电脑上操作，用完关闭页面。' },
+  { q: '为什么我粘贴订阅地址没有结果？', a: '订阅地址是一个 https 链接，内容在服务器上，本工具不联网所以拿不到。请先在浏览器里打开订阅地址，把页面显示的那一长串字符全选复制，再粘贴到这里。' },
+  { q: '提示“缺少公钥”是什么意思？', a: 'VLESS + REALITY 节点需要服务端的公钥（链接里的 pbk 参数）才能握手。如果链接里没有，小火箭会导入成功但连接超时。这属于机场下发的参数不完整，把提示截图发给客服即可。' },
+  { q: '解析结果里的字段和小火箭里的名称对不上？', a: '链接里用的是各协议约定的英文参数名，小火箭界面用的是中文名。常见对应关系：sni 对应 Peer 名称，pbk 对应公钥，sid 对应 Short ID，flow 对应 XTLS，type 对应传输方式。详细对照见协议手册。' },
+];
+---
+<Base
+  title="节点链接解析器｜本地拆解 ss、vless、trojan 节点链接"
+  description="在浏览器本地把 ss://、vmess://、vless://、trojan://、hysteria2://、tuic:// 节点链接或订阅正文拆成可读字段，检查参数是否完整、小火箭能否识别。不联网、不上传。"
+  path={path}
+  crumbs={[{ name: '本地工具', href: '/gongju/' }, { name: '节点链接解析器', href: path }]}
+  jsonld={clean([{ '@type': 'WebApplication', name: '节点链接解析器', url: SITE.url + path, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: 'zh-CN', offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' } }, faqLd(faq)])}
+>
+  <div class="wrap page">
+    <header class="page-h">
+      <h1>节点链接解析器：看清机场给你的每个参数</h1>
+      <p class="lead">把节点链接或订阅正文粘贴进来，工具会在本地把它拆成协议、地址、端口和各项参数，并指出小火箭连接时可能缺什么。</p>
+    </header>
+
+    <div class="tool">
+      <label for="in">粘贴节点链接（每行一条）或订阅正文（Base64）</label>
+      <textarea id="in" spellcheck="false" autocomplete="off" placeholder="vless://xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx@example.com:443?security=reality&sni=www.example.org&pbk=...&sid=...&type=tcp&flow=xtls-rprx-vision#示例节点"></textarea>
+      <label class="opt"><input type="checkbox" id="show"> 显示完整密码 / UUID（默认只显示首尾四位）</label>
+      <div class="row">
+        <button class="btn btn-d" type="button" id="go">解析</button>
+        <button class="btn btn-o" type="button" id="demo">填入示例</button>
+        <button class="btn btn-o" type="button" id="clr">清空</button>
+        <span class="hint">本页不发出任何网络请求，可断网使用。</span>
+      </div>
+      <div class="out" id="out" aria-live="polite"></div>
+    </div>
+
+    <div class="prose">
+      <h2>它能看出什么</h2>
+      <ul>
+        <li><strong>协议和节点数量。</strong>订阅里一共多少条节点，各是什么协议，一眼确认和机场说的是否一致。</li>
+        <li><strong>必要参数是否齐全。</strong>例如 REALITY 节点有没有公钥和 SNI，Hysteria2 开了混淆却没带混淆密码。这类缺失会让节点“能导入、连不上”。</li>
+        <li><strong>过时或有风险的设置。</strong>例如 Shadowsocks 还在用流式加密、VMess 的额外 ID 不为 0、链接里标了允许不安全证书。</li>
+      </ul>
+      <h2>它看不出什么</h2>
+      <p>解析器只读文本，不会去连接节点。所以它不能告诉你节点通不通、快不快、有没有被限速。这些只能在小火箭里实际连接后判断，排查方法见<a href="/guzhang/">故障症状索引</a>。</p>
+      <h2>支持的格式</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>前缀</th><th>协议</th><th>解析程度</th></tr></thead>
+        <tbody>
+          <tr><td><code>ss://</code></td><td><a href="/xieyi/shadowsocks/">Shadowsocks</a></td><td>SIP002 与旧式整体 Base64 两种写法</td></tr>
+          <tr><td><code>vmess://</code></td><td><a href="/xieyi/vmess/">VMess</a></td><td>Base64 JSON 写法与小火箭自有写法</td></tr>
+          <tr><td><code>vless://</code></td><td><a href="/xieyi/vless-reality/">VLESS</a></td><td>含 TLS、REALITY、传输方式参数</td></tr>
+          <tr><td><code>trojan://</code></td><td><a href="/xieyi/trojan/">Trojan</a></td><td>含 SNI、传输方式参数</td></tr>
+          <tr><td><code>hysteria2://</code> <code>hy2://</code></td><td><a href="/xieyi/hysteria2/">Hysteria2</a></td><td>含混淆、端口跳跃参数</td></tr>
+          <tr><td><code>tuic://</code></td><td><a href="/xieyi/tuic/">TUIC</a></td><td>含拥塞控制、ALPN 参数</td></tr>
+          <tr><td><code>ssr://</code></td><td>ShadowsocksR</td><td>基础字段</td></tr>
+        </tbody>
+      </table></div>
+      <p>Clash 的 YAML 订阅不是节点链接列表，本工具不解析。如果机场只给了 Clash 订阅，先问客服有没有通用订阅。</p>
+      <Faq items={faq} />
+    </div>
+  </div>
+
+  <script is:inline>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var input = $('in'), out = $('out'), showBox = $('show');
+    var DEMO = [
+      'vless://a1b2c3d4-0000-4000-8000-123456789abc@hk1.example.com:443?encryption=none&security=reality&sni=www.example.org&fp=chrome&pbk=EXAMPLEPUBLICKEYEXAMPLEPUBLICKEYEXAMPLE0000&sid=6ba85179&type=tcp&flow=xtls-rprx-vision#%E7%A4%BA%E4%BE%8B-HK-REALITY',
+      'ss://YWVzLTI1Ni1nY206ZXhhbXBsZS1wYXNzd29yZA@jp1.example.com:8388#%E7%A4%BA%E4%BE%8B-JP-SS',
+      'trojan://example-password@sg1.example.com:443?sni=sg1.example.com#%E7%A4%BA%E4%BE%8B-SG-Trojan',
+      'hysteria2://example-auth@us1.example.com:8443?sni=us1.example.com&obfs=salamander&obfs-password=example-obfs-key#%E7%A4%BA%E4%BE%8B-US-HY2'
+    ].join('\n');
+
+    function b64d(s) {
+      s = String(s).replace(/-/g, '+').replace(/_/g, '/').replace(/\s+/g, '');
+      while (s.length % 4) s += '=';
+      try {
+        var bin = atob(s), bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder('utf-8').decode(bytes);
+      } catch (e) { return null; }
+    }
+    function dec(s) { try { return decodeURIComponent(s); } catch (e) { return s; } }
+    function mask(s) { if (!s) return '（空）'; if (showBox.checked) return s; return s.length <= 8 ? '••••' : s.slice(0, 4) + '…' + s.slice(-4); }
+    function hostPort(hp) {
+      var m = hp.match(/^\[([^\]]+)\]:(\d+)$/) || hp.match(/^(.+):(\d+)$/);
+      return m ? { host: m[1], port: m[2] } : { host: hp, port: '' };
+    }
+    function query(q) { var o = {}; (q || '').split('&').forEach(function (kv) { if (!kv) return; var i = kv.indexOf('='); var k = i < 0 ? kv : kv.slice(0, i); o[dec(k)] = i < 0 ? '' : dec(kv.slice(i + 1).replace(/\+/g, ' ')); }); return o; }
+    function splitUrl(rest) {
+      var name = '', q = {}, i = rest.indexOf('#');
+      if (i > -1) { name = dec(rest.slice(i + 1)); rest = rest.slice(0, i); }
+      i = rest.indexOf('?');
+      if (i > -1) { q = query(rest.slice(i + 1)); rest = rest.slice(0, i); }
+      rest = rest.replace(/\/+$/, '');
+      var at = rest.lastIndexOf('@'), user = at > -1 ? rest.slice(0, at) : '', hp = hostPort(at > -1 ? rest.slice(at + 1) : rest);
+      return { name: name, q: q, user: user, host: hp.host, port: hp.port, raw: rest };
+    }
+    var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+    var P = {
+      ss: function (rest) {
+        var u = splitUrl(rest), f = [], h = [], method = '', pass = '';
+        if (u.user) {
+          var ui = dec(u.user);
+          if (ui.indexOf(':') < 0) ui = b64d(u.user) || '';
+          var c = ui.indexOf(':'); method = ui.slice(0, c); pass = ui.slice(c + 1);
+        } else {
+          var d = b64d(u.raw) || '', at = d.lastIndexOf('@'), ui2 = d.slice(0, at), hp = hostPort(d.slice(at + 1)), c2 = ui2.indexOf(':');
+          method = ui2.slice(0, c2); pass = ui2.slice(c2 + 1); u.host = hp.host; u.port = hp.port;
+        }
+        if (!method || !u.host) return { err: '无法解出加密算法或地址，链接可能不完整' };
+        f.push(['算法', method], ['密码', mask(pass)]);
+        if (u.q.plugin) f.push(['插件', u.q.plugin]);
+        if (/^2022-/.test(method)) h.push('Shadowsocks 2022 算法：密码是一段 Base64 密钥，手动填写时不能增删字符。');
+        else if (!/gcm|poly1305/i.test(method)) h.push('该算法不是 AEAD 加密（如 aes-256-gcm、chacha20-ietf-poly1305），属于较旧的配置。');
+        return { proto: 'Shadowsocks', slug: 'shadowsocks', u: u, f: f, h: h };
+      },
+      ssr: function (rest) {
+        var d = b64d(rest.split('#')[0]); if (!d) return { err: 'Base64 解码失败' };
+        var main = d.split('/?')[0].split(':'), q = query(d.split('/?')[1] || '');
+        if (main.length < 6) return { err: '字段数量不对，链接可能不完整' };
+        var pass = b64d(main[5]) || '';
+        return { proto: 'ShadowsocksR', slug: null, u: { name: q.remarks ? (b64d(q.remarks) || '') : '', host: main.slice(0, main.length - 5).join(':'), port: main[main.length - 5] },
+          f: [['协议插件', main[main.length - 4]], ['算法', main[main.length - 3]], ['混淆', main[main.length - 2]], ['密码', mask(pass)]],
+          h: ['ShadowsocksR 已多年没有维护，如果机场同时提供其他协议，建议优先使用其他协议的节点。'] };
+      },
+      vmess: function (rest) {
+        var body = rest.split('#')[0], qi = body.indexOf('?'), q = qi > -1 ? query(body.slice(qi + 1)) : {}, d = b64d(qi > -1 ? body.slice(0, qi) : body);
+        if (!d) return { err: 'Base64 解码失败' };
+        var f = [], h = [], u = {};
+        if (d.trim().charAt(0) === '{') {
+          var j; try { j = JSON.parse(d); } catch (e) { return { err: 'JSON 内容无法解析' }; }
+          u = { name: j.ps || '', host: j.add || '', port: String(j.port || '') };
+          f.push(['UUID', mask(j.id || '')], ['额外 ID', String(j.aid == null ? '' : j.aid)], ['加密', j.scy || 'auto'], ['传输方式', j.net || 'tcp'], ['TLS', j.tls || '未启用']);
+          if (j.host) f.push(['伪装域名 Host', j.host]); if (j.path) f.push(['路径', j.path]); if (j.sni) f.push(['SNI', j.sni]);
+          if (Number(j.aid) > 0) h.push('额外 ID 不为 0，属于旧式 VMess（MD5 认证），新版服务端通常已不再支持。');
+          if (!j.tls && (j.net || 'tcp') === 'tcp') h.push('未启用 TLS 的 TCP 直连 VMess，流量特征明显。');
+          if (j.id && !UUID.test(j.id)) h.push('UUID 格式看起来不标准。');
+        } else {
+          var m = d.match(/^([^:]+):([^@]+)@(.+):(\d+)$/); if (!m) return { err: '解码后的内容不是已知的 VMess 写法' };
+          u = { name: q.remarks || q.remark || '', host: m[3], port: m[4] };
+          f.push(['UUID', mask(m[2])], ['加密', m[1]], ['传输方式', q.obfs || 'none'], ['TLS', q.tls === '1' ? '已启用' : '未启用']);
+          if (q.peer) f.push(['Peer 名称', q.peer]); if (q.path) f.push(['路径', q.path]); if (q.obfsParam) f.push(['伪装域名 Host', q.obfsParam]);
+          h.push('这是小火箭自有的 VMess 链接写法，其他客户端可能无法识别。');
+        }
+        return { proto: 'VMess', slug: 'vmess', u: u, f: f, h: h };
+      },
+      vless: function (rest) {
+        var u = splitUrl(rest), q = u.q, f = [], h = [], sec = q.security || 'none', type = q.type || 'tcp', id = dec(u.user);
+        f.push(['UUID', mask(id)], ['传输方式', type], ['安全层', sec]);
+        if (q.flow) f.push(['XTLS 流控', q.flow]);
+        if (q.sni || q.peer) f.push(['SNI / Peer 名称', q.sni || q.peer]);
+        if (q.fp) f.push(['指纹', q.fp]);
+        if (q.pbk) f.push(['公钥', mask(q.pbk)]);
+        if (q.sid != null && sec === 'reality') f.push(['Short ID', q.sid || '（空）']);
+        if (q.host) f.push(['伪装域名 Host', q.host]); if (q.path) f.push(['路径', q.path]); if (q.serviceName) f.push(['gRPC 服务名', q.serviceName]);
+        if (!UUID.test(id)) h.push('UUID 格式看起来不标准，请核对是否复制完整。');
+        if (sec === 'reality') {
+          if (!q.pbk) h.push('REALITY 节点缺少公钥（pbk）。没有公钥无法握手，导入后会超时，需要机场补全。');
+          if (!(q.sni || q.peer)) h.push('REALITY 节点缺少 SNI。');
+          if (q.sid == null) h.push('链接里没有 Short ID（sid）。部分服务端允许留空，如果连不上可向客服确认。');
+        } else if (sec === 'none') h.push('未启用 TLS 或 REALITY。裸 VLESS 不加密，不建议使用。');
+        if (q.flow && type !== 'tcp') h.push('XTLS 流控一般只用于 TCP 传输，当前传输方式是 ' + type + '，请核对。');
+        return { proto: sec === 'reality' ? 'VLESS + REALITY' : 'VLESS', slug: 'vless-reality', u: u, f: f, h: h };
+      },
+      trojan: function (rest) {
+        var u = splitUrl(rest), q = u.q, f = [], h = [];
+        f.push(['密码', mask(dec(u.user))], ['SNI / Peer 名称', q.sni || q.peer || '（未指定，默认用地址）'], ['传输方式', q.type || 'tcp']);
+        if (q.host) f.push(['伪装域名 Host', q.host]); if (q.path) f.push(['路径', q.path]);
+        if (!u.user) h.push('缺少密码。');
+        if (q.allowInsecure === '1' || q.insecure === '1') h.push('链接标记了允许不安全证书，客户端不会校验服务器证书。');
+        if (q.security === 'none') h.push('security=none：Trojan 依赖 TLS，关闭后不再安全。');
+        return { proto: 'Trojan', slug: 'trojan', u: u, f: f, h: h };
+      },
+      hysteria2: function (rest) {
+        var u = splitUrl(rest), q = u.q, f = [], h = [];
+        f.push(['认证密码', mask(dec(u.user))], ['SNI / Peer 名称', q.sni || q.peer || '（未指定）']);
+        if (q.obfs) f.push(['混淆', q.obfs], ['混淆密码', q['obfs-password'] ? mask(q['obfs-password']) : '（缺失）']);
+        if (q.mport) f.push(['端口跳跃', q.mport]);
+        if (q.obfs && !q['obfs-password']) h.push('启用了混淆但没有混淆密码（obfs-password），节点无法连接。');
+        if (q.insecure === '1') h.push('链接标记了允许不安全证书。');
+        h.push('Hysteria2 基于 QUIC，走 UDP。当前网络限制 UDP 时会表现为超时，与节点好坏无关。');
+        return { proto: 'Hysteria2', slug: 'hysteria2', u: u, f: f, h: h };
+      },
+      tuic: function (rest) {
+        var u = splitUrl(rest), q = u.q, ui = dec(u.user), c = ui.indexOf(':'), f = [], h = [];
+        f.push(['UUID', mask(c > -1 ? ui.slice(0, c) : ui)], ['密码', mask(c > -1 ? ui.slice(c + 1) : '')], ['拥塞控制', q.congestion_control || '（未指定）'], ['ALPN', q.alpn || '（未指定）'], ['SNI / Peer 名称', q.sni || '（未指定）']);
+        if (c < 0) h.push('没有解析到密码，TUIC v5 需要 UUID 和密码两项。');
+        h.push('TUIC 基于 QUIC，走 UDP。当前网络限制 UDP 时会表现为超时。');
+        return { proto: 'TUIC', slug: 'tuic', u: u, f: f, h: h };
+      }
+    };
+    P.hy2 = P.hysteria2;
+
+    function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+    function render(r, raw) {
+      var box = el('div', null, 'node');
+      if (r.err) { box.appendChild(el('h4', '无法解析')); box.appendChild(el('p', r.err + '：' + raw.slice(0, 40) + '…', 'err')); return box; }
+      var h4 = el('h4'); h4.appendChild(el('span', r.u.name || '（无备注名）'));
+      if (r.slug) { var a = el('a', r.proto, 'tag tag-p'); a.href = '/xieyi/' + r.slug + '/'; h4.appendChild(a); } else h4.appendChild(el('span', r.proto, 'tag tag-n'));
+      box.appendChild(h4);
+      var dl = el('dl');
+      [['地址', r.u.host || '（空）'], ['端口', r.u.port || '（空）']].concat(r.f).forEach(function (kv) { dl.appendChild(el('dt', kv[0])); dl.appendChild(el('dd', kv[1])); });
+      box.appendChild(dl);
+      if (!r.u.port) r.h.unshift('没有解析到端口。');
+      if (r.h.length) { var ul = el('ul'); r.h.forEach(function (t) { ul.appendChild(el('li', t)); }); box.appendChild(ul); }
+      return box;
+    }
+    function run() {
+      out.textContent = '';
+      var text = input.value.trim();
+      if (!text) { out.appendChild(el('p', '请先粘贴内容。', 'err')); return; }
+      if (/^https?:\/\/\S+$/i.test(text)) { out.appendChild(el('p', '这看起来是订阅地址本身。本工具不联网，不会也无法请求它。请在浏览器里打开这个地址，把页面显示的内容整段复制后再粘贴进来。', 'err')); return; }
+      if (/^\s*(proxies|proxy-groups|mixed-port|port)\s*:/m.test(text)) { out.appendChild(el('p', '这是 Clash 的 YAML 配置，不是节点链接列表，本工具不解析。小火箭需要通用订阅，请向机场客服索取。', 'err')); return; }
+      if (text.indexOf('://') < 0) { var d = b64d(text); if (d && d.indexOf('://') > -1) text = d; else { out.appendChild(el('p', '没有识别到节点链接，Base64 解码后也不是节点列表。请确认粘贴的是订阅正文或以 ss://、vless:// 等开头的链接。', 'err')); return; } }
+      var lines = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 300), stat = {}, frag = document.createDocumentFragment(), info = [];
+      lines.forEach(function (line) {
+        if (/^(STATUS|REMARKS)=/i.test(line)) { info.push(line); return; }
+        var m = line.match(/^([a-z0-9]+):\/\/(.*)$/i); if (!m) { frag.appendChild(render({ err: '不是节点链接' }, line)); return; }
+        var s = m[1].toLowerCase(), r;
+        if (s === 'http' || s === 'https') r = { err: '这是一个网址（可能是订阅地址），不是节点链接' };
+        else if (P[s]) { try { r = P[s](m[2]); } catch (e) { r = { err: '解析出错' }; } }
+        else r = { proto: s, slug: null, u: splitUrl(m[2]), f: [], h: ['已识别到前缀 ' + s + '://，本工具不展开这种类型的字段。'] };
+        var key = r.err ? '无法解析' : r.proto; stat[key] = (stat[key] || 0) + 1;
+        frag.appendChild(render(r, line));
+      });
+      var sum = Object.keys(stat).map(function (k) { return k + ' ' + stat[k] + ' 条'; }).join('，');
+      out.appendChild(el('p', '共识别 ' + lines.length + ' 行：' + (sum || '无节点') + '。' + (info.length ? ' 另有订阅附带信息：' + info.join('；') : '')));
+      out.appendChild(frag);
+    }
+    $('go').addEventListener('click', run);
+    $('demo').addEventListener('click', function () { input.value = DEMO; run(); });
+    $('clr').addEventListener('click', function () { input.value = ''; out.textContent = ''; input.focus(); });
+    showBox.addEventListener('change', function () { if (out.childNodes.length) run(); });
+  })();
+  </script>
+</Base>

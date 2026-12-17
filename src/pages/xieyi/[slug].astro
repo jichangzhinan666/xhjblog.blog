@@ -1,0 +1,75 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import { BRANDS, fmtDate, SOURCE_DATE } from '../../lib/site';
+import { articleLd, faqLd, clean } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const all = await getCollection('protocols');
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+}
+const { entry, all } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+const path = `/xieyi/${entry.id}/`;
+const brands = d.dataName ? BRANDS.filter((b) => b.protocols.includes(d.dataName!)) : [];
+const others = all.filter((p) => p.id !== entry.id).sort((a, b) => a.data.order - b.data.order);
+const mod = fmtDate(d.updated);
+---
+<Base
+  title={d.title}
+  description={d.description}
+  path={path}
+  ogType="article"
+  crumbs={[{ name: '协议手册', href: '/xieyi/' }, { name: d.name, href: path }]}
+  jsonld={clean([articleLd({ path, title: d.title, description: d.description, published: mod, modified: mod, type: 'TechArticle' }), faqLd(d.faq)])}
+  published={mod}
+  modified={mod}
+>
+  <div class="wrap page">
+    <header class="page-h">
+      <h1>{d.title}</h1>
+      <p class="lead">{d.description}</p>
+      <p class="byline"><span>链接前缀 {d.scheme}</span><span>更新于 {mod}</span><span>作者 孟子南</span></p>
+    </header>
+    <div class="cols">
+      <article class="prose">
+        <Content />
+
+        <h2 id="brands">资料库中列出 {d.name} 的机场</h2>
+        {brands.length ? (
+          <>
+            <p>下面 {brands.length} 家机场的资料写明使用 {d.dataName}（资料原始日期 {SOURCE_DATE}，按站长推荐排序排列，未列入推荐排序的排在后面）。订阅都需要联系客服获取，详情见各自的档案页。</p>
+            <div class="tbl"><table><thead><tr><th>机场</th><th>资料所列协议</th><th>线路类型</th><th>周期套餐月付起</th></tr></thead><tbody>
+              {brands.map((b) => (<tr><td><a href={`/jichang/${b.slug}/`}>{b.name}</a></td><td>{b.protocolsRaw}</td><td>{b.lineType ?? '未收录'}</td><td class="nowrap">{b.entry ? `¥${b.entry.monthly} · ${b.entry.gbPerMonth} GB/月` : '未收录'}</td></tr>))}
+            </tbody></table></div>
+          </>
+        ) : (
+          <p>资料库 34 家机场里，写明协议的 {BRANDS.filter((b) => b.protocols.length).length} 家都没有列出 {d.name}。这不代表没有机场在用，只是本站手头的资料没有记录。如果你的机场提供 {d.name} 节点，上面的字段说明同样适用。</p>
+        )}
+
+        <Faq items={d.faq} />
+        <AuthorCard />
+      </article>
+      <aside>
+        <div class="toc">
+          <p>本页目录</p>
+          <ol>
+            {headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+            <li><a href="#brands">列出该协议的机场</a></li>
+          </ol>
+        </div>
+        <div class="side-box">
+          <p><strong>其他协议</strong></p>
+          <ul>{others.map((o) => <li><a href={`/xieyi/${o.id}/`}>{o.data.name}</a></li>)}</ul>
+        </div>
+        <div class="side-box">
+          <p><strong>配套工具</strong></p>
+          <ul><li><a href="/gongju/jiexi/">节点链接解析器</a></li></ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>

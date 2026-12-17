@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+import { personLd } from '../lib/schema';
+---
+<Base
+  title="关于作者孟子南与这个小火箭博客"
+  description="小火箭机场（xhjblog.blog）的作者孟子南：网络连接技术研究爱好者，长期观察机场与 VPN 行业的变化。这里说明作者的关注领域、写作原则，以及这个站为什么只做 Shadowrocket 手册而不做排行榜。"
+  path="/about/"
+  ogType="website"
+  crumbs={[{ name: '关于', href: '/about/' }]}
+  jsonld={[{ '@type': 'AboutPage', url: SITE.url + '/about/', name: '关于作者孟子南', mainEntity: { '@id': SITE.url + '/about/#author' } }, personLd()]}
+>
+  <div class="wrap page">
+    <header class="page-h">
+      <h1>关于作者孟子南，和这个小火箭博客</h1>
+      <p class="lead">网络连接技术研究爱好者 · 机场与 VPN 长期观察者 · 网络资讯分享者</p>
+    </header>
+    <div class="cols">
+      <article class="prose">
+        <blockquote><p>网络环境始终在变化，机场品牌也在不断更替，但对网络知识的探索、对真实体验的重视，以及对有价值资讯的分享，是我持续创作的初衷。</p></blockquote>
+
+        <h2 id="who">我是谁</h2>
+        <p>我是孟子南，一名长期关注网络连接技术、机场服务、VPN、网络代理工具及各类梯子服务的研究爱好者与观察者。</p>
+        <p>多年来，我见证了机场行业的起起落落，也观察到不同机场品牌从兴起、发展、技术升级到运营调整，甚至退出市场的全过程。</p>
+
+        <h2 id="focus">我关注什么</h2>
+        <ul>
+          <li><strong>机场服务：</strong>品牌发展历程、运营表现与长期稳定性。</li>
+          <li><strong>VPN 与网络代理工具：</strong>不同工具之间的差异与适用场景。</li>
+          <li><strong>节点与线路：</strong>线路质量、速度表现与可用性。</li>
+          <li><strong>客户端生态：</strong>各平台客户端的使用体验与配置。</li>
+          <li><strong>行业动态：</strong>品牌兴起、技术升级、运营调整与退出市场。</li>
+        </ul>
+
+        <h2 id="view">我的观点</h2>
+        <p>在长期接触与使用不同网络工具的过程中，我逐渐认识到：一款优质的机场或 VPN 服务，并不只是拥有较低的价格、丰富的节点或出色的速度表现，更重要的是它的长期稳定性、技术服务能力、运营持续性和用户使用体验。</p>
+        <p>我并不追求将某一个品牌定义为“最好的机场”，而是更关注每个品牌背后的服务价值、运营表现、使用体验以及潜在风险，鼓励读者根据自身需求，找到真正适合自己的网络服务。</p>
+
+        <h2 id="why">为什么单独做一个小火箭的站</h2>
+        <p>客户端生态是我关注的领域之一，而 Shadowrocket 是 iOS 上用得最广的那一个。围绕它的中文内容有两个长期存在的问题。</p>
+        <p>一是信息源混乱。搜索“小火箭”，排在前面的常常是自称官网的下载站、兜售共享账号的商城，新手很难分辨哪些说法靠得住。</p>
+        <p>二是机场推荐和客户端教程各说各话。推荐文章比价格和节点数，教程文章讲怎么点按钮，中间缺了一环：一家机场的订阅，到底能不能在小火箭上顺利用起来，下单之前该确认什么。</p>
+        <p>这个站想补的就是这一环。所以它的结构是：<a href="/jichang/">机场适配档案</a>只整理订阅获取方式、协议这些和小火箭直接相关的字段；<a href="/xieyi/">协议手册</a>解释每种节点类型的字段；<a href="/guzhang/">故障症状索引</a>和<a href="/blog/">博客</a>处理导入之后遇到的问题。</p>
+
+        <h2 id="limit">这个站的边界</h2>
+        <ul>
+          <li>这里<strong>不是 Shadowrocket 的官方网站</strong>，和开发者没有任何关系，也不提供安装包、账号或节点。</li>
+          <li>机场档案里的字段来自站长整理的资料库，<strong>不是我对 34 家机场逐一购买测试的结果</strong>。资料里没有的，页面上写“未收录”，不会替它补上。<a href="/ceshi/">测速记录</a>里的图由站长提供，我做的是把图上的数字整理和解读出来。</li>
+          <li>机场档案里的<strong>推荐排序是站长的主观推荐</strong>，不是测速名次。站内没有评分，也没有“最快”“最稳”这样的结论，因为没有可比的测试数据。</li>
+          <li>档案包含推广链接，这一点在<a href="/fangfa/">编辑方法与披露</a>里有完整说明。</li>
+        </ul>
+
+        <p>我是孟子南，一名持续研究网络连接工具、记录机场行业变化，并乐于分享个人使用经验的网络观察者。</p>
+      </article>
+      <aside>
+        <div class="toc">
+          <p>本页目录</p>
+          <ol>
+            <li><a href="#who">我是谁</a></li>
+            <li><a href="#focus">我关注什么</a></li>
+            <li><a href="#view">我的观点</a></li>
+            <li><a href="#why">为什么做这个站</a></li>
+            <li><a href="#limit">这个站的边界</a></li>
+          </ol>
+        </div>
+        <div class="side-box">
+          <p><strong>相关页面</strong></p>
+          <ul>
+            <li><a href="/fangfa/">编辑方法与披露</a></li>
+            <li><a href="/privacy/">隐私政策</a></li>
+            <li><a href="/terms/">服务条款</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>

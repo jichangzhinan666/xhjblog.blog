@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import { SITE } from '../../lib/site';
+import { faqLd, clean } from '../../lib/schema';
+
+const path = '/gongju/liuliang/';
+const faq = [
+  { q: '这串信息从哪里来？', a: '多数机场面板在返回订阅内容时，会在响应头里附带一行 subscription-userinfo，里面有上传量、下载量、总流量和到期时间。小火箭读到它之后，会在订阅名称下方显示已用流量和到期日。' },
+  { q: '为什么我的订阅没有这行信息？', a: '不是所有机场都会返回。有的面板只对特定客户端标识才返回，有的把流量信息写成订阅里的两条假节点，还有的只在官方客户端里展示。没有这行信息不影响订阅使用，流量以机场用户中心为准。' },
+  { q: '算出来的已用流量和机场后台不一样？', a: '常见原因有两个。一是倍率：机场按节点倍率折算后计入，后台数字已经乘过倍率。二是统计延迟：面板的流量统计通常有几分钟到几十分钟的滞后。' },
+  { q: '流量单位是 1000 进制还是 1024 进制？', a: '机场面板普遍按 1024 进制计算，也就是 1 GB 等于 1024 的三次方字节，本工具采用同样的算法。' },
+];
+---
+<Base
+  title="订阅流量信息解读｜换算已用流量、到期日与每日额度"
+  description="把订阅响应头 subscription-userinfo 里的 upload、download、total、expire 粘贴进来，在浏览器本地换算出已用流量、剩余流量、使用比例、到期日期，以及按剩余天数平摊的每日可用额度。"
+  path={path}
+  crumbs={[{ name: '本地工具', href: '/gongju/' }, { name: '订阅流量信息解读', href: path }]}
+  jsonld={clean([{ '@type': 'WebApplication', name: '订阅流量信息解读', url: SITE.url + path, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: 'zh-CN', offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' } }, faqLd(faq)])}
+>
+  <div class="wrap page">
+    <header class="page-h">
+      <h1>订阅流量信息解读：这个月还剩多少，每天能用多少</h1>
+      <p class="lead">订阅返回的流量信息是以字节和时间戳表示的，不好直接读。粘贴进来换算成 GB 和日期，顺便算一下按剩余天数平摊每天能用多少。</p>
+    </header>
+
+    <div class="tool">
+      <label for="ui">粘贴 subscription-userinfo 的内容</label>
+      <input type="text" id="ui" spellcheck="false" autocomplete="off" placeholder="upload=1234567890; download=98765432100; total=161061273600; expire=1798761600">
+      <div class="row">
+        <button class="btn btn-d" type="button" id="calc">换算</button>
+        <button class="btn btn-o" type="button" id="demo">填入示例</button>
+        <span class="hint">只在本页运算，不上传。</span>
+      </div>
+      <div class="out" id="out" aria-live="polite"></div>
+    </div>
+
+    <div class="prose">
+      <h2>四个字段的含义</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>字段</th><th>含义</th><th>单位</th></tr></thead>
+        <tbody>
+          <tr><td><code>upload</code></td><td>本周期已上传的流量</td><td>字节</td></tr>
+          <tr><td><code>download</code></td><td>本周期已下载的流量</td><td>字节</td></tr>
+          <tr><td><code>total</code></td><td>本周期的流量总额</td><td>字节</td></tr>
+          <tr><td><code>expire</code></td><td>套餐到期时间</td><td>Unix 时间戳（秒）</td></tr>
+        </tbody>
+      </table></div>
+      <p>已用流量是 <code>upload</code> 与 <code>download</code> 之和。上传也计入，这一点常被忽略：视频通话、直播推流、云盘备份都是上传大户。</p>
+      <h2>怎么看到这行信息</h2>
+      <p>最省事的办法是不看原始数据：在小火箭里添加订阅后，订阅名称下面一般就会显示已用流量、总流量和到期日，这些就是小火箭从这行信息里读出来的。</p>
+      <p>如果想看原始内容，可以在电脑终端执行下面的命令（把地址换成你自己的订阅链接），在输出里找 <code>subscription-userinfo</code> 开头的那一行：</p>
+      <pre><code>curl -sI "https://example.com/你的订阅地址"</code></pre>
+      <p>注意订阅地址本身等同于账号凭证，不要贴到任何网站上，也不要发给别人。</p>
+      <h2>每日额度怎么用</h2>
+      <p>工具给出的“每日可用额度”是把剩余流量平摊到剩余天数上，用来对照自己最近的用量。如果这个数字明显低于你平时一天的消耗，说明月底前会用完，可以提前考虑重置包或者调整使用习惯。流量和倍率的更多细节见<a href="/blog/xufei-he-liuliang/">续费、流量与倍率</a>。</p>
+      <Faq items={faq} />
+    </div>
+  </div>
+
+  <script is:inline>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); }, out = $('out');
+    var G = 1073741824;
+    function gb(n) { return (n / G).toFixed(2) + ' GB'; }
+    function row(dl, k, v) { var dt = document.createElement('dt'); dt.textContent = k; var dd = document.createElement('dd'); dd.textContent = v; dl.appendChild(dt); dl.appendChild(dd); }
+    function calc() {
+      out.textContent = '';
+      var s = $('ui').value.replace(/^subscription-userinfo\s*:\s*/i, ''), o = {};
+      s.split(/[;,\s]+/).forEach(function (kv) { var m = kv.match(/^(upload|download|total|expire)=(\d+)$/i); if (m) o[m[1].toLowerCase()] = Number(m[2]); });
+      if (o.total == null && o.upload == null && o.download == null) { var p = document.createElement('p'); p.className = 'err'; p.textContent = '没有识别到 upload、download、total 字段。请粘贴形如 upload=…; download=…; total=…; expire=… 的内容。'; out.appendChild(p); return; }
+      var used = (o.upload || 0) + (o.download || 0), box = document.createElement('div'), dl = document.createElement('dl');
+      box.className = 'node';
+      row(dl, '已上传', gb(o.upload || 0)); row(dl, '已下载', gb(o.download || 0)); row(dl, '已用合计', gb(used));
+      if (o.total) { var left = Math.max(0, o.total - used); row(dl, '流量总额', gb(o.total)); row(dl, '剩余流量', gb(left)); row(dl, '已用比例', (used / o.total * 100).toFixed(1) + '%'); }
+      if (o.expire) {
+        var d = new Date(o.expire * 1000), days = (o.expire * 1000 - Date.now()) / 86400000;
+        row(dl, '到期时间', d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) + '（按本机时区）');
+        row(dl, '剩余天数', days > 0 ? days.toFixed(1) + ' 天' : '已到期');
+        if (o.total && days > 0) row(dl, '每日可用额度', gb(Math.max(0, o.total - used) / days) + '（剩余流量 ÷ 剩余天数）');
+      } else row(dl, '到期时间', '未返回（可能是不限时流量包，或面板未提供）');
+      box.appendChild(dl); out.appendChild(box);
+      if (o.expire && o.total) { var n = document.createElement('p'); n.className = 'hint'; n.textContent = '提示：到期时间是套餐到期日，不一定是流量重置日。按月重置的套餐，每日额度应按距离下次重置的天数来估。'; out.appendChild(n); }
+    }
+    $('calc').addEventListener('click', calc);
+    $('ui').addEventListener('keydown', function (e) { if (e.key === 'Enter') calc(); });
+    $('demo').addEventListener('click', function () { var exp = Math.floor(Date.now() / 1000) + 18 * 86400; $('ui').value = 'upload=3221225472; download=64424509440; total=128849018880; expire=' + exp; calc(); });
+  })();
+  </script>
+</Base>

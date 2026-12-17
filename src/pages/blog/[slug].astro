@@ -1,0 +1,70 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import { CATEGORIES, fmtDate } from '../../lib/site';
+import { articleLd, faqLd, clean } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('posts')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+}
+const { entry, all } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+const path = `/blog/${entry.id}/`;
+const cat = CATEGORIES[d.category];
+const same = all.filter((p) => p.id !== entry.id && p.data.category === d.category);
+const rest = all.filter((p) => p.id !== entry.id && p.data.category !== d.category);
+const related = [...same, ...rest].slice(0, 5);
+const pub = fmtDate(d.published);
+const mod = fmtDate(d.updated);
+---
+<Base
+  title={d.title}
+  description={d.description}
+  path={path}
+  ogType="article"
+  crumbs={[{ name: '博客', href: '/blog/' }, { name: cat.name, href: `/zhuanti/${d.category}/` }, { name: d.title, href: path }]}
+  jsonld={clean([articleLd({ path, title: d.title, description: d.description, published: pub, modified: mod }), faqLd(d.faq)])}
+  published={pub}
+  modified={mod}
+>
+  <div class="wrap page">
+    <header class="page-h">
+      <h1>{d.title}</h1>
+      <p class="lead">{d.description}</p>
+      <p class="byline"><span>作者 <a href="/about/">孟子南</a></span><span>发布 <time datetime={pub}>{pub}</time></span><span>更新 <time datetime={mod}>{mod}</time></span><a href={`/zhuanti/${d.category}/`}>{cat.name}</a></p>
+    </header>
+    <div class="cols">
+      <article class="prose">
+        <Content />
+        <Faq items={d.faq} />
+        <AuthorCard />
+      </article>
+      <aside>
+        <div class="toc">
+          <p>本文目录</p>
+          <ol>
+            {headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+            {d.faq.length > 0 && <li><a href="#faq">常见问题</a></li>}
+          </ol>
+        </div>
+        <div class="side-box">
+          <p><strong>接着读</strong></p>
+          <ul>{related.map((r) => <li><a href={`/blog/${r.id}/`}>{r.data.title}</a></li>)}</ul>
+        </div>
+        <div class="side-box">
+          <p><strong>手册入口</strong></p>
+          <ul>
+            <li><a href="/jichang/">34 家机场适配档案</a></li>
+            <li><a href="/xieyi/">协议手册</a></li>
+            <li><a href="/guzhang/">故障症状索引</a></li>
+            <li><a href="/gongju/">本地小工具</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>

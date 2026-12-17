@@ -1,0 +1,108 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import { SITE } from '../../lib/site';
+import { faqLd, clean } from '../../lib/schema';
+
+const path = '/gongju/guize/';
+const faq = [
+  { q: '生成的内容放到小火箭的哪里？', a: '底部切到“配置”页，点右上角加号可以新建一份本地配置，把生成的文本整段粘贴进去保存，然后点这份配置选择“使用配置”。首页的全局路由要处在“配置”模式，规则才会生效。' },
+  { q: '和网上那些几千行的规则文件比，这份是不是太简单了？', a: '是有意做简单的。几千行的规则集覆盖面广，但出问题时很难看出是哪一行在起作用。这份最小规则适合两种情况：想先弄懂规则怎么工作，或者想在一份干净的配置上只加自己需要的几个域名。' },
+  { q: 'GEOIP,CN,DIRECT 是什么意思？', a: '意思是目标 IP 属于中国大陆的连接直接走本地网络，不经过代理。它依赖 IP 地理库判断，放在域名规则之后、兜底规则之前。有了它，国内网站和 App 不会绕道境外节点。' },
+  { q: '规则里的 PROXY 指的是哪个节点？', a: '指的是你在小火箭首页当前选中的那个节点。规则只决定“走代理还是直连”，具体走哪个节点由首页的选择决定。' },
+];
+---
+<Base
+  title="小火箭规则片段生成器｜生成最小可用的配置文件"
+  description="勾选局域网直连、中国大陆直连和兜底策略，填入需要代理、直连或拦截的域名，在浏览器本地生成一份带逐行注释的 Shadowrocket 最小配置文本，可直接粘贴到小火箭的配置页使用。"
+  path={path}
+  crumbs={[{ name: '本地工具', href: '/gongju/' }, { name: '规则片段生成器', href: path }]}
+  jsonld={clean([{ '@type': 'WebApplication', name: '小火箭规则片段生成器', url: SITE.url + path, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: 'zh-CN', offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' } }, faqLd(faq)])}
+>
+  <div class="wrap page">
+    <header class="page-h">
+      <h1>规则片段生成器：一份看得懂的小火箭最小配置</h1>
+      <p class="lead">小火箭的分流靠配置文件里的规则。这个工具不追求大而全，只生成十几行你能逐行读懂的配置，作为自己改规则的起点。</p>
+    </header>
+
+    <div class="tool">
+      <label class="opt"><input type="checkbox" id="o-lan" checked> 局域网和保留地址直连</label>
+      <label class="opt"><input type="checkbox" id="o-cn" checked> 中国大陆 IP 直连（GEOIP,CN）</label>
+      <label class="opt"><input type="checkbox" id="o-v6"> 启用 IPv6（节点和本地网络都支持时再开）</label>
+      <label for="o-final">其余未匹配的流量（兜底策略）</label>
+      <select id="o-final"><option value="PROXY">走代理 PROXY（常见做法）</option><option value="DIRECT">直连 DIRECT（只让下面列出的域名走代理）</option></select>
+      <label for="d-proxy">强制走代理的域名（每行一个，如 example.com）</label>
+      <textarea id="d-proxy" spellcheck="false" style="min-height:70px"></textarea>
+      <label for="d-direct">强制直连的域名（每行一个）</label>
+      <textarea id="d-direct" spellcheck="false" style="min-height:70px"></textarea>
+      <label for="d-reject">需要拦截的域名（每行一个）</label>
+      <textarea id="d-reject" spellcheck="false" style="min-height:70px"></textarea>
+      <div class="row">
+        <button class="btn btn-d" type="button" id="gen">生成配置</button>
+        <button class="btn btn-o" type="button" id="copy">复制结果</button>
+        <span class="hint" id="msg" aria-live="polite">本页不联网，域名不会被上传。</span>
+      </div>
+      <label for="res">生成结果</label>
+      <textarea id="res" readonly spellcheck="false" style="min-height:300px"></textarea>
+    </div>
+
+    <div class="prose">
+      <h2>规则是怎么被执行的</h2>
+      <p>小火箭拿到一个连接请求后，从 <code>[Rule]</code> 段的第一行开始往下比对，命中哪一行就按那一行的策略处理，后面的不再看。所以顺序很重要：你自己指定的域名放最前面，范围越大的规则越靠后，<code>FINAL</code> 永远在最后一行兜底。</p>
+      <div class="tbl"><table>
+        <thead><tr><th>规则类型</th><th>匹配方式</th><th>例子</th></tr></thead>
+        <tbody>
+          <tr><td><code>DOMAIN-SUFFIX</code></td><td>域名后缀，含所有子域名</td><td><code>DOMAIN-SUFFIX,example.com,PROXY</code></td></tr>
+          <tr><td><code>DOMAIN</code></td><td>完整域名，精确匹配</td><td><code>DOMAIN,api.example.com,DIRECT</code></td></tr>
+          <tr><td><code>DOMAIN-KEYWORD</code></td><td>域名里包含某个词</td><td><code>DOMAIN-KEYWORD,example,PROXY</code></td></tr>
+          <tr><td><code>IP-CIDR</code></td><td>目标 IP 落在某个网段</td><td><code>IP-CIDR,192.168.0.0/16,DIRECT</code></td></tr>
+          <tr><td><code>GEOIP</code></td><td>目标 IP 的归属地</td><td><code>GEOIP,CN,DIRECT</code></td></tr>
+          <tr><td><code>FINAL</code></td><td>以上都没命中时</td><td><code>FINAL,PROXY</code></td></tr>
+        </tbody>
+      </table></div>
+      <p>策略有三个：<code>PROXY</code> 走当前选中的节点，<code>DIRECT</code> 不经过代理，<code>REJECT</code> 直接拒绝连接。配置文件其余各段的含义见<a href="/blog/peizhi-wenjian-guize/">小火箭配置文件与规则怎么读</a>。</p>
+      <h2>生成之后的三步</h2>
+      <ol class="steps">
+        <li>复制结果，在小火箭“配置”页新建本地配置并粘贴保存，再选择使用这份配置。</li>
+        <li>回首页确认全局路由是“配置”。如果停在“代理”或“直连”，规则不会参与判断，原因见<a href="/blog/quanju-luyou/">全局路由四种模式</a>。</li>
+        <li>打开一个你写进规则的域名，到连接日志里看它命中的是不是你写的那一行。</li>
+      </ol>
+      <Faq items={faq} />
+    </div>
+  </div>
+
+  <script is:inline>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    function doms(id) {
+      return $(id).value.split(/\r?\n/).map(function (s) { return s.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^\*?\./, ''); })
+        .filter(function (s) { return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(s); });
+    }
+    function gen() {
+      var L = [], lan = $('o-lan').checked, cn = $('o-cn').checked, v6 = $('o-v6').checked, fin = $('o-final').value;
+      var p = doms('d-proxy'), d = doms('d-direct'), r = doms('d-reject');
+      L.push('# 由 xhjblog.blog 规则片段生成器在本地生成', '[General]');
+      L.push('# 连接 VPN 后，系统自身的部分流量不经过隧道', 'bypass-system = true');
+      L.push('# 这些地址和域名不交给代理处理', 'skip-proxy = 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, localhost, *.local, captive.apple.com');
+      L.push('# 使用系统 DNS；备用 DNS 同样跟随系统', 'dns-server = system', 'fallback-dns-server = system');
+      L.push('# 是否启用 IPv6', 'ipv6 = ' + (v6 ? 'true' : 'false'), '', '[Rule]');
+      if (r.length) { L.push('# 拦截'); r.forEach(function (x) { L.push('DOMAIN-SUFFIX,' + x + ',REJECT'); }); }
+      if (p.length) { L.push('# 强制走代理'); p.forEach(function (x) { L.push('DOMAIN-SUFFIX,' + x + ',PROXY'); }); }
+      if (d.length) { L.push('# 强制直连'); d.forEach(function (x) { L.push('DOMAIN-SUFFIX,' + x + ',DIRECT'); }); }
+      if (lan) L.push('# 局域网与保留地址直连', 'IP-CIDR,192.168.0.0/16,DIRECT', 'IP-CIDR,10.0.0.0/8,DIRECT', 'IP-CIDR,172.16.0.0/12,DIRECT', 'IP-CIDR,127.0.0.0/8,DIRECT');
+      if (cn) L.push('# 目标 IP 在中国大陆的连接直连', 'GEOIP,CN,DIRECT');
+      L.push('# 以上都没命中的流量', 'FINAL,' + fin);
+      $('res').value = L.join('\n') + '\n';
+      $('msg').textContent = '已生成：代理 ' + p.length + ' 个域名，直连 ' + d.length + ' 个，拦截 ' + r.length + ' 个。格式不合法的行已忽略。';
+    }
+    $('gen').addEventListener('click', gen);
+    $('copy').addEventListener('click', function () {
+      var t = $('res'); if (!t.value) gen(); t.select();
+      var done = function () { $('msg').textContent = '已复制到剪贴板。'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(done, function () { document.execCommand('copy'); done(); });
+      else { document.execCommand('copy'); done(); }
+    });
+    gen();
+  })();
+  </script>
+</Base>

@@ -1,0 +1,120 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import { BRANDS, FEATURED, rankLabel, FIT, fitOf, subShort, yuan, PROTO_SLUG, SOURCE_DATE, AUDIT_DATE, hasIOS, SITE } from '../../lib/site';
+import { faqLd, clean } from '../../lib/schema';
+
+const counts = { listed: 0, unlisted: 0, policy: 0 } as Record<string, number>;
+BRANDS.forEach((b) => counts[fitOf(b)]++);
+const protoCount: Record<string, number> = {};
+BRANDS.forEach((b) => b.protocols.forEach((p) => (protoCount[p] = (protoCount[p] ?? 0) + 1)));
+const protoList = Object.entries(protoCount).sort((a, b) => b[1] - a[1]);
+
+const faq = [
+  { q: '表里的排序是怎么来的？', a: '前 ' + FEATURED.length + ' 位是站长给出的推荐排序，反映的是站长本人的推荐意愿。它不是本站测速得出的名次，站长与这些机场也存在推广合作关系，请结合档案里的资料自行判断。其余机场只是收录，没有列入推荐排序。' },
+  { q: '“协议已列明”是不是说明这家机场在小火箭上一定好用？', a: '不是。这个标签只说明资料里写了节点协议，而且这些协议小火箭都有对应的节点类型。实际能不能用，还取决于客服是否给你的套餐开通订阅、订阅格式、以及你所在网络到节点的连通情况。' },
+  { q: '为什么所有机场的订阅都要找客服？', a: '资料库记录的这 34 家机场默认都以官方客户端为主，账号登录即可使用，订阅链接不在用户中心直接展示。想在小火箭里用，需要购买后联系客服开通或索取订阅。这是资料库在 2026-12-09 的记录，政策可能变化。' },
+  { q: '资料多久更新一次？', a: '本站跟随站长资料库的版本更新。当前使用的是原始日期 2026-12-09、于 2026-12-15 做过文本审计的版本。每个档案页顶部都标有资料日期，发现与官网不一致时请以官网为准。' },
+];
+---
+<Base
+  title="小火箭机场推荐排序与适配档案｜34 家机场订阅、协议资料"
+  description="按 Shadowrocket 用户最关心的三项整理 34 家机场：订阅链接如何获取、资料所列节点协议、是否有官方 iOS 客户端，并附周期套餐月付起价。前 21 位为站长推荐排序，可按协议与状态筛选。"
+  path="/jichang/"
+  crumbs={[{ name: '机场适配档案', href: '/jichang/' }]}
+  jsonld={clean([
+    { '@type': 'CollectionPage', name: '小火箭机场适配档案', url: SITE.url + '/jichang/', inLanguage: 'zh-CN' },
+    { '@type': 'ItemList', name: '小火箭机场站长推荐排序', numberOfItems: FEATURED.length, itemListElement: FEATURED.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, url: `${SITE.url}/jichang/${b.slug}/` })) },
+    faqLd(faq),
+  ])}
+>
+  <div class="wrap page">
+    <header class="page-h">
+      <h1>小火箭机场适配档案：站长推荐的 {FEATURED.length} 家与全部 {BRANDS.length} 家资料</h1>
+      <p class="lead">这张表只回答小火箭用户下单前最该确认的事：订阅链接怎么拿、节点是什么协议、订阅用不了时有没有官方 iOS 客户端可退。表格默认按站长的推荐排序排列，价格放在靠后的一列，供筛完之后参考。</p>
+    </header>
+
+    <div class="callout warn">
+      <p><strong>读表前请注意：</strong>资料原始日期 {SOURCE_DATE}，{AUDIT_DATE} 做过一次文本审计，未逐家重新核实。表中字段是历史记录，不是本站的测试结论；“未收录”表示资料里没有写，不等于不支持。</p>
+      <p><strong>关于排序：</strong>前 {FEATURED.length} 位是站长给出的推荐排序，属于站长的主观推荐，不是测速名次；站长与表中机场存在推广合作关系。其余 {BRANDS.length - FEATURED.length} 家为收录资料，未列入推荐排序。</p>
+    </div>
+
+    <h2>适配状态是怎么划分的</h2>
+    <ul class="checks">
+      <li><b>协议已列明 <span class="tag tag-listed">{counts.listed} 家</span></b>{FIT.listed.desc}</li>
+      <li><b>协议待确认 <span class="tag tag-unlisted">{counts.unlisted} 家</span></b>{FIT.unlisted.desc}</li>
+      {counts.policy > 0 && <li><b>订阅资格待确认 <span class="tag tag-policy">{counts.policy} 家</span></b>{FIT.policy.desc}</li>}
+    </ul>
+    <p>划分依据只有两个字段：资料里的“协议”和“订阅链接获取”。没有使用速度、延迟或任何主观评价。协议分布：{protoList.map(([p, n], i) => (<>{i > 0 && '、'}<a href={`/xieyi/${PROTO_SLUG[p]}/`}>{p}</a> {n} 家</>))}（一家机场可列多种协议）。</p>
+
+    <h2 id="list">站长推荐排序与全部 {BRANDS.length} 家</h2>
+    <div class="filters" role="group" aria-label="筛选">
+      <button type="button" data-f="all" aria-pressed="true">全部</button>
+      <button type="button" data-f="featured" aria-pressed="false">站长推荐 {FEATURED.length} 家</button>
+      <button type="button" data-f="listed" aria-pressed="false">协议已列明</button>
+      <button type="button" data-f="unlisted" aria-pressed="false">协议待确认</button>
+      {protoList.map(([p]) => <button type="button" data-p={p} aria-pressed="false">{p}</button>)}
+      <button type="button" data-sort="price" aria-pressed="false">按月付起价排序</button>
+      <span class="sp" id="cnt" aria-live="polite">显示 {BRANDS.length} 家</span>
+    </div>
+    <div class="tbl">
+      <table id="bt">
+        <thead>
+          <tr><th>推荐排序</th><th>机场</th><th>适配状态</th><th>资料所列协议</th><th>订阅获取</th><th>官方 iOS 客户端</th><th>周期套餐月付起</th><th>官网</th></tr>
+        </thead>
+        <tbody>
+          {BRANDS.map((b) => (
+            <tr data-fit={fitOf(b)} data-proto={b.protocols.join(',')} data-price={b.entry?.monthly ?? 9999} data-no={b.rank} data-feat={b.featured ? '1' : '0'}>
+              <td class="mono">{b.featured ? rankLabel(b) : <span class="muted">未排序</span>}</td>
+              <td><a href={`/jichang/${b.slug}/`}><strong>{b.name}</strong></a></td>
+              <td><span class={`tag tag-${fitOf(b)}`}>{FIT[fitOf(b)].label}</span></td>
+              <td>{b.protocols.length ? b.protocols.map((p) => <><a class="tag tag-p" href={`/xieyi/${PROTO_SLUG[p]}/`}>{p}</a>{' '}</>) : <span class="tag tag-n">未收录</span>}</td>
+              <td>{subShort(b)}</td>
+              <td>{b.systems.length ? (hasIOS(b) ? '资料列有 iOS' : '资料未列 iOS') : '未收录'}</td>
+              <td class="nowrap">{b.entry ? `${yuan(b.entry.monthly)} · ${b.entry.gbPerMonth} GB/月` : '未收录'}</td>
+              <td><a href={b.aff} rel="sponsored nofollow noopener" target="_blank">前往<span class="vh">{b.name}官网</span>（推广）</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">“周期套餐月付起”取资料中周期套餐的最低月付档，不含限时活动价和优惠码折扣；实付金额以官网结算页为准。“官网”列为推广链接。</p>
+
+    <h2>拿到这张表以后怎么用</h2>
+    <ol class="steps">
+      <li><strong>先按协议筛。</strong>如果你对某种协议有偏好（比如只想用 VLESS + REALITY），点上面的协议按钮缩小范围。没有偏好就跳过这步，小火箭对表里出现的协议都支持。</li>
+      <li><strong>打开档案页看“开通前要问客服的问题”。</strong>每家机场的问题清单是根据它资料里缺失或带条件的字段生成的，各不相同。把这些问题发给客服，回答含糊的先放一边。</li>
+      <li><strong>选最短周期下单。</strong>拿到订阅后先用<a href="/gongju/jiexi/">节点链接解析器</a>看一眼参数是否完整，再按<a href="/blog/daoru-dingyue/">导入教程</a>添加到小火箭，在晚高峰用几天。</li>
+      <li><strong>确认可用再谈长周期。</strong>年付折扣看起来划算，但机场的线路和订阅政策都可能调整，先用短周期验证更稳妥。</li>
+    </ol>
+
+    <Faq items={faq} heading="关于这份档案" />
+  </div>
+
+  <script is:inline>
+    (function () {
+      var tb = document.querySelector('#bt tbody'), rows = [].slice.call(tb.rows), cnt = document.getElementById('cnt');
+      var st = { f: 'all', p: null, sort: false };
+      function apply() {
+        var n = 0;
+        rows.forEach(function (r) {
+          var ok = (st.f === 'all' || (st.f === 'featured' ? r.dataset.feat === '1' : r.dataset.fit === st.f)) && (!st.p || r.dataset.proto.split(',').indexOf(st.p) > -1);
+          r.hidden = !ok; if (ok) n++;
+        });
+        rows.slice().sort(function (a, b) { return st.sort ? a.dataset.price - b.dataset.price || a.dataset.no - b.dataset.no : a.dataset.no - b.dataset.no; }).forEach(function (r) { tb.appendChild(r); });
+        cnt.textContent = '显示 ' + n + ' 家';
+        document.querySelectorAll('.filters button').forEach(function (b) {
+          var on = b.dataset.f ? st.f === b.dataset.f && !(b.dataset.f === 'all' && st.p) : b.dataset.p ? st.p === b.dataset.p : st.sort;
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+      document.querySelector('.filters').addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.f) { st.f = b.dataset.f; if (b.dataset.f === 'all') st.p = null; }
+        else if (b.dataset.p) { st.p = st.p === b.dataset.p ? null : b.dataset.p; }
+        else if (b.dataset.sort) { st.sort = !st.sort; }
+        apply();
+      });
+    })();
+  </script>
+</Base>

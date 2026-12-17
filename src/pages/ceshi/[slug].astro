@@ -1,0 +1,194 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import { BRANDS, SITE } from '../../lib/site';
+import { TESTS, type TestRecord } from '../../data/tests';
+import { articleLd, faqLd, clean } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return TESTS.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+}
+const { t } = Astro.props as { t: TestRecord };
+const b = BRANDS.find((x) => x.slug === t.slug)!;
+const path = `/ceshi/${t.slug}/`;
+const rate = ((t.sample.ok / t.sample.nodes) * 100).toFixed(1).replace('.0', '');
+const lowest = [...t.regions].filter((r) => r.avg != null).sort((x, y) => x.avg! - y.avg!)[0];
+const highest = [...t.regions].filter((r) => r.avg != null).sort((x, y) => y.avg! - x.avg!)[0];
+const title = `${t.brand}测速记录｜${t.window} ${t.sample.nodes} 节点延迟图解读`;
+const desc = `${t.brand}节点延迟测试记录：北京时间 ${t.window}，${t.sample.nodes} 个节点中 ${t.sample.ok} 个有读数，平均 ${t.avg} ms，${lowest.name}最低、${highest.name}最高。附原图、各地区数据${t.speedtest ? '、Cloudflare 测速结果' : ''}，以及这些数字放到小火箭里该怎么理解。`;
+const others = TESTS.filter((x) => x.slug !== t.slug);
+const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
+
+const faq = [
+  { q: `${t.brand}这张测速图是谁测的？`, a: `是站长提供的测试记录：${t.source}。测试地点只标注为中国，没有注明省市和运营商，测试方法与环境没有经过第三方独立核验。` },
+  { q: '延迟低是不是就代表速度快？', a: '不是。延迟是一次请求往返所需的时间，反映的是响应快慢；下载和看视频更依赖带宽。延迟很低的节点在高峰时段也可能很慢。延迟图只能用来排除明显不可用的节点，以及了解各地区大致的远近。' },
+  { q: `我在小火箭里测${t.brand}，会得到同样的数字吗？`, a: '多半不会一样。图里的读数来自测试者当时的网络和客户端。你的运营商、所在城市、测试时间不同，小火箭里选用的延迟测试方法（ICMP、TCP、CONNECT）也会让结果有明显差别。各地区之间的高低关系通常比具体数字更有参考价值。' },
+  { q: `能用这张图和其他机场比较吗？`, a: `不能直接比。本站的几张延迟图分别测于一天里不同的时段，${t.brand}这张是 ${t.window}，网络负载和别的时段不一样，测试环境也没有统一。把不同图的平均延迟放在一起排名次，得不出可靠的结论。` },
+];
+---
+<Base
+  title={title}
+  description={desc}
+  path={path}
+  ogType="article"
+  crumbs={[{ name: '测速记录', href: '/ceshi/' }, { name: t.brand, href: path }]}
+  jsonld={clean([{ ...articleLd({ path, title, description: desc, published: '2026-12-17', modified: '2026-12-17', type: 'Article' }), image: [SITE.url + t.image.src] }, faqLd(faq)])}
+  published="2026-12-17"
+  modified="2026-12-17"
+>
+  <div class="wrap page">
+    <header class="page-h">
+      <h1>{t.brand}测速记录：{t.window} {t.sample.nodes} 个节点延迟图解读</h1>
+      <p class="lead">北京时间 {t.window}（{t.windowLabel}），{t.sample.nodes} 个节点里 {t.sample.ok} 个有读数{t.sample.timeout ? `、${t.sample.timeout} 个超时` : '、没有超时'}，平均延迟 {t.avg} ms。下面把图上的数字逐项拆开，再说它们对小火箭用户意味着什么。</p>
+      <p class="byline"><span>测试日期 {t.date}</span><span>来源 站长测试记录</span><span>整理 <a href="/about/">孟子南</a></span><span>发布 2026-12-17</span></p>
+    </header>
+
+    <div class="cols">
+      <article class="prose">
+        <div class="callout warn">
+          <p><strong>先看边界：</strong>数据来源是{t.source}。测试地点只标注为“中国”，没有省市和运营商；读数是客户端显示的节点延迟，不含带宽和下载速度；只有这一个时段的一次样本，测试方法与环境未经第三方独立核验。站长与{t.brand}存在推广合作关系。</p>
+        </div>
+
+        <h2 id="key">核心数字</h2>
+        <div class="tiles">
+          <div><b>{t.sample.nodes}</b><span>统计节点</span></div>
+          <div><b>{t.sample.ok}</b><span>有读数</span></div>
+          <div><b>{t.sample.timeout}</b><span>超时</span></div>
+          <div><b>{rate}%</b><span>本次样本响应率</span></div>
+          <div><b>{t.avg}<small> ms</small></b><span>平均延迟</span></div>
+          <div><b>{t.min}<small> ms</small></b><span>最低{t.minNode ? `（${t.minNode}）` : ''}</span></div>
+          <div><b>{t.max}<small> ms</small></b><span>最高{t.maxNode ? `（${t.maxNode}）` : ''}</span></div>
+        </div>
+        <p>平均延迟只统计有读数的节点，超时节点不计入。{t.sample.note ? `统计口径：${t.sample.note}。` : ''}“响应率”是这一次测试里有读数节点的占比，不等于长期在线率。</p>
+
+        <h2 id="img">测速原图</h2>
+        <figure class="fig">
+          <a href={t.image.src}><img src={t.image.src} width={t.image.w} height={t.image.h} alt={t.image.alt} loading="lazy" decoding="async" /></a>
+          <figcaption>{t.brand}节点延迟测试图，北京时间 {t.window}。点击图片查看原尺寸。图中“适合人群”一类的文字是制图时的说明，本页只采用其中的数据部分。</figcaption>
+        </figure>
+
+        <h2 id="region">各地区延迟</h2>
+        <div class="tbl"><table>
+          <thead><tr><th>地区</th><th>节点数</th><th>有读数</th><th>超时</th><th>平均延迟</th><th>最低</th><th>最高</th></tr></thead>
+          <tbody>
+            {t.regions.map((r) => (
+              <tr><td><strong>{r.name}</strong></td><td>{r.nodes}</td><td>{r.ok}</td><td>{r.timeout}</td><td>{r.avg != null ? `${r.avg.toFixed(1)} ms` : '无读数'}</td><td>{r.min != null ? `${r.min} ms` : '—'}</td><td>{r.max != null ? `${r.max} ms` : '—'}</td></tr>
+            ))}
+          </tbody>
+        </table></div>
+        <p>按平均延迟由低到高排列。这次测试里{lowest.name}最低（{lowest.avg!.toFixed(1)} ms），{highest.name}最高（{highest.avg!.toFixed(1)} ms）。</p>
+
+        <h2 id="read">图上能读出什么</h2>
+        <ul>{t.observations.map((o) => <li>{o}</li>)}</ul>
+
+        {(t.low.length > 0 || t.high.length > 0 || t.timeouts.length > 0) && (
+          <>
+            <h2 id="nodes">具体节点</h2>
+            {t.low.length > 0 && <p><strong>读数较低的节点：</strong>{t.low.map(([n, v]) => `${n} ${v} ms`).join('、')}。</p>}
+            {t.high.length > 0 && <p><strong>读数较高的节点：</strong>{t.high.map(([n, v]) => `${n} ${v} ms`).join('、')}。</p>}
+            {t.timeouts.length > 0 ? <p><strong>超时节点：</strong>{t.timeouts.join('、')}。超时只说明这一次没有测到读数，原因可能是节点当时在维护、测试方式不适配，或者测试者的网络到这个节点临时不通。</p> : <p><strong>超时节点：</strong>这次测试里没有。</p>}
+          </>
+        )}
+
+        {t.aux && (
+          <>
+            <h2 id="aux">图里的“自动选择、故障转移、DIRECT”是什么</h2>
+            <p>图上另有三项读数：自动选择 {t.aux.auto} ms、故障转移 {t.aux.failover} ms、DIRECT {t.aux.direct} ms。前两项是客户端策略组的读数，表示策略组当前挑中的那个节点的延迟；DIRECT 是不经过代理、直接连接的读数，可以当作测试者本地网络的参照。这三项都不是独立节点，没有计入上面的统计。</p>
+            <p>小火箭的通用订阅只包含节点，不带策略组，所以导入之后看不到“自动选择”和“故障转移”，这是正常的。</p>
+          </>
+        )}
+
+        <h2 id="sr">放到小火箭里怎么理解</h2>
+        <ul>{t.srNotes.map((o) => <li>{o}</li>)}</ul>
+        <p>想自己验证，按这个顺序：拿到订阅后先<a href="/blog/daoru-dingyue/">导入小火箭</a>，把延迟测试方法设为 CONNECT，在和这张图相同的时段测一次，再在晚上八点到十一点测一次。两次的差距，比任何一张别人的测速图都更能说明这家机场在你的网络下的表现。</p>
+
+        {t.speedtest && (
+          <>
+            <h2 id="speed">另一份记录：Cloudflare Speed Test</h2>
+            <p>除了延迟图，站长还提供了一份{t.brand}四个节点的测速报告。工具是 {t.speedtest.tool}，测试时段 {t.speedtest.window}。和延迟图不同，这份报告包含下载、上传、抖动和丢包率。</p>
+            <figure class="fig">
+              <a href={t.speedtest.image.src}><img src={t.speedtest.image.src} width={t.speedtest.image.w} height={t.speedtest.image.h} alt={t.speedtest.image.alt} loading="lazy" decoding="async" /></a>
+              <figcaption>{t.brand}四节点 Cloudflare Speed Test 报告。点击图片查看原尺寸。</figcaption>
+            </figure>
+            <div class="tbl"><table>
+              <thead><tr><th>节点</th><th>测速服务器</th><th>时间</th><th>下载</th><th>上传</th><th>延迟</th><th>抖动</th><th>丢包率</th></tr></thead>
+              <tbody>
+                {t.speedtest.nodes.map((n) => (<tr><td><strong>{n.name}</strong></td><td>{n.server}</td><td>{n.time}</td><td>{n.down} Mbps</td><td>{n.up} Mbps</td><td>{n.latency} ms</td><td>{n.jitter} ms</td><td>{n.loss}</td></tr>))}
+              </tbody>
+            </table></div>
+            <h3>测速页给出的场景评分</h3>
+            <div class="tbl"><table>
+              <thead><tr><th>节点</th><th>流媒体</th><th>游戏</th><th>视频通话</th></tr></thead>
+              <tbody>
+                {t.speedtest.nodes.map((n) => (<tr><td>{n.name}</td><td><span aria-label={`${n.streaming} 分，满分 5 分`}>{stars(n.streaming)}</span> {n.streaming}/5</td><td><span aria-label={`${n.gaming} 分，满分 5 分`}>{stars(n.gaming)}</span> {n.gaming}/5</td><td><span aria-label={`${n.video} 分，满分 5 分`}>{stars(n.video)}</span> {n.video}/5</td></tr>))}
+              </tbody>
+            </table></div>
+            <h3>读这份报告要注意</h3>
+            <ul>{t.speedtest.notes.map((o) => <li>{o}</li>)}</ul>
+          </>
+        )}
+
+        {t.otherRecords && (
+          <>
+            <h2 id="other">资料库里的其他站长测速记录</h2>
+            <p>为了让读者看到完整的情况，这里把资料库里{t.brand}的另外几条站长记录也列出来。它们的时间、工具和网络环境各不相同，结果差别很大：</p>
+            <div class="tbl"><table>
+              <thead><tr><th>时间</th><th>记录</th></tr></thead>
+              <tbody>{t.otherRecords.map((r) => <tr><td class="nowrap">{r.when}</td><td>{r.detail}</td></tr>)}</tbody>
+            </table></div>
+            <p>同一家机场，凌晨测到下载上百 Mbps，某个晚高峰在联通网络下只有十兆上下。这正说明单次测速只代表那一刻、那条线路、那个本地网络，不能当作固定的性能指标。</p>
+          </>
+        )}
+
+        <h2 id="limit">这份记录不能说明的事</h2>
+        <ul>
+          <li><strong>不能说明速度。</strong>{t.speedtest ? '延迟图本身不含带宽；测速报告只有凌晨的四次测量。' : '图上只有延迟，没有下载和上传数据。'}</li>
+          <li><strong>不能说明其他时段和其他日期的表现。</strong>样本只有 {t.window} 这一个小时{t.window === '20:00–21:00' ? '' : '，而一天里负载最重的是晚上八点到十一点'}。</li>
+          <li><strong>不能说明你所在网络的情况。</strong>测试地点没有注明省市和运营商，不同运营商到同一节点的线路可能完全不同。</li>
+          <li><strong>不能说明长期稳定性。</strong>一次测试里的响应率不是在线率。</li>
+          <li><strong>不能用来和其他机场排名次。</strong>各张图的时段和环境都不一样。</li>
+        </ul>
+
+        <div class="callout aff">
+          <p><strong>{t.brand}的套餐、协议与订阅获取方式</strong>见<a href={`/jichang/${t.slug}/`}>{t.brand}小火箭使用档案</a>。官网：<a href={b.aff} rel="sponsored nofollow noopener" target="_blank">{new URL(b.aff).hostname}</a>（推广链接，通过它购买时站长可能获得佣金）。</p>
+        </div>
+
+        <Faq items={faq} />
+        <AuthorCard />
+      </article>
+
+      <aside>
+        <div class="toc">
+          <p>本页目录</p>
+          <ol>
+            <li><a href="#key">核心数字</a></li>
+            <li><a href="#img">测速原图</a></li>
+            <li><a href="#region">各地区延迟</a></li>
+            <li><a href="#read">图上能读出什么</a></li>
+            {t.aux && <li><a href="#aux">辅助策略读数</a></li>}
+            <li><a href="#sr">放到小火箭里怎么理解</a></li>
+            {t.speedtest && <li><a href="#speed">Cloudflare 测速报告</a></li>}
+            {t.otherRecords && <li><a href="#other">其他站长记录</a></li>}
+            <li><a href="#limit">不能说明的事</a></li>
+          </ol>
+        </div>
+        <div class="side-box">
+          <p><strong>其他测速记录</strong></p>
+          <ul>
+            {others.map((o) => <li><a href={`/ceshi/${o.slug}/`}>{o.brand}</a> <span class="muted small">{o.window}</span></li>)}
+            <li><a href="/ceshi/">全部测速记录</a></li>
+          </ul>
+        </div>
+        <div class="side-box">
+          <p><strong>相关阅读</strong></p>
+          <ul>
+            <li><a href="/blog/cesutu-zenme-kan/">机场测速图怎么看</a></li>
+            <li><a href="/blog/jiedian-quanbu-chaoshi/">节点全部超时怎么办</a></li>
+            <li><a href={`/jichang/${t.slug}/`}>{t.brand}档案页</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>

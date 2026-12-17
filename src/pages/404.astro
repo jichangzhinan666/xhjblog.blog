@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="页面不存在" description="你访问的页面不存在或已移动。可以从小火箭机场的机场适配档案、协议手册、故障症状索引或博客目录重新开始。" path="/404.html" noindex>
+  <div class="wrap page center" style="padding-block:4rem">
+    <p class="kicker">404 · 信号丢失</p>
+    <h1>这个页面没有找到</h1>
+    <p class="muted">地址可能输错了，或者页面已经调整。从下面的入口重新开始：</p>
+    <div class="cta" style="justify-content:center">
+      <a class="btn btn-d" href="/">回到首页</a>
+      <a class="btn btn-o" href="/jichang/">机场适配档案</a>
+      <a class="btn btn-o" href="/guzhang/">故障症状索引</a>
+      <a class="btn btn-o" href="/blog/">博客</a>
+    </div>
+  </div>
+</Base>

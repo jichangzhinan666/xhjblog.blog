@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import { BRANDS, FEATURED, SOURCE_DATE, AUDIT_DATE, SITE, FIT, fitOf } from '../lib/site';
+import { articleLd } from '../lib/schema';
+import { TESTS } from '../data/tests';
+
+const path = '/fangfa/';
+const title = '编辑方法与披露｜资料来源、适配状态划分与推广关系';
+const desc = '说明小火箭机场（xhjblog.blog）的资料从哪里来、机场适配状态按什么字段划分、哪些事情本站没有做，以及站内推广链接的佣金关系。读机场档案之前，建议先看这一页。';
+const withTest = BRANDS.filter((b) => b.test);
+const brandTest = withTest.filter((b) => /品牌方/.test(b.test!.label)).length;
+---
+<Base
+  title={title}
+  description={desc}
+  path={path}
+  crumbs={[{ name: '编辑方法与披露', href: path }]}
+  jsonld={[articleLd({ path, title, description: desc, published: SITE.built, modified: SITE.built, type: 'Article' })]}
+  published={SITE.built}
+  modified={SITE.built}
+>
+  <div class="wrap page">
+    <header class="page-h">
+      <h1>编辑方法与披露：这个站的资料是怎么来的</h1>
+      <p class="lead">一份资料有没有用，取决于你知不知道它的来源和边界。这一页把本站能保证的、不能保证的，以及利益关系，一次说清。</p>
+      <p class="byline"><span>更新 {SITE.built}</span></p>
+    </header>
+    <div class="prose">
+      <h2 id="aff">推广关系披露</h2>
+      <div class="callout aff">
+        <p>本站收录的 {BRANDS.length} 家机场<strong>全部带有推广链接</strong>。读者通过这些链接注册或购买时，站长可能从对应品牌获得佣金。</p>
+      </div>
+      <p>这意味着本站不是独立的第三方测评机构，品牌资料也是由与这些品牌存在推广合作的站长整理提供的。请把机场档案当作“整理过的品牌资料”，而不是“中立评测”。</p>
+      <p>为了让这层关系对内容的影响尽量小，本站做了几项约束：</p>
+      <ul>
+        <li>所有推广链接都明确标注“推广”，并带有 <code>rel="sponsored nofollow"</code> 属性。</li>
+        <li>推荐排序明确标注为站长的主观推荐；不打分，不使用“最快”“最稳”一类结论。</li>
+        <li>适配状态只按两个客观字段划分，规则公开在下面。</li>
+        <li>资料里缺失的字段显示“未收录”，不做有利于品牌的推断。</li>
+        <li>品牌方自己提供的测速记录，一律标注为“品牌方提供”。</li>
+      </ul>
+
+      <h2 id="rank">推荐排序是怎么来的</h2>
+      <p>机场档案前 {FEATURED.length} 位的顺序，是站长在 2026-12-17 给出的推荐排序：{FEATURED.map((b) => b.name).join('、')}。其余 {BRANDS.length - FEATURED.length} 家只是收录资料，没有列入推荐排序。</p>
+      <p>读这份排序时请注意三点：</p>
+      <ul>
+        <li>它是<strong>站长的主观推荐</strong>，不是按公开评分标准计算出来的，也不是本站测速得出的名次。</li>
+        <li>站长与排序中的全部机场存在<strong>推广合作关系</strong>。</li>
+        <li>排序靠前不代表在你的网络环境下表现更好。下单前仍建议按档案页里的清单向客服确认，并用最短周期套餐自己验证。</li>
+      </ul>
+
+      <h2 id="source">资料来源</h2>
+      <p>机场档案的数据来自站长维护的一份品牌资料库，当前版本的原始日期是 <strong>{SOURCE_DATE}</strong>，在 <strong>{AUDIT_DATE}</strong> 做过一次文本层面的审计（统一格式、标出矛盾和缺失），但<strong>没有重新向各品牌核实</strong>。</p>
+      <p>因此档案页上的每个字段都应理解为“截至资料日期的历史记录”。价格、优惠码、订阅政策、退款规则这类容易变动的信息，以各品牌官网结算页和客服答复为准。</p>
+      <p>本站在生成页面时只做字段抽取，不改写数值。抽取脚本和原始资料保存在站点源码中，可以追溯每个字段出自资料的哪一段。</p>
+
+      <h2 id="fit">适配状态怎么划分</h2>
+      <p>档案里的适配状态只取决于资料中的“协议”和“订阅链接获取”两个字段：</p>
+      <div class="tbl"><table>
+        <thead><tr><th>状态</th><th>判定条件</th><th>含义</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag tag-listed">{FIT.listed.label}</span></td><td>“协议”字段有内容，且订阅获取方式没有标注政策变更</td><td>{FIT.listed.desc}</td></tr>
+          <tr><td><span class="tag tag-unlisted">{FIT.unlisted.label}</span></td><td>“协议”字段为空</td><td>{FIT.unlisted.desc}</td></tr>
+          {BRANDS.some((b) => fitOf(b) === 'policy') && <tr><td><span class="tag tag-policy">{FIT.policy.label}</span></td><td>“订阅链接获取”字段标注了政策变更或资格待确认</td><td>{FIT.policy.desc}</td></tr>}
+        </tbody>
+      </table></div>
+      <p>个别字段由站长直接确认后覆盖了资料库的原文，例如灵动云的订阅获取方式（{BRANDS.find((b) => b.slug === 'lingdongyun')?.subConfirmed} 确认）。这类字段在档案页上标注“站长已确认”和确认日期。</p>
+      <p>这不是质量评级。“协议已列明”的机场不一定比“协议待确认”的好用，只是你下单前需要问客服的问题少一个。</p>
+
+      <h2 id="test">关于测试记录</h2>
+      <p>资料库里有 {withTest.length} 家机场附带测试记录，分两类：</p>
+      <ul>
+        <li><strong>站长测试记录（{withTest.length - brandTest} 家）。</strong>由站长在特定时段测得。其中 {TESTS.length} 家附有测速图，在<a href="/ceshi/">测速记录</a>栏目里逐张解读：{TESTS.map((t) => t.brand).join('、')}；另外 {withTest.length - brandTest - TESTS.length} 家只有文字记录，写在档案页上。</li>
+        <li><strong>品牌方提供的测速（{brandTest} 家）。</strong>由品牌方在自己选择的线路上测得，档案页上标注“品牌方提供”。</li>
+      </ul>
+      <p>其余 {BRANDS.length - withTest.length} 家没有任何测试记录。</p>
+      <p>本站对这些记录的处理方式：</p>
+      <ul>
+        <li>如实标注来源、时段和样本数。站长的测试地点只标注为“中国”，没有省市和运营商，这一点每页都会写明。</li>
+        <li>站长的测试没有经过第三方独立核验，而站长与这些机场存在推广合作关系。请把它们当作“推广者自己的测试记录”来读。</li>
+        <li>只采用图上的数据，不采用图上“适合人群”“首选主力”一类的宣传性文字。</li>
+        <li>不用它们做横向比较，也不用它们支撑推荐排序。各条记录的时段、环境和样本数都不一致，放在一起比快慢没有意义。</li>
+        <li>延迟图只含延迟，不含带宽。页面上不会由延迟推断观影清晰度或下载速度。</li>
+      </ul>
+
+      <h2 id="not">本站没有做的事</h2>
+      <ul>
+        <li>没有逐家购买套餐、申请订阅并在小火箭里验证。</li>
+        <li>没有在结算页复核优惠码是否有效。</li>
+        <li>除上述站长测试记录外，没有其他测试；没有在同一条件下对多家机场做过可比的测速，也没有测试流媒体或 AI 工具的可用性。</li>
+        <li>没有获得任何品牌或 Shadowrocket 开发者的授权、认证。</li>
+        <li>没有收集读者评价，站内不存在用户评分或评论。</li>
+      </ul>
+
+      <h2 id="guide">教程类内容的依据</h2>
+      <p>博客和协议手册里关于小火箭的说明，依据的是 Shadowrocket 的界面与配置文件格式、各协议公开的链接规范，以及这类客户端通用的工作方式。App 会更新，界面文字和入口位置可能变化，文章里遇到这种地方会写“以当前版本为准”。</p>
+      <p>关于搜索关键词：本站的选题参考了必应中文搜索的联想词和相关搜索，没有使用也无法获得具体的搜索量数据，所以站内不会出现“月搜索量多少”这样的说法。</p>
+
+      <h2 id="fix">发现错误怎么办</h2>
+      <p>如果档案里的信息和官网不一致，请以官网为准。本站会随资料库版本更新，每个档案页顶部都标有所用资料的日期，可以据此判断信息的新旧。</p>
+    </div>
+  </div>
+</Base>

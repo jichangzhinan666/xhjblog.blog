@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+---
+<Base
+  title="小火箭本地小工具｜节点解析、规则生成、流量解读"
+  description="三个配合 Shadowrocket 使用的浏览器本地工具：节点链接解析器、配置规则片段生成器、订阅流量信息解读。全部在当前页面内运算，不联网、不上传、不保存你粘贴的任何内容。"
+  path="/gongju/"
+  crumbs={[{ name: '本地工具', href: '/gongju/' }]}
+  jsonld={[{ '@type': 'CollectionPage', name: '小火箭本地小工具', url: SITE.url + '/gongju/', inLanguage: 'zh-CN' }]}
+>
+  <div class="wrap page">
+    <header class="page-h">
+      <h1>小火箭本地小工具：粘贴进来，在你的浏览器里算完</h1>
+      <p class="lead">节点链接和订阅内容里有你的密钥，不应该发给任何网站。所以这三个工具都写成了纯前端脚本：页面加载完之后不再发出任何请求，断网也能用，关掉页面内容即消失。</p>
+    </header>
+    <div class="grid g3">
+      <div class="card link"><div class="num">TOOL 01</div><h3><a href="/gongju/jiexi/">节点链接解析器</a></h3><p>把 ss://、vmess://、vless://、trojan://、hysteria2://、tuic:// 链接或订阅正文拆成字段，标出缺失的参数。适合拿到订阅后先看一眼，或者节点连不上时核对。</p></div>
+      <div class="card link"><div class="num">TOOL 02</div><h3><a href="/gongju/guize/">规则片段生成器</a></h3><p>勾选局域网直连、中国大陆直连、兜底策略，填几个自定义域名，生成一份最小可用的小火箭配置文本，每一行都有注释说明。</p></div>
+      <div class="card link"><div class="num">TOOL 03</div><h3><a href="/gongju/liuliang/">订阅流量信息解读</a></h3><p>把订阅响应头里的 upload、download、total、expire 换算成已用流量、剩余流量、到期日和按剩余天数摊下来的每日额度。</p></div>
+    </div>
+
+    <h2>怎么确认它真的没有上传</h2>
+    <p>不需要相信这句话，可以自己验证：</p>
+    <ol>
+      <li>打开任意一个工具页，等页面加载完成。</li>
+      <li>把手机切到飞行模式，或者断开电脑的网络。</li>
+      <li>照常粘贴、点击解析。结果照样出来，说明运算发生在本地。</li>
+    </ol>
+    <p>懂一点前端的读者也可以直接查看页面源代码，工具脚本没有压缩混淆，里面没有 <code>fetch</code>、<code>XMLHttpRequest</code> 或表单提交。本站的整体数据处理方式见<a href="/privacy/">隐私政策</a>。</p>
+
+    <h2>这些工具不做什么</h2>
+    <ul>
+      <li>不测速、不测延迟。浏览器环境测出来的结果和小火箭里的实际情况不是一回事。</li>
+      <li>不做订阅转换。把订阅地址交给第三方转换服务有泄露风险，原因见<a href="/blog/mianfei-dingyue-he-zhuanhuan/">免费订阅与订阅转换的风险</a>。</li>
+      <li>不请求你的订阅地址。解析器只处理你粘贴进来的文本。</li>
+    </ul>
+  </div>
+</Base>

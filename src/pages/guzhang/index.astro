@@ -1,0 +1,120 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import { SITE } from '../../lib/site';
+import { articleLd, faqLd, clean } from '../../lib/schema';
+
+const path = '/guzhang/';
+const title = '小火箭故障症状索引｜超时、连不上、订阅失败对照表';
+const desc = '按症状查小火箭的问题：节点全部超时、部分节点超时、已连接却打不开网页、个别 App 不通、订阅更新失败、添加订阅后没有节点、自动断开、国内应用变慢、流量消耗过快，逐项给出先查什么。';
+
+const rows = [
+  { id: 'all-timeout', s: '节点全部超时，或测试后一片红', first: '关掉小火箭直接开网页，确认手机本身能上网；再换一种延迟测试方法重测', layer: '本机网络 / 测试方式 / 订阅', href: '/blog/jiedian-quanbu-chaoshi/', link: '节点全部超时的排查顺序' },
+  { id: 'some-timeout', s: '只有一部分节点超时', first: '看超时的是否集中在某个地区或某种协议', layer: '节点 / 协议', href: '/xieyi/hysteria2/', link: 'UDP 类协议为什么容易超时' },
+  { id: 'no-web', s: '显示已连接，但网页打不开', first: '把全局路由切到“代理”再试一次，用来区分是规则问题还是节点问题', layer: '全局路由 / DNS / 节点', href: '/blog/lianjie-chenggong-shangbuliao-wang/', link: '连接成功却上不了网' },
+  { id: 'one-app', s: '大部分正常，只有个别网站或 App 不通', first: '在连接日志里找这个域名，看它命中了哪条规则', layer: '规则', href: '/blog/peizhi-wenjian-guize/', link: '配置文件与规则怎么读' },
+  { id: 'sub-fail', s: '订阅更新失败，或提示订阅失效', first: '用浏览器直接打开订阅链接，看返回的是内容还是报错', layer: '订阅链接 / 套餐状态', href: '/blog/dingyue-gengxin-shibai/', link: '订阅更新失败怎么办' },
+  { id: 'empty', s: '添加订阅成功，但列表里没有节点', first: '确认添加时类型选的是 Subscribe，且链接是通用订阅而不是 Clash 专用', layer: '订阅格式', href: '/blog/daoru-dingyue/', link: '怎么导入订阅链接' },
+  { id: 'drop', s: '用一会儿就自动断开，状态栏的 VPN 图标消失', first: '检查是否有其他 VPN 类 App 同时开着', layer: 'iOS 系统 / 其他 App', href: '#drop-detail', link: '见下方说明' },
+  { id: 'cn-slow', s: '国内 App 和网站变慢了', first: '看全局路由是不是停在“代理”', layer: '全局路由 / 规则', href: '/blog/quanju-luyou/', link: '全局路由四种模式' },
+  { id: 'traffic', s: '流量掉得比预想快', first: '看常用节点名称里有没有倍率标注', layer: '套餐规则 / 使用方式', href: '/blog/xufei-he-liuliang/', link: '续费、流量与倍率' },
+];
+const faq = [
+  { q: '小火箭突然用不了了，是不是被封了？', a: '先别下这个结论。更常见的原因按概率排是：套餐到期或流量用完、订阅链接被重置、当前 Wi-Fi 或蜂窝网络本身有问题、机场在调整线路。按索引里对应症状的第一步查一遍，通常几分钟内就能定位到是哪一层。' },
+  { q: '排查的时候应该先联系机场客服吗？', a: '建议先做完本机这一层的排查：手机能否正常上网、换一个网络是否恢复、订阅能否更新。带着这三项结果再找客服，对方才能判断是不是节点侧的问题，否则多半只会收到“请更新订阅”的回复。' },
+  { q: '重装小火箭能解决问题吗？', a: '很少有必要，而且重装前要确认你还能用购买它的 Apple ID 重新下载。多数问题出在订阅、规则或网络，重装之后把同一条订阅加回来，问题还在。真要重置，先试试在配置页恢复默认配置。' },
+];
+---
+<Base
+  title={title}
+  description={desc}
+  path={path}
+  ogType="article"
+  crumbs={[{ name: '故障症状索引', href: path }]}
+  jsonld={clean([articleLd({ path, title, description: desc, published: SITE.built, modified: SITE.built, type: 'TechArticle' }), faqLd(faq)])}
+  published={SITE.built}
+  modified={SITE.built}
+>
+  <div class="wrap page">
+    <header class="page-h">
+      <h1>小火箭故障症状索引：先对症状，再找原因</h1>
+      <p class="lead">小火箭出问题时，网上的答案往往是一长串“可能的原因”。这页反过来排：从你看到的现象出发，告诉你第一步先验证什么，以及问题大概率出在哪一层。</p>
+      <p class="byline"><span>作者 <a href="/about/">孟子南</a></span><span>更新 {SITE.built}</span></p>
+    </header>
+
+    <div class="tbl">
+      <table>
+        <thead><tr><th>你看到的现象</th><th>第一步先做什么</th><th>问题通常在哪一层</th><th>详细排查</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (<tr id={r.id}><td><strong>{r.s}</strong></td><td>{r.first}</td><td>{r.layer}</td><td><a href={r.href}>{r.link}</a></td></tr>))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cols">
+      <article class="prose">
+        <h2 id="layers">排查的总原则：三层，由近到远</h2>
+        <p>小火箭能不能用，取决于一条链路上的三段。排查时从离你最近的一段开始，因为越近越容易验证。</p>
+        <ol class="steps">
+          <li><strong>本机网络。</strong>手机不开小火箭时能不能正常打开国内网站。不能的话，问题与小火箭无关。能的话，再换一个网络（Wi-Fi 换蜂窝，或反过来）试试，有些公司、校园和酒店网络会限制特定端口或 UDP。</li>
+          <li><strong>小火箭的设置。</strong>包括全局路由处在哪个模式、当前用的是哪份配置文件、DNS 怎么设的、延迟测试用的哪种方法。这一层的问题特点是“节点延迟正常，但就是打不开”。</li>
+          <li><strong>机场一侧。</strong>套餐是否到期、流量是否用完、订阅链接是否还有效、节点是否在维护。这一层的问题特点是“所有节点同时出问题”或“订阅更新不下来”。</li>
+        </ol>
+        <p>三层里只有第三层需要找客服。前两层自己就能查完，也应该先查完。</p>
+
+        <h2 id="test-method">延迟测试的数字，别看得太重</h2>
+        <p>小火箭首页的“连通性测试”给每个节点一个毫秒数或“超时”。这个结果受测试方法影响很大。设置里的延迟测试方法通常有 ICMP、TCP 和 CONNECT 几种：</p>
+        <ul>
+          <li><strong>ICMP</strong> 相当于 ping 节点服务器。很多服务器禁 ping，或者机场用了中转，结果会显示超时，但节点其实能用。</li>
+          <li><strong>TCP</strong> 测的是到节点端口的握手时间，只说明端口通，不说明代理本身可用。对 Hysteria2、TUIC 这类 UDP 协议没有意义。</li>
+          <li><strong>CONNECT</strong> 会真的通过节点发起一次请求，最接近实际使用，数字也最高。</li>
+        </ul>
+        <p>所以看到“全部超时”时，第一件事是换一种测试方法再测。用 CONNECT 测出来有延迟，就说明节点是通的。</p>
+
+        <h2 id="drop-detail">自动断开和 VPN 图标消失</h2>
+        <p>iOS 同一时间只允许一个 VPN 配置处于工作状态。如果手机上还装了其他代理或 VPN 类 App，包括机场的官方客户端、公司的办公 VPN、某些带“加速”功能的工具，它们启动时会把小火箭顶掉。表现就是小火箭的开关自己关了，状态栏图标消失。</p>
+        <p>排查顺序：</p>
+        <ol>
+          <li>打开系统的 设置 → 通用 → VPN 与设备管理 → VPN，看列表里有几个配置、当前勾选的是哪一个。</li>
+          <li>把暂时不用的 VPN 类 App 退出，或者关掉它们的“自动连接”“按需连接”。</li>
+          <li>如果希望小火箭断开后自动重连，可以在小火箭设置里打开按需连接一类的选项；反过来，如果它总是自己连上，也是到这里关。</li>
+        </ol>
+        <p>低电量模式和长时间后台也可能让系统回收网络扩展，这种情况重新打开开关即可，不是故障。</p>
+
+        <h2 id="report">找客服之前，准备好这四样</h2>
+        <ul>
+          <li>你用的网络类型（家里 Wi-Fi、公司网络、哪家运营商的蜂窝数据）。</li>
+          <li>换一个网络后是否恢复。</li>
+          <li>订阅能否更新，更新时提示了什么。</li>
+          <li>用 CONNECT 方法测试后，是全部超时还是部分超时，超时的集中在哪些地区。</li>
+        </ul>
+        <p>这四项能帮客服在一两句话内判断方向。各家机场的客服渠道和时间见<a href="/jichang/">机场适配档案</a>里对应的档案页。</p>
+
+        <Faq items={faq} />
+        <AuthorCard />
+      </article>
+      <aside>
+        <div class="toc">
+          <p>本页目录</p>
+          <ol>
+            <li><a href="#layers">三层排查原则</a></li>
+            <li><a href="#test-method">延迟测试方法</a></li>
+            <li><a href="#drop-detail">自动断开</a></li>
+            <li><a href="#report">找客服前的准备</a></li>
+            <li><a href="#faq">常见问题</a></li>
+          </ol>
+        </div>
+        <div class="side-box">
+          <p><strong>排障文章</strong></p>
+          <ul>
+            <li><a href="/blog/jiedian-quanbu-chaoshi/">节点全部超时怎么办</a></li>
+            <li><a href="/blog/lianjie-chenggong-shangbuliao-wang/">连接成功却上不了网</a></li>
+            <li><a href="/blog/dingyue-gengxin-shibai/">订阅更新失败怎么办</a></li>
+            <li><a href="/zhuanti/paizhang/">故障排查专题</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>

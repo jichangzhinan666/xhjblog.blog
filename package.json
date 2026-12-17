@@ -1,0 +1,22 @@
+{
+  "name": "xhjblog-blog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "xhjblog.blog - Shadowrocket handbook blog (Astro static site)",
+  "scripts": {
+    "import": "node scripts/import-brands.mjs",
+    "dev": "npm run import && astro dev",
+    "build": "npm run import && astro build",
+    "preview": "astro preview",
+    "audit": "node scripts/audit.mjs",
+    "verify": "npm run build && npm run audit",
+    "indexnow": "node scripts/indexnow.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
