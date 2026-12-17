@@ -152,6 +152,13 @@ const dup = (arr, key) => { const m = new Map(); arr.forEach((p) => { const k = 
   for (const p of pages) for (const m of p.text.matchAll(re)) { const i = m.index; hits.push(`${p.path}: …${p.text.slice(Math.max(0, i - 14), i + m[0].length + 10).replace(/\s+/g, ' ')}…`); }
   add('V1', '无依据的结论性措辞', hits.length ? 'WARNING' : 'PASS', `命中 ${hits.length} 处（否定或引述语境需人工复核）`, hits);
   const dash = pages.filter((p) => /——/.test(p.text)).map((p) => p.path);
+  {
+    // 未渲染的 Markdown 粗体标记；安装包类文件与下载链接
+    const raw = pages.filter((p) => /\*\*[^\s*<]/.test(p.html.replace(/<(script|style|pre|code)[\s\S]*?<\/\1>/g, ''))).map((p) => p.path);
+    add('V3', '正文没有未渲染的 Markdown 标记', raw.length ? 'FAIL' : 'PASS', `残留 ${raw.length} 页（node scripts/fix-bold.mjs 可修）`, raw);
+    const pkg = pages.flatMap((p) => [...p.html.matchAll(/href="([^"]+\.(?:ipa|apk|exe|dmg|msi|pkg|deb|appimage|mobileconfig))"/gi)].map((m) => `${p.path} → ${m[1]}`));
+    add('V4', '站内没有指向安装包或描述文件的链接', pkg.length ? 'FAIL' : 'PASS', `命中 ${pkg.length} 处`, pkg);
+  }
   add('V2', '非官方声明出现在每个页面', pages.every((p) => p.html.includes('无隶属关系')) ? 'PASS' : 'FAIL', `含声明页面 ${pages.filter((p) => p.html.includes('无隶属关系')).length}/${pages.length}`);
 }
 // 12 数据一致性：文章里写死的数字与资料库是否一致

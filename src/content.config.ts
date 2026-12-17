@@ -52,4 +52,22 @@ const topics = defineCollection({
   }),
 });
 
-export const collections = { posts, protocols, topics };
+// 下载中心各设备页、Apple ID 核对页、客户端知识中心。route 即 URL 路径（不带首尾斜线）。
+const guides = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/guides' }),
+  schema: z.object({
+    route: z.string().regex(/^[a-z0-9-]+(\/[a-z0-9-]+)*$/),
+    title: z.string().min(8).max(40),
+    h1: z.string().min(6).max(40),
+    description: z.string().min(50).max(150),
+    crumbs: z.array(z.object({ name: z.string(), href: z.string() })),
+    lead: z.string(),
+    device: z.string().optional(),
+    updated: z.coerce.date(),
+    sources: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+    related: z.array(z.object({ href: z.string(), label: z.string() })).default([]),
+    faq,
+  }),
+});
+
+export const collections = { posts, protocols, topics, guides };

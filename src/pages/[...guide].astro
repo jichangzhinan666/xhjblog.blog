@@ -1,0 +1,104 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import AuthorCard from '../components/AuthorCard.astro';
+import LessonHead from '../components/LessonHead.astro';
+import LessonFoot from '../components/LessonFoot.astro';
+import { fmtDate } from '../lib/site';
+import { APP, DEVICES, deviceOf } from '../data/academy';
+import { articleLd, faqLd, clean } from '../lib/schema';
+
+export async function getStaticPaths() {
+  const all = await getCollection('guides');
+  return all.map((entry) => ({ params: { guide: entry.data.route }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+const path = `/${d.route}/`;
+const mod = fmtDate(d.updated);
+const dev = d.device ? deviceOf(d.device) : null;
+const otherDevices = dev ? DEVICES.filter((x) => x.slug !== dev.slug) : [];
+---
+<Base
+  title={d.title}
+  description={d.description}
+  path={path}
+  ogType="article"
+  crumbs={d.crumbs}
+  jsonld={clean([articleLd({ path, title: d.title, description: d.description, published: mod, modified: mod, type: 'TechArticle' }), faqLd(d.faq)])}
+  published={mod}
+  modified={mod}
+>
+  <div class="wrap page">
+    <header class="page-h">
+      <h1>{d.h1}</h1>
+      <p class="lead">{d.lead}</p>
+      <p class="byline"><span>作者 <a href="/about/">孟子南</a></span><span>更新 <time datetime={mod}>{mod}</time></span><span>官方信息核查 {APP.checked}</span></p>
+    </header>
+    <div class="cols">
+      <article class="prose">
+        <LessonHead path={path} />
+
+        {dev && (
+          <>
+            <h2 id="spec">{dev.name} 上的 Shadowrocket：核查结果</h2>
+            <dl class="kv">
+              <dt>软件支持状态</dt><dd><span class={`tag ${dev.status === 'official' ? 'tag-listed' : 'tag-unlisted'}`}>{dev.statusText}</span> {dev.status === 'official' ? `App Store 应用页面的适用设备中列有 ${dev.name}。` : `App Store 应用页面与开发者网站都没有列出 ${dev.name} 版本。`}</dd>
+              <dt>系统要求</dt><dd>{dev.system}</dd>
+              <dt>应用名称</dt><dd>{APP.name}（App Store 应用 ID {APP.appId}）</dd>
+              <dt>开发者</dt><dd>{APP.developer}</dd>
+              <dt>获取方式</dt><dd>{dev.get}</dd>
+              <dt>费用</dt><dd>{dev.cost}</dd>
+              <dt>最后核查日期</dt><dd>{APP.checked}，依据美国区 App Store 应用页面与开发者网站。版本、价格、系统要求会变化，以商店页面当前显示为准。</dd>
+            </dl>
+            {dev.status === 'official'
+              ? <p><a class="btn btn-p" href={APP.store} rel="noopener" target="_blank">前往 App Store 的 Shadowrocket 页面</a></p>
+              : <div class="callout warn"><p><strong>本页没有下载按钮。</strong>{dev.name} 上不存在可核实的 Shadowrocket 正版，本站也不提供任何安装包。下面讲的是这个系统上有哪些替代方案，以及怎样核对软件来源。</p></div>}
+          </>
+        )}
+
+        <Content />
+
+        {d.sources.length > 0 && (
+          <>
+            <h2 id="sources">软件来源与参考资料</h2>
+            <ul>{d.sources.map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.label}</a></li>)}</ul>
+            <p class="small muted">以上为 Apple 与应用开发者的页面。本站是第三方资讯站，与它们没有隶属或授权关系；页面内容于 {APP.checked} 核对，之后可能变化。</p>
+          </>
+        )}
+
+        <LessonFoot path={path} />
+        <Faq items={d.faq} />
+        <AuthorCard />
+      </article>
+      <aside>
+        <div class="toc">
+          <p>本页目录</p>
+          <ol>
+            {dev && <li><a href="#spec">核查结果</a></li>}
+            {headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+            {d.sources.length > 0 && <li><a href="#sources">软件来源与参考资料</a></li>}
+            {d.faq.length > 0 && <li><a href="#faq">常见问题</a></li>}
+          </ol>
+        </div>
+        {otherDevices.length > 0 && (
+          <div class="side-box">
+            <p><strong>其他设备</strong></p>
+            <ul>
+              {otherDevices.map((o) => <li><a href={`/download/${o.slug}/`}>{o.name}</a> <span class="muted small">{o.statusText}</span></li>)}
+              <li><a href="/download/">下载中心</a></li>
+            </ul>
+          </div>
+        )}
+        {d.related.length > 0 && (
+          <div class="side-box">
+            <p><strong>相关页面</strong></p>
+            <ul>{d.related.map((r) => <li><a href={r.href}>{r.label}</a></li>)}</ul>
+          </div>
+        )}
+      </aside>
+    </div>
+  </div>
+</Base>

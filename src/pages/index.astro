@@ -7,6 +7,9 @@ import BrandCard from '../components/BrandCard.astro';
 import { BRANDS, FEATURED, rankLabel, COMPAT, compatCount, type CompatLevel, subShort, PROTO_SLUG, SOURCE_DATE, AUDIT_DATE, CATEGORIES, CHEAP_MAX, BIG_MIN, isCheap, isBig, fmtDate } from '../lib/site';
 import { websiteLd, personLd, faqLd, clean } from '../lib/schema';
 import { TESTS } from '../data/tests';
+import { APP, LESSONS } from '../data/academy';
+import DeviceCards from '../components/DeviceCards.astro';
+import LessonCards from '../components/LessonCards.astro';
 
 const posts = (await getCollection('posts')).sort((a, b) => b.data.updated.getTime() - a.data.updated.getTime() || a.data.order - b.data.order);
 const protos = (await getCollection('protocols')).sort((a, b) => a.data.order - b.data.order);
@@ -33,7 +36,7 @@ const faq = [
   { q: '买了小火箭就能直接用吗？', a: '不能。在 App Store 买到的只是客户端，打开后节点列表是空的。还需要向机场购买套餐，拿到订阅链接并添加进去。客户端是一次性买断，机场套餐按月、按年或按流量付费，是两笔不同的支出。' },
   { q: '哪些机场支持小火箭直接导入订阅？', a: '按本站资料库，没有一家被确认可以在用户中心直接复制订阅链接。' + total + ' 家都写明支持导入小火箭等第三方客户端，但订阅需要购买后联系客服开通或索取。本站没有做过实际导入测试，不会把品牌宣传的支持当作已验证的兼容。' },
   { q: '小火箭支持哪些协议？', a: 'Shadowsocks、VMess、VLESS（含 REALITY）、Trojan、Hysteria2、TUIC 等在小火箭里都有对应的节点类型。资料库中写明协议的 ' + listed + ' 家机场，所列协议集中在 VLESS、Shadowsocks、Trojan 和 Hysteria2，均在支持范围内。' },
-  { q: '小火箭有 Windows、安卓或电脑版吗？', a: '没有。Shadowrocket 只在苹果的 App Store 销售，面向 iPhone 和 iPad，Apple 芯片的 Mac 可以安装 iPad 版。自称小火箭 Windows 版、安卓版或官网下载的站点都不是开发者的渠道。' },
+  { q: '小火箭有 Windows、安卓或电脑版吗？', a: '没有。Shadowrocket 只在苹果的 App Store 销售，适用设备是 iPhone、iPad、Mac 和 Apple TV。自称小火箭 Windows 版、安卓版或官网下载的站点都不是开发者的渠道。' },
   { q: '本站是 Shadowrocket 官方网站吗？', a: '不是。小火箭博客是个人运营的第三方资讯站，与 Shadowrocket 的开发者和 App Store 没有隶属或授权关系，不提供安装包、账号或节点。站内机场资料包含推广链接，通过链接购买时站长可能获得佣金。' },
 ];
 
@@ -60,7 +63,7 @@ const symptoms = [
         <p class="hero-slogan">从客户端配置到机场服务，探索适合苹果设备的网络连接方案。</p>
         <div class="cta">
           <a class="btn btn-p" href="/jichang/">探索小火箭机场</a>
-          <a class="btn btn-g" href="/xiaohuojian-jiaocheng/">查看小火箭使用指南</a>
+          <a class="btn btn-g" href="/academy/">查看小火箭使用指南</a>
         </div>
       </div>
       <div class="pad" aria-label="选小火箭机场前的三项核对">
@@ -84,7 +87,7 @@ const symptoms = [
     </div>
   </section>
 
-  <section class="sec" id="about-site">
+  <section class="sec tight" id="about-site">
     <div class="wrap cols">
       <div class="prose">
         <span class="kicker">关于小火箭博客</span>
@@ -101,11 +104,17 @@ const symptoms = [
           </tbody>
         </table></div>
         <p>本站是第三方资讯站，不是 Shadowrocket 官方网站，不提供安装包、账号或节点。机场资料包含推广链接，站长可能从中获得佣金；推荐排序是站长的主观推荐，不是测速名次。</p>
+        <p class="jump"><a href="/shadowrocket/">Shadowrocket 客户端知识中心</a><a href="/download/">下载中心与正版购买</a><a href="/academy/">十二节课教学学院</a><a href="#tuijian">21 家推荐机场</a></p>
       </div>
       <aside>
         <div class="toc">
           <p>本页内容</p>
           <ol>
+            <li><a href="#download">Shadowrocket 下载</a></li>
+            <li><a href="#zhengban">正版购买说明</a></li>
+            <li><a href="#devices">设备安装教程</a></li>
+            <li><a href="#apple-id">Apple ID 核对</a></li>
+            <li><a href="#academy">小火箭教学学院</a></li>
             <li><a href="#tuijian">小火箭机场推荐</a></li>
             <li><a href="#all">全部机场与兼容性</a></li>
             <li><a href="#jianrong">订阅兼容性分类</a></li>
@@ -123,13 +132,74 @@ const symptoms = [
     </div>
   </section>
 
-  <!-- 02 重点品牌 -->
-  <section class="sec alt" id="tuijian">
+  <!-- A 下载与正版购买说明 -->
+  <section class="sec tight alt" id="download">
     <div class="wrap">
       <div class="sec-h">
-        <div><span class="kicker">小火箭机场推荐</span><h2>站长推荐的 {top.length} 家小火箭机场</h2></div>
-        <p>顺序是站长的主观推荐，不是测速名次；站长与这些机场存在推广合作关系。每张卡片把“最低价”和“小火箭可用的最低套餐”分开列出。</p>
+        <div><span class="sub-en">SHADOWROCKET DOWNLOAD &amp; INSTALLATION CENTER</span><h2>Shadowrocket 下载与正版购买说明</h2></div>
+        <p><a class="more" href="/download/">进入下载中心 →</a></p>
       </div>
+      <div class="cols">
+        <div class="prose">
+          <p>Shadowrocket 小火箭是一款基于规则的网络代理客户端，提供网络配置、代理协议管理、节点连接及流量统计等功能。本站整理 iPhone、iPad、Mac、Windows、Android 和 Linux 六大设备平台的客户端获取方式、系统兼容性、安装要求及网络配置知识。</p>
+          <p>苹果设备用户可通过 App Store 核对并购买正版 Shadowrocket；其他操作系统用户应先确认软件开发者、官方支持状态及安装包来源，再选择合适的网络代理客户端。完成安装后，可使用已有的合规订阅配置进行连接验证。</p>
+          <p class="small muted">本站提供第三方资讯及教学指南，不代表 Shadowrocket 官方开发团队。Windows、Android、Linux 没有可核实的官方版本，对应卡片不设下载按钮。</p>
+        </div>
+        <aside>
+          <div class="side-box" id="zhengban" style="margin-top:0">
+            <p><strong>正版身份核对</strong></p>
+            <ul>
+              <li>应用名称：{APP.name}</li>
+              <li>开发者：{APP.developer}</li>
+              <li>App Store 应用 ID：{APP.appId}</li>
+              <li>核查日期：{APP.checked}</li>
+            </ul>
+            <p style="margin-top:.7rem"><a class="btn btn-p" href={APP.store} rel="noopener" target="_blank">App Store 官方页面</a></p>
+          </div>
+        </aside>
+      </div>
+      <div id="devices"><DeviceCards h="h3" /></div>
+    </div>
+  </section>
+
+  <!-- B 商店地区与 Apple ID 核对 -->
+  <section class="sec tight" id="apple-id">
+    <div class="wrap">
+      <div class="sec-h">
+        <div><span class="sub-en">APPLE ACCOUNT &amp; STORE REGION VERIFICATION</span><h2>商店地区与 Apple ID 核对</h2></div>
+        <p>在购买及安装 Shadowrocket 小火箭之前，建议先核对 Apple 账户所属商店地区、应用上架状态、购买记录及设备系统版本，避免因账户地区、付款方式或软件身份不一致造成安装失败。<a class="more" href="/apple-id/">核对指南 →</a></p>
+      </div>
+      <div class="grid g4">
+        <div class="card link"><div class="num">CHECK 01</div><h3><a href="/apple-id/#region">Apple 账户所属地区核对</a></h3><p>在哪里看当前的商店地区，更改地区前对余额、订阅和家人共享的要求。</p></div>
+        <div class="card link"><div class="num">CHECK 02</div><h3><a href="/apple-id/#identity">Shadowrocket 正版身份核对</a></h3><p>应用名称、开发者、应用 ID 三项对得上，才是这款应用。</p></div>
+        <div class="card link"><div class="num">CHECK 03</div><h3><a href="/apple-id/#purchase">应用购买状态与设备兼容性</a></h3><p>这个账户买过没有，设备的系统版本够不够，家人共享是否可用。</p></div>
+        <div class="card link"><div class="num">CHECK 04</div><h3><a href="/apple-id/#security">安装后的账户安全检查</a></h3><p>双重认证、设备列表、不在 iCloud 位置登录别人的账户。</p></div>
+      </div>
+      <p class="small muted" style="margin-top:.9rem">本站不提供、不出售、不共享任何 Apple 账户，也没有任何要求填写账户密码或验证码的表单。</p>
+    </div>
+  </section>
+
+  <!-- C 教学学院 -->
+  <section class="sec tight alt" id="academy">
+    <div class="wrap">
+      <div class="sec-h">
+        <div><span class="sub-en">SHADOWROCKET LEARNING ACADEMY</span><h2>Shadowrocket 小火箭教学学院</h2></div>
+        <p>从正版下载、设备安装到订阅配置与网络优化，系统学习小火箭客户端知识。<a class="more" href="/academy/">全部 {LESSONS.length} 节课程 →</a></p>
+      </div>
+      <LessonCards compact h="h3" />
+    </div>
+  </section>
+
+  <!-- 02 重点品牌 -->
+  <section class="sec tight" id="tuijian">
+    <div class="wrap">
+      <div class="sec-h">
+        <div><span class="kicker">小火箭机场推荐</span><h2>2027 小火箭机场推荐｜Shadowrocket 订阅兼容性与品牌选购</h2></div>
+        <p>以下 {top.length} 家按站长的推荐排序排列。排序是站长的主观推荐，不是测速名次；站长与这些机场存在推广合作关系。每张卡片把“最低价”和“小火箭可用的最低套餐”分开列出。</p>
+      </div>
+      <nav class="jump" aria-label="21 家推荐机场快捷跳转" style="margin-bottom:1.2rem">
+        {top.map((b) => <a href={`#b-${b.slug}`}><b>{rankLabel(b)}</b>{b.name}</a>)}
+      </nav>
       <div class="bgrid">
         {top.map((b) => <BrandCard b={b} />)}
       </div>
@@ -261,7 +331,7 @@ const symptoms = [
         <p>它只在 App Store 销售，一次性买断，面向 iPhone 和 iPad。没有 Windows 版、安卓版，也没有官网安装包。</p>
       </div>
       <div class="grid g3">
-        <div class="card link"><div class="num">获取</div><h3><a href="/shadowrocket-xiazai/">Shadowrocket 下载说明</a></h3><p>App Store 官方应用页面、开发者名称、支持的设备，以及不该使用的获取方式。</p></div>
+        <div class="card link"><div class="num">获取</div><h3><a href="/download/">Shadowrocket 下载说明</a></h3><p>App Store 官方应用页面、开发者名称、支持的设备，以及不该使用的获取方式。</p></div>
         <div class="card link"><div class="num">设备</div><h3><a href="/iphone-xiaohuojian/">苹果手机小火箭怎么用</a></h3><p>iPhone 上的安装、首次授权、日常只需要动的三处设置，以及 iOS 给它划的边界。</p></div>
         <div class="card link"><div class="num">对比</div><h3><a href="/blog/xiaohuojian-he-clash/">小火箭与 Clash 对比</a></h3><p>两者的平台、订阅格式和规则写法有什么不同，节点能不能共用。</p></div>
       </div>
@@ -283,7 +353,7 @@ const symptoms = [
     <div class="wrap">
       <div class="sec-h">
         <div><span class="kicker">苹果设备使用教程</span><h2>从下载到用顺的七个步骤</h2></div>
-        <p><a class="more" href="/xiaohuojian-jiaocheng/">完整使用教程 →</a></p>
+        <p><a class="more" href="/academy/">完整使用教程 →</a></p>
       </div>
       <div class="grid g4">
         <div class="card link"><div class="num">STEP 1–2</div><h3><a href="/blog/xiazai-he-meiqu-apple-id/">下载小火箭</a></h3><p>非国区 Apple ID、礼品卡付款，以及为什么只在 App Store 登录。</p></div>

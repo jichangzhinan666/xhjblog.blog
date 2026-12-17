@@ -1,0 +1,143 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import DeviceCards from '../../components/DeviceCards.astro';
+import LessonHead from '../../components/LessonHead.astro';
+import LessonFoot from '../../components/LessonFoot.astro';
+import { APP, DEVICES } from '../../data/academy';
+import { SITE } from '../../lib/site';
+import { articleLd, faqLd, clean } from '../../lib/schema';
+
+const path = '/download/';
+const title = 'Shadowrocket 下载｜小火箭正版购买与多设备安装指南';
+const desc = 'Shadowrocket 小火箭下载中心：App Store 官方应用页面、开发者与应用 ID 核对资料，iPhone、iPad、Mac 的正版获取与安装指南，以及 Windows、Android、Linux 没有官方版本时的替代客户端与安装包来源核查方法。本站不提供安装文件。';
+const official = DEVICES.filter((d) => d.status === 'official');
+const none = DEVICES.filter((d) => d.status === 'none');
+
+const faq = [
+  { q: 'Shadowrocket 在哪里下载？', a: '只有一个正规渠道，Apple 的 App Store。应用名称 Shadowrocket，开发者 Shadow Launch Technology Limited，应用 ID 932747118。中国大陆区的 App Store 没有上架，需要使用其他国家或地区的 Apple 账户。' },
+  { q: '有没有 Shadowrocket 的安装包可以直接下载？', a: '没有官方的 IPA、APK、EXE 或 DMG 安装包。网上以此为名的文件来源无法确认，代理类软件能看到设备的全部网络流量，安装来路不明的版本风险很高。本站不提供任何安装文件。' },
+  { q: 'Shadowrocket 多少钱？', a: '它是一次性付费应用。' + APP.checked + ' 核对美国区 App Store 时的标价是 ' + APP.usPrice + '。不同地区价格不同，也可能调整，以你登录的那个地区的 App Store 页面为准。' },
+  { q: 'Windows 和安卓可以下载小火箭吗？', a: '不可以。App Store 页面与开发者网站列出的适用设备只有 iPhone、iPad、Mac 和 Apple TV。Windows、Android、Linux 上要使用其他代理客户端，本站在对应页面说明了可选的类型和核对安装包来源的方法。' },
+  { q: '下载后为什么里面是空的？', a: '这是正常的。Shadowrocket 只是客户端，不带任何节点。需要向机场购买套餐、拿到订阅链接并添加进去，节点才会出现。' },
+];
+---
+<Base
+  title={title}
+  description={desc}
+  path={path}
+  ogType="article"
+  crumbs={[{ name: '下载中心', href: path }]}
+  jsonld={clean([
+    articleLd({ path, title, description: desc, published: SITE.updated, modified: SITE.updated, type: 'TechArticle' }),
+    { '@type': 'ItemList', name: 'Shadowrocket 各设备获取与安装指南', numberOfItems: DEVICES.length, itemListElement: DEVICES.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: d.cardTitle, url: `${SITE.url}/download/${d.slug}/` })) },
+    faqLd(faq),
+  ])}
+  published={SITE.updated}
+  modified={SITE.updated}
+>
+  <div class="wrap page">
+    <header class="page-h">
+      <p class="kicker">SHADOWROCKET DOWNLOAD &amp; INSTALLATION CENTER</p>
+      <h1>Shadowrocket 下载中心：正版购买与多设备安装指南</h1>
+      <p class="lead">Shadowrocket 小火箭是一款基于规则的网络代理客户端。这里整理 iPhone、iPad、Mac、Windows、Android 和 Linux 六类设备上的获取方式、系统要求和安装要点。苹果设备走 App Store；其余系统没有官方版本，先核对软件来源再选客户端。</p>
+      <p class="byline"><span>官方信息核查 {APP.checked}</span><span>整理 <a href="/about/">孟子南</a></span></p>
+    </header>
+
+    <div class="callout">
+      <p><strong>本站的身份：</strong>第三方资讯与教学站，不代表 Shadowrocket 的开发团队，不是官方下载平台。本页没有任何安装文件，苹果设备的入口直接指向 Apple 的 App Store 页面。</p>
+    </div>
+
+    <LessonHead path={path} />
+
+    <h2 id="verify">正版应用身份核对资料</h2>
+    <dl class="kv">
+      <dt>应用名称</dt><dd>{APP.name}</dd>
+      <dt>开发者</dt><dd>{APP.developer}</dd>
+      <dt>App Store 应用 ID</dt><dd>{APP.appId}</dd>
+      <dt>官方商店页面</dt><dd><a href={APP.store} rel="noopener" target="_blank">{APP.store}</a></dd>
+      <dt>开发者网站</dt><dd><a href={APP.devSite} rel="noopener" target="_blank">{APP.devSite}</a>（App Store 页面上的“开发者网站”链接指向此地址）</dd>
+      <dt>适用设备</dt><dd>{APP.platforms}</dd>
+      <dt>分类与大小</dt><dd>{APP.category}，{APP.size}</dd>
+      <dt>价格</dt><dd>一次性付费，美国区标价 {APP.usPrice}</dd>
+      <dt>家人共享</dt><dd>{APP.familySharing}</dd>
+      <dt>核对时的版本</dt><dd>{APP.version}</dd>
+      <dt>核查日期与方式</dt><dd>{APP.checked}，逐项读取美国区 App Store 应用页面与开发者网站</dd>
+    </dl>
+    <p class="small muted">售价、版本、系统要求和各地区的上架状态会变化，以 App Store 与开发者当前发布的内容为准。本站没有把任何第三方网站自称官方的说法当作依据。</p>
+    <p><a class="btn btn-p" href={APP.store} rel="noopener" target="_blank">前往 App Store 的 Shadowrocket 页面</a> <a class="btn btn-o" href="/apple-id/">先核对商店地区与 Apple ID</a></p>
+
+    <h2 id="devices">六类设备的获取方式</h2>
+    <p>{official.map((d) => d.name).join('、')} 有官方版本，通过 App Store 获取。{none.map((d) => d.name).join('、')} 没有 Shadowrocket，这三张卡片没有下载按钮，进去看到的是替代方案和来源核查方法。</p>
+    <DeviceCards h="h3" />
+
+    <h2 id="more-devices">其他已确认支持的设备</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>设备</th><th>支持状态</th><th>系统要求</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>Apple TV</td><td><span class="tag tag-listed">官方支持</span></td><td>{APP.req.tvos}</td><td>App Store 页面的适用设备中列有 Apple TV。使用方式见<a href="/blog/ipad-mac-appletv/">iPad、Mac 与 Apple TV 上怎么用</a></td></tr>
+        <tr><td>Apple Vision Pro</td><td><span class="tag tag-n">页面列有系统要求</span></td><td>{APP.req.visionos}</td><td>App Store 页面的兼容性信息里出现了 visionOS 的要求，本站没有进一步核实使用情况</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="cols">
+      <article class="prose">
+        <h2 id="steps">苹果设备上的获取流程</h2>
+        <ol class="flow"><li>核对商店地区</li><li>App Store 搜索</li><li>核对开发者与应用 ID</li><li>购买下载</li><li>允许 VPN 配置</li><li>添加订阅</li></ol>
+        <ol class="steps">
+          <li><strong>核对账户的商店地区。</strong>大陆区没有上架。在 设置 → 姓名 → 媒体与购买项目 里查看当前账户和地区，详见<a href="/apple-id/">商店地区与 Apple ID 核对</a>。</li>
+          <li><strong>在 App Store 里搜索 Shadowrocket。</strong>进入应用页面，核对开发者是 {APP.developer}。</li>
+          <li><strong>购买并下载。</strong>一次性付费。以前用同一账户买过的，按钮显示为云朵图标，可以直接下载。</li>
+          <li><strong>首次连接时允许添加 VPN 配置。</strong>这是系统对代理类应用的统一要求。</li>
+          <li><strong>添加机场订阅。</strong>应用本身不带节点，见<a href="/blog/daoru-dingyue/">怎么导入订阅链接</a>。</li>
+        </ol>
+        <p>各设备的细节不同：<a href="/download/iphone/">iPhone</a> 重点在安装前的核对，<a href="/download/ipad/">iPad</a> 重点在已购恢复和家人共享，<a href="/download/mac/">Mac</a> 重点在系统授权和与其他代理软件并存。</p>
+
+        <h2 id="no-official">没有官方版本的系统怎么办</h2>
+        <p>Windows、Android、Linux 用户有两条路：</p>
+        <ul>
+          <li><strong>机场官方客户端。</strong>资料库里多数机场提供 Windows 和 Android 客户端，账号登录即可使用，由机场自己发布。</li>
+          <li><strong>其他代理客户端。</strong>各系统上都有长期维护的开源客户端，机场的订阅通常可以导入其中。</li>
+        </ul>
+        <p>不管选哪一种，安装前都应该核对四样：软件的开发者是谁、是否来自它自己的发布渠道、安装包有没有数字签名、SHA-256 校验值是否与发布页一致。分系统的做法见<a href="/download/windows/">Windows</a>、<a href="/download/android/">Android</a>、<a href="/download/linux/">Linux</a>。</p>
+
+        <h2 id="never">不要这样获取</h2>
+        <ul>
+          <li><strong>自称官网的下载站。</strong>Shadowrocket 没有提供安装包的官网。辨别方法见<a href="/blog/guanwang-zhenjia/">小火箭官网真假辨别</a>。</li>
+          <li><strong>破解版、修改版 IPA，或要求安装描述文件、企业证书的页面。</strong>这些都不是 App Store 的安装方式。</li>
+          <li><strong>名为“小火箭”的 APK 或 EXE。</strong>官方没有这两个系统的版本，文件只能是别的软件。</li>
+          <li><strong>共享 Apple ID。</strong>在 iCloud 位置登录他人账户可能导致设备被远程锁定，见<a href="/blog/gongxiang-zhanghao-fengxian/">共享账号的风险</a>。</li>
+        </ul>
+        <p>本站不提供、不转存任何安装文件，也不提供任何 Apple 账户。</p>
+
+        <h2 id="after">装好之后</h2>
+        <p>完成安装只是开始。可以用已有的合规订阅做一次连接验证：添加订阅、做延迟测试、选一个节点连接、打开一个需要代理的网站。</p>
+        <p>还没有订阅，先看<a href="/jichang/">小火箭机场品牌库</a>和<a href="/jianrong/">订阅兼容性数据库</a>；想系统地学一遍，去<a href="/academy/">教学学院</a>；想了解这款客户端的全貌，看<a href="/shadowrocket/">Shadowrocket 客户端知识中心</a>。</p>
+
+        <LessonFoot path={path} />
+        <Faq items={faq} />
+        <AuthorCard />
+      </article>
+      <aside>
+        <div class="toc">
+          <p>本页目录</p>
+          <ol>
+            <li><a href="#verify">正版身份核对资料</a></li>
+            <li><a href="#devices">六类设备</a></li>
+            <li><a href="#more-devices">其他设备</a></li>
+            <li><a href="#steps">苹果设备获取流程</a></li>
+            <li><a href="#no-official">没有官方版本怎么办</a></li>
+            <li><a href="#never">不要这样获取</a></li>
+            <li><a href="#after">装好之后</a></li>
+            <li><a href="#faq">常见问题</a></li>
+          </ol>
+        </div>
+        <div class="side-box">
+          <p><strong>设备安装教程</strong></p>
+          <ul>{DEVICES.map((d) => <li><a href={`/download/${d.slug}/`}>{d.name}</a> <span class="muted small">{d.statusText}</span></li>)}</ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>

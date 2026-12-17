@@ -1,9 +1,9 @@
 {
  "summary": {
-  "ranAt": "2026-12-17T10:24:27.619Z",
-  "htmlPages": 115,
-  "indexable": 114,
-  "pass": 22,
+  "ranAt": "2026-12-17T10:45:09.676Z",
+  "htmlPages": 123,
+  "indexable": 122,
+  "pass": 24,
   "warning": 1,
   "fail": 0
  },
@@ -29,7 +29,7 @@
    "id": "T1",
    "name": "Title 存在且唯一",
    "status": "PASS",
-   "detail": "缺失 0，重复 0，共 114 个可索引页",
+   "detail": "缺失 0，重复 0，共 122 个可索引页",
    "evidence": []
   },
   {
@@ -78,7 +78,7 @@
    "id": "S1",
    "name": "JSON-LD 可解析",
    "status": "PASS",
-   "detail": "共 114 段；类型分布 AboutPage×1，Person×2，BreadcrumbList×113，BlogPosting×36，FAQPage×68，Blog×1，Article×54，WebApplication×3，CollectionPage×9，TechArticle×7，WebSite×1，ItemList×1",
+   "detail": "共 122 段；类型分布 AboutPage×1，Person×2，BreadcrumbList×121，CollectionPage×10，ItemList×3，FAQPage×76，TechArticle×16，BlogPosting×36，Blog×1，Article×52，WebApplication×3，WebSite×1",
    "evidence": []
   },
   {
@@ -120,7 +120,7 @@
    "id": "A1",
    "name": "推广链接带 rel=\"sponsored nofollow\"",
    "status": "PASS",
-   "detail": "推广链接 94 处，缺少属性 0 处；外链域名 35 个",
+   "detail": "推广链接 94 处，缺少属性 0 处；外链域名 37 个",
    "evidence": []
   },
   {
@@ -134,14 +134,14 @@
    "id": "I1",
    "name": "图片带 alt",
    "status": "PASS",
-   "detail": "img 标签共 314 个，缺 alt 0 个",
+   "detail": "img 标签共 330 个，缺 alt 0 个",
    "evidence": []
   },
   {
    "id": "M1",
    "name": "Sitemap 覆盖全部可索引页且无多余地址",
    "status": "PASS",
-   "detail": "sitemap 114 条，可索引页 114 个，缺 0，多 0",
+   "detail": "sitemap 122 条，可索引页 122 个，缺 0，多 0",
    "evidence": []
   },
   {
@@ -162,14 +162,28 @@
    "id": "W1",
    "name": "可索引页正文汉字数 ≥ 400",
    "status": "PASS",
-   "detail": "偏薄 0 个；全站正文汉字约 229426",
+   "detail": "偏薄 0 个；全站正文汉字约 251600",
+   "evidence": []
+  },
+  {
+   "id": "V3",
+   "name": "正文没有未渲染的 Markdown 标记",
+   "status": "PASS",
+   "detail": "残留 0 页（node scripts/fix-bold.mjs 可修）",
+   "evidence": []
+  },
+  {
+   "id": "V4",
+   "name": "站内没有指向安装包或描述文件的链接",
+   "status": "PASS",
+   "detail": "命中 0 处",
    "evidence": []
   },
   {
    "id": "V2",
    "name": "非官方声明出现在每个页面",
    "status": "PASS",
-   "detail": "含声明页面 115/115",
+   "detail": "含声明页面 123/123",
    "evidence": []
   },
   {
@@ -194,6 +208,20 @@
    "descLen": 106,
    "h1": "关于作者孟子南，和这个小火箭博客",
    "hans": 1011
+  },
+  {
+   "path": "/academy/",
+   "title": "Shadowrocket 小火箭使用教程｜正版安装、订阅配置与网络知识 - 小火箭博客",
+   "descLen": 102,
+   "h1": "Shadowrocket 小火箭教学学院",
+   "hans": 1840
+  },
+  {
+   "path": "/apple-id/",
+   "title": "小火箭 Apple ID 与商店地区核对｜Shadowrocket 正版购买指南 - 小火箭博客",
+   "descLen": 108,
+   "h1": "Shadowrocket 商店地区与 Apple ID 核对指南",
+   "hans": 2290
   },
   {
    "path": "/blog/anxu-lianjie/",
@@ -221,14 +249,14 @@
    "title": "用 iPhone 上的小火箭给电脑共享代理：原理、限制与安全提醒 - 小火箭博客",
    "descLen": 115,
    "h1": "用 iPhone 上的小火箭给电脑共享代理：原理、限制与安全提醒",
-   "hans": 2249
+   "hans": 2245
   },
   {
    "path": "/blog/daoru-dingyue/",
    "title": "小火箭怎么导入订阅链接：四种添加方式与更新设置 - 小火箭博客",
    "descLen": 88,
    "h1": "小火箭怎么导入订阅链接：四种添加方式与更新设置",
-   "hans": 1865
+   "hans": 2029
   },
   {
    "path": "/blog/dingyue-gengxin-shibai/",
@@ -277,7 +305,7 @@
    "title": "小火箭官网是哪个？假官网、电脑版与安卓版怎么辨别 - 小火箭博客",
    "descLen": 109,
    "h1": "小火箭官网是哪个？假官网、电脑版与安卓版怎么辨别",
-   "hans": 1598
+   "hans": 1599
   },
   {
    "path": "/blog/haodian-fare/",
@@ -298,14 +326,14 @@
    "title": "小火箭文章目录｜Shadowrocket 教程、订阅配置与排障 - 小火箭博客",
    "descLen": 89,
    "h1": "小火箭文章目录：从装上到用顺的 36 篇原创文章",
-   "hans": 3952
+   "hans": 3950
   },
   {
    "path": "/blog/ipad-mac-appletv/",
    "title": "小火箭在 iPad、Mac 和 Apple TV 上怎么用：买一次能装几台 - 小火箭博客",
-   "descLen": 113,
+   "descLen": 98,
    "h1": "小火箭在 iPad、Mac 和 Apple TV 上怎么用：买一次能装几台",
-   "hans": 1964
+   "hans": 1999
   },
   {
    "path": "/blog/jichang-neng-kandao-shenme/",
@@ -375,7 +403,7 @@
    "title": "小火箭是什么？Shadowrocket 与机场、VPN 的关系 - 小火箭博客",
    "descLen": 94,
    "h1": "小火箭是什么？Shadowrocket 与机场、VPN 的关系",
-   "hans": 1507
+   "hans": 1672
   },
   {
    "path": "/blog/tuikuan-shiyong-zhengce/",
@@ -396,14 +424,14 @@
    "title": "小火箭和 Clash 有什么区别？节点能共用吗、iPhone 选哪个 - 小火箭博客",
    "descLen": 92,
    "h1": "小火箭和 Clash 有什么区别？节点能共用吗、iPhone 选哪个",
-   "hans": 1701
+   "hans": 1698
   },
   {
    "path": "/blog/xiaohuojian-jichang-zenme-xuan/",
    "title": "小火箭机场怎么选：先看订阅、协议和退路，再比价格 - 小火箭博客",
    "descLen": 91,
    "h1": "小火箭机场怎么选：先看订阅、协议和退路，再比价格",
-   "hans": 2119
+   "hans": 2288
   },
   {
    "path": "/blog/xiazai-he-meiqu-apple-id/",
@@ -424,7 +452,7 @@
    "title": "小火箭延迟测试 ICMP、TCP、CONNECT 有什么区别 - 小火箭博客",
    "descLen": 122,
    "h1": "小火箭延迟测试 ICMP、TCP、CONNECT 有什么区别",
-   "hans": 2165
+   "hans": 2318
   },
   {
    "path": "/blog/youhuima-zenme-yong/",
@@ -501,7 +529,56 @@
    "title": "小火箭大流量机场｜每月1000GB以上套餐整理 - 小火箭博客",
    "descLen": 104,
    "h1": "小火箭大流量机场：每月 1000 GB 以上的套餐有哪些",
-   "hans": 1719
+   "hans": 1710
+  },
+  {
+   "path": "/download/android/",
+   "title": "Android 网络代理客户端指南｜安卓上的“小火箭”是什么 - 小火箭博客",
+   "descLen": 105,
+   "h1": "Android 网络代理客户端指南",
+   "hans": 2032
+  },
+  {
+   "path": "/download/",
+   "title": "Shadowrocket 下载｜小火箭正版购买与多设备安装指南 - 小火箭博客",
+   "descLen": 139,
+   "h1": "Shadowrocket 下载中心：正版购买与多设备安装指南",
+   "hans": 2046
+  },
+  {
+   "path": "/download/ipad/",
+   "title": "iPad 小火箭下载与安装｜已购恢复、家人共享与分屏 - 小火箭博客",
+   "descLen": 112,
+   "h1": "iPad 小火箭下载与安装教程",
+   "hans": 1560
+  },
+  {
+   "path": "/download/iphone/",
+   "title": "iPhone 小火箭下载与安装｜App Store 购买到首次连接 - 小火箭博客",
+   "descLen": 114,
+   "h1": "iPhone 小火箭下载与安装教程",
+   "hans": 1922
+  },
+  {
+   "path": "/download/linux/",
+   "title": "Linux 网络代理客户端指南｜开源客户端、校验与权限 - 小火箭博客",
+   "descLen": 119,
+   "h1": "Linux 网络代理客户端指南",
+   "hans": 1757
+  },
+  {
+   "path": "/download/mac/",
+   "title": "Mac Shadowrocket 安装指南｜App Store 获取与系统授权 - 小火箭博客",
+   "descLen": 114,
+   "h1": "Mac Shadowrocket 安装指南",
+   "hans": 1703
+  },
+  {
+   "path": "/download/windows/",
+   "title": "Windows 网络代理客户端指南｜没有 Shadowrocket 版本怎么办 - 小火箭博客",
+   "descLen": 124,
+   "h1": "Windows 网络代理客户端指南",
+   "hans": 2189
   },
   {
    "path": "/fangfa/",
@@ -543,21 +620,21 @@
    "title": "小火箭故障排查｜超时、连不上、订阅失败症状对照表 - 小火箭博客",
    "descLen": 90,
    "h1": "小火箭故障排查：先对症状，再找原因",
-   "hans": 1823
+   "hans": 1972
   },
   {
    "path": "/",
    "title": "2027小火箭机场推荐｜Shadowrocket订阅、VPN与梯子选购指南",
    "descLen": 85,
    "h1": "2027 小火箭机场推荐",
-   "hans": 10751
+   "hans": 13277
   },
   {
    "path": "/iphone-xiaohuojian/",
    "title": "苹果手机小火箭怎么用｜iPhone安装、设置与省电 - 小火箭博客",
    "descLen": 105,
    "h1": "苹果手机小火箭：在 iPhone 上从安装到日常使用",
-   "hans": 1284
+   "hans": 1273
   },
   {
    "path": "/jiage/",
@@ -641,7 +718,7 @@
    "title": "小火箭机场大全｜34 家机场品牌、套餐价格与订阅兼容性 - 小火箭博客",
    "descLen": 98,
    "h1": "小火箭机场品牌库：34 家机场的套餐、协议与订阅兼容性",
-   "hans": 10097
+   "hans": 12307
   },
   {
    "path": "/jichang/jilianyun/",
@@ -823,7 +900,7 @@
    "title": "便宜小火箭机场｜月付20元内与年付小包整理 - 小火箭博客",
    "descLen": 87,
    "h1": "便宜小火箭机场：月付 20 元以内的有哪些，便宜在哪",
-   "hans": 1543
+   "hans": 1534
   },
   {
    "path": "/privacy/",
@@ -833,18 +910,18 @@
    "hans": 526
   },
   {
+   "path": "/shadowrocket/",
+   "title": "Shadowrocket 小火箭｜客户端功能、正版下载与使用教程 - 小火箭博客",
+   "descLen": 106,
+   "h1": "Shadowrocket 小火箭客户端知识中心",
+   "hans": 1667
+  },
+  {
    "path": "/shadowrocket-dingyue/",
    "title": "Shadowrocket订阅推荐｜小火箭订阅怎么选、怎么拿 - 小火箭博客",
    "descLen": 102,
    "h1": "Shadowrocket 订阅推荐：先弄清订阅是什么，再谈选哪家",
-   "hans": 2210
-  },
-  {
-   "path": "/shadowrocket-xiazai/",
-   "title": "Shadowrocket下载｜小火箭App Store官方下载说明 - 小火箭博客",
-   "descLen": 116,
-   "h1": "Shadowrocket 下载：唯一的正规渠道是 App Store",
-   "hans": 1146
+   "hans": 2201
   },
   {
    "path": "/terms/",
@@ -858,35 +935,28 @@
    "title": "稳定小火箭机场怎么判断｜看什么、测什么、问什么 - 小火箭博客",
    "descLen": 95,
    "h1": "稳定小火箭机场：没有现成的答案，但有判断的方法",
-   "hans": 2117
-  },
-  {
-   "path": "/xiaohuojian-jiaocheng/",
-   "title": "小火箭使用教程｜从下载、导入订阅到分流的完整步骤 - 小火箭博客",
-   "descLen": 106,
-   "h1": "小火箭使用教程：七步从零用起来",
-   "hans": 1323
+   "hans": 2108
   },
   {
    "path": "/xiaohuojian-jiedian/",
    "title": "小火箭节点推荐｜香港、日本、美国节点怎么选 - 小火箭博客",
    "descLen": 94,
    "h1": "小火箭节点推荐：按用途选地区，而不是找“最快的节点”",
-   "hans": 2359
+   "hans": 2350
   },
   {
    "path": "/xiaohuojian-tizi/",
    "title": "小火箭梯子怎么选｜梯子、机场与Shadowrocket的关系 - 小火箭博客",
    "descLen": 99,
    "h1": "小火箭梯子：梯子是服务，小火箭是工具",
-   "hans": 1489
+   "hans": 1480
   },
   {
    "path": "/xiaohuojian-vpn/",
    "title": "小火箭VPN是什么｜Shadowrocket与VPN的区别和用法 - 小火箭博客",
    "descLen": 108,
    "h1": "小火箭 VPN：它是代理客户端，不是 VPN 服务",
-   "hans": 1581
+   "hans": 1572
   },
   {
    "path": "/xieyi/hysteria2/",
@@ -900,7 +970,7 @@
    "title": "小火箭协议手册｜Shadowrocket 各节点类型的字段说明 - 小火箭博客",
    "descLen": 104,
    "h1": "小火箭协议手册：每种节点类型的字段说明",
-   "hans": 970
+   "hans": 1129
   },
   {
    "path": "/xieyi/shadowsocks/",
@@ -963,7 +1033,7 @@
    "title": "小火箭入门｜是什么、怎么下载、官网与购买 - 小火箭博客",
    "descLen": 96,
    "h1": "小火箭入门：从弄清它是什么开始",
-   "hans": 798
+   "hans": 796
   },
   {
    "path": "/zhuanti/xianlu/",
@@ -984,7 +1054,7 @@
    "title": "小火箭专线机场｜IEPL、IPLC专线机场资料整理 - 小火箭博客",
    "descLen": 95,
    "h1": "小火箭专线机场：IEPL、IPLC 是什么，哪些机场写了专线",
-   "hans": 2514
+   "hans": 2505
   }
  ]
 }

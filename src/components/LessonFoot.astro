@@ -1,0 +1,22 @@
+---
+import { lessonOf, lessonNo, pad2 } from '../data/academy';
+interface Props { path: string }
+const l = lessonOf(Astro.props.path);
+const prev = l ? lessonNo(l.no - 1) : null;
+const next = l ? lessonNo(l.no + 1) : null;
+---
+{l && (
+  <section class="lesson-foot" aria-label="课程小结与导航">
+    <h2 id="lesson-summary">本节课程总结</h2>
+    <p>{l.summary}</p>
+    {l.more.length > 0 && <p class="small">延伸阅读：{l.more.map((m, i) => (<>{i > 0 && '、'}<a href={m.href}>{m.label}</a></>))}。选机场时的订阅政策见<a href="/jianrong/">订阅兼容性数据库</a>。</p>}
+    <nav class="lesson-nav" aria-label="上一节与下一节">
+      {prev ? <a href={prev.href} rel="prev"><span>上一节 · LESSON {pad2(prev.no)}</span>{prev.title}</a> : <a href="/academy/"><span>课程目录</span>教学学院</a>}
+      {next ? <a href={next.href} rel="next"><span>下一节 · LESSON {pad2(next.no)}</span>{next.title}</a> : <a href="/academy/"><span>课程完成</span>返回教学学院</a>}
+    </nav>
+  </section>
+)}
+<script is:inline define:vars={{ no: l?.no ?? 0 }}>
+  // 只在读者自己的浏览器里记录“看过哪几节”，不上传
+  if (no) { try { var k = 'xhj-academy', d = JSON.parse(localStorage.getItem(k) || '[]'); if (d.indexOf(no) < 0) { d.push(no); localStorage.setItem(k, JSON.stringify(d)); } } catch (e) {} }
+</script>

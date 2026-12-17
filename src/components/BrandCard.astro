@@ -19,6 +19,7 @@ const core = (b.positioning ?? '').replace(/（[^）]*）/g, '');
 ---
 <article
   class="bcard"
+  id={`b-${b.slug}`}
   data-rank={b.rank}
   data-feat={b.featured ? '1' : '0'}
   data-compat={c.level}
@@ -49,17 +50,20 @@ const core = (b.positioning ?? '').replace(/（[^）]*）/g, '');
   <dl class="bcard-dl">
     <dt>线路类型</dt><dd>{or(b.lineType)}</dd>
     <dt>协议</dt><dd>{b.protocols.length ? b.protocols.map((p) => <><a href={`/xieyi/${PROTO_SLUG[p]}/`}>{p}</a>{' '}</>) : '待更新'}</dd>
-    <dt>订阅申请</dt><dd>{b.subConfirmed ? `站长已确认：${b.subGet}` : or(b.subGet)}</dd>
+    <dt>小火箭订阅</dt><dd><a class={`tag tag-c${c.level}`} href="/jianrong/">{COMPAT[c.level as 'A'].short}</a> {b.subConfirmed ? `站长已确认：${b.subGet}` : or(b.subGet)}</dd>
+    <dt>需联系客服</dt><dd>{/客服/.test(b.subGet ?? '') ? '需要，购买后向客服开通或索取' : '待更新'}</dd>
+    <dt>适用套餐</dt><dd>{c.planScope ?? '待更新，资料未按套餐注明'}</dd>
     <dt>设备限制</dt><dd>{or(b.devices)}</dd>
     <dt>入门套餐</dt><dd>{b.entry ? `${b.entry.name}：¥${b.entry.monthly}/月，${b.entry.gbPerMonth} GB/月` : '待更新'}</dd>
     <dt>年付最低</dt><dd>{b.yearlyMin ? `${b.yearlyMin.name}：实付 ¥${b.yearlyMin.yearly}/年，折合 ¥${b.yearlyMin.perMonth}/月${b.yearlyMin.gbPerMonth ? `，${b.yearlyMin.gbPerMonth} GB/月` : ''}` : '待更新'}</dd>
     <dt>流量额度</dt><dd>{b.entry && b.maxGb ? `周期套餐每月 ${b.entry.gbPerMonth}–${b.maxGb} GB` : '待更新'}{b.hasUnlimitedPack ? '；另有不限时流量包' : ''}</dd>
-    <dt>小火箭可用的最低套餐</dt><dd>资料未按套餐注明，下单前向客服确认</dd>
+    <dt>小火箭可用的最低套餐</dt><dd>{c.minCondition ?? '资料未按套餐注明，下单前向客服确认'}</dd>
     {SITE.showCoupons && b.coupon.code && (<><dt>优惠码</dt><dd><code>{b.coupon.code}</code> <button type="button" class="copy" data-copy={b.coupon.code} aria-label={`复制${b.name}优惠码`}>复制</button><span class="muted small">{b.coupon.discount ? ` 资料记录 ${b.coupon.discount}，` : ' '}未在结算页复核</span></dd></>)}
     <dt>适用人群</dt><dd>{audience.length ? audience.join('、') : '待更新'}</dd>
     <dt>已知限制</dt><dd>{limits.length ? limits.join('；') : '资料中未见特别限制'}</dd>
     <dt>资料核查</dt><dd>{c.checked}{b.subConfirmed ? '（订阅方式由站长确认）' : '（资料库记录，未重新核实）'}</dd>
   </dl>
+  <p class="bcard-links">相关课程：<a href="/blog/daoru-dingyue/">订阅与配置</a> · <a href="/blog/xiaohuojian-jichang-zenme-xuan/">机场选购</a>｜使用指南：<a href="/download/">客户端下载</a> · <a href="/academy/">教学学院</a></p>
   <footer class="bcard-f">
     <a class="btn btn-d" href={`/jichang/${b.slug}/`}>完整品牌档案<span class="vh">：{b.name}</span></a>
     <a class="btn btn-o" href={`/jichang/${b.slug}/#plans`}>套餐与订阅详情<span class="vh">：{b.name}</span></a>

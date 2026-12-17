@@ -25,7 +25,7 @@ faq:
 
 | | 小火箭（Shadowrocket） | Clash 系列 |
 |---|---|---|
-| 平台 | iPhone、iPad，Apple 芯片的 Mac | Windows、macOS、Android、Linux 为主，iOS 上有使用其内核的客户端 |
+| 平台 | iPhone、iPad、Mac、Apple TV | Windows、macOS、Android、Linux 为主，iOS 上有使用其内核的客户端 |
 | 获取方式 | App Store 付费购买 | 多为免费，开源项目及其衍生版本 |
 | 订阅格式 | 通用订阅（节点链接列表） | YAML 配置文件 |
 | 规则写在哪 | 独立的 `.conf` 配置文件 | 和节点一起写在 YAML 里，通常由订阅下发 |

@@ -3,6 +3,8 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Faq from '../../components/Faq.astro';
 import AuthorCard from '../../components/AuthorCard.astro';
+import LessonHead from '../../components/LessonHead.astro';
+import LessonFoot from '../../components/LessonFoot.astro';
 import { CATEGORIES, fmtDate } from '../../lib/site';
 import { articleLd, faqLd, clean } from '../../lib/schema';
 
@@ -39,7 +41,9 @@ const mod = fmtDate(d.updated);
     </header>
     <div class="cols">
       <article class="prose">
+        <LessonHead path={path} />
         <Content />
+        <LessonFoot path={path} />
         <Faq items={d.faq} />
         <AuthorCard />
       </article>

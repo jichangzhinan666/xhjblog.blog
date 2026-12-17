@@ -14,7 +14,8 @@ export const GET: APIRoute = async () => {
   protos.forEach((p) => add(`/xieyi/${p.id}/`, fmtDate(p.data.updated)));
   posts.forEach((p) => add(`/blog/${p.id}/`, fmtDate(p.data.updated)));
   BRANDS.forEach((b) => add(`/jichang/${b.slug}/`, '2026-12-17'));
-  add('/jianrong/'); add('/jiage/');
+  add('/jianrong/'); add('/jiage/'); add('/download/'); add('/academy/');
+  (await getCollection('guides')).forEach((g) => add(`/${g.data.route}/`, fmtDate(g.data.updated)));
   (await getCollection('topics')).forEach((t) => add(`/${t.id}/`, fmtDate(t.data.updated)));
   add('/ceshi/', '2026-12-17');
   TESTS.forEach((t) => add(`/ceshi/${t.slug}/`, '2026-12-17'));

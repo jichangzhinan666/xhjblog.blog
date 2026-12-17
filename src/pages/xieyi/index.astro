@@ -2,6 +2,8 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Faq from '../../components/Faq.astro';
+import LessonHead from '../../components/LessonHead.astro';
+import LessonFoot from '../../components/LessonFoot.astro';
 import { BRANDS, SITE } from '../../lib/site';
 import { faqLd, clean } from '../../lib/schema';
 
@@ -28,6 +30,8 @@ const faq = [
       <h1>小火箭协议手册：每种节点类型的字段说明</h1>
       <p class="lead">小火箭支持的协议很多，但日常遇到的就那几种。这里按“机场实际在用什么”来排：资料库 34 家机场里写明协议的有 {BRANDS.length - unlisted} 家，下面每一页都会列出对应的机场。</p>
     </header>
+
+    <div class="prose"><LessonHead path="/xieyi/" /></div>
 
     <div class="tbl">
       <table>
@@ -59,6 +63,7 @@ const faq = [
     <p>机场给的订阅解码之后，是一行一条的节点链接。每条链接开头的 <code>ss://</code>、<code>vless://</code>、<code>trojan://</code> 就是协议标识，小火箭靠它决定用哪种节点类型去解析。前缀之后的部分里藏着地址、端口、密钥和各种参数，末尾 <code>#</code> 后面是节点备注名。</p>
     <p>不想手动拆的话，可以把链接贴到<a href="/gongju/jiexi/">节点链接解析器</a>里，它会在本地把字段列出来，并提示缺了什么。</p>
 
+    <div class="prose"><LessonFoot path="/xieyi/" /></div>
     <Faq items={faq} heading="关于小火箭协议的常见问题" />
   </div>
 </Base>

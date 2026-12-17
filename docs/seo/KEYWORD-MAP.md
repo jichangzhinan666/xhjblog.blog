@@ -25,8 +25,16 @@
 | `/xiaohuojian-jiedian/` | 小火箭节点推荐、小火箭节点、小火箭机场节点 | 节点地区选择 |
 | `/daliuliang-jichang/` | 小火箭大流量机场、大流量机场 | 大流量套餐 |
 | `/iphone-xiaohuojian/` | 苹果手机小火箭、iPhone 小火箭、小火箭ios | iPhone 使用 |
-| `/shadowrocket-xiazai/` | Shadowrocket下载、小火箭下载、小火箭app官方下载 | 官方下载 |
-| `/xiaohuojian-jiaocheng/` | 小火箭使用教程、小火箭怎么用、小火箭教程 | 入门路线 |
+| `/download/` | Shadowrocket下载、小火箭下载、小火箭app官方下载、小火箭正版购买 | 官方下载与正版核对（原 `/shadowrocket-xiazai/` 并入） |
+| `/academy/` | 小火箭使用教程、小火箭怎么用、Shadowrocket教程 | 系统学习路线（原 `/xiaohuojian-jiaocheng/` 并入） |
+| `/shadowrocket/` | Shadowrocket 小火箭、Shadowrocket 是什么、小火箭客户端 | 客户端全貌与站内入口（2026-12-17 新增） |
+| `/apple-id/` | 小火箭 Apple ID、Shadowrocket 正版购买、App Store 地区 | 购买前核对账户与商店地区（新增） |
+| `/download/iphone/` | iPhone 小火箭下载、iPhone 小火箭安装 | iPhone 安装步骤（新增） |
+| `/download/ipad/` | iPad 小火箭下载、iPad Shadowrocket | 已购恢复与家人共享（新增） |
+| `/download/mac/` | Mac Shadowrocket、Mac 小火箭、小火箭电脑版 | Mac 获取与授权（新增） |
+| `/download/windows/` | Windows 小火箭、小火箭 Windows 版、Windows 代理客户端 | 说明没有官方版本及替代办法（新增） |
+| `/download/android/` | 安卓小火箭、Android Shadowrocket、安卓代理客户端 | 说明没有官方版本及替代办法（新增） |
+| `/download/linux/` | Linux 小火箭、Linux 代理客户端 | 说明没有官方版本及替代办法（新增） |
 | `/zhuanti/dingyue/` | 小火箭配置教程、小火箭配置、小火箭怎么设置 | 配置进阶（原页面改题） |
 | `/guzhang/` | 小火箭故障排查、小火箭用不了、小火箭连不上 | 排障（原页面改题） |
 | `/blog/xiaohuojian-he-clash/` | 小火箭与Clash对比、小火箭和clash哪个好 | 对比（原文章承接） |
@@ -97,4 +105,12 @@
 - 相近意图只建一页：“小火箭机场推荐 / 机场推荐小火箭 / Shadowrocket 机场推荐”都归首页。
 - 没有按关键词顺序变化批量建页。
 - 专题页的正文各自撰写，附表按不同字段、不同口径生成，不是同一组卡片换标题。
-- “下载”有两页但意图不同：`/shadowrocket-xiazai/` 是官方应用信息与安全提示，`/blog/xiazai-he-meiqu-apple-id/` 是账号与付款流程，互相链接。
+- “下载”有两页但意图不同：`/download/` 是官方应用信息、设备入口与安全提示，`/blog/xiazai-he-meiqu-apple-id/` 是账号与付款流程，互相链接。
+- 2026-12-17 新增页面后的分工，同一个词只由一页主攻：
+  - “Shadowrocket 下载”归 `/download/`；六个设备页只承接带设备名的词，不重复写身份核对资料（由数据文件统一输出一张表）。
+  - “Shadowrocket 是什么”的短答案在 `/blog/shadowrocket-shi-shenme/`（第 1 课），`/shadowrocket/` 是汇总入口，标题主打“Shadowrocket 小火箭”这个品牌词。
+  - “苹果手机小火箭”仍归 `/iphone-xiaohuojian/`（日常使用），`/download/iphone/` 只讲下载与安装，两页互链。
+  - `/apple-id/` 讲核对项，`/blog/xiazai-he-meiqu-apple-id/` 讲注册与付款过程，`/blog/gongxiang-zhanghao-fengxian/` 讲风险。
+  - “小火箭使用教程”归 `/academy/`，旧的七步路线页已并入，不再单独存在。
+- 首页的主词仍是“小火箭机场推荐”。新增的下载、Apple ID、学院三个模块用 H2 承接各自的词，不改首页 Title 与 H1。
+- 以上各词的搜索量本站没有数据，均为待验证，上线后以 Bing Webmaster Tools 的实际查询为准。

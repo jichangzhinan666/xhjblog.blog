@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import Faq from '../../components/Faq.astro';
 import AuthorCard from '../../components/AuthorCard.astro';
+import LessonHead from '../../components/LessonHead.astro';
+import LessonFoot from '../../components/LessonFoot.astro';
 import { SITE } from '../../lib/site';
 import { articleLd, faqLd, clean } from '../../lib/schema';
 
@@ -54,6 +56,7 @@ const faq = [
 
     <div class="cols">
       <article class="prose">
+        <LessonHead path={path} />
         <h2 id="layers">排查的总原则：三层，由近到远</h2>
         <p>小火箭能不能用，取决于一条链路上的三段。排查时从离你最近的一段开始，因为越近越容易验证。</p>
         <ol class="steps">
@@ -91,6 +94,7 @@ const faq = [
         </ul>
         <p>这四项能帮客服在一两句话内判断方向。各家机场的客服渠道和时间见<a href="/jichang/">机场适配档案</a>里对应的档案页。</p>
 
+        <LessonFoot path={path} />
         <Faq items={faq} />
         <AuthorCard />
       </article>

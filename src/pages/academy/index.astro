@@ -1,0 +1,90 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import LessonCards from '../../components/LessonCards.astro';
+import { LESSONS, STAGES, pad2 } from '../../data/academy';
+import { SITE } from '../../lib/site';
+import { faqLd, clean } from '../../lib/schema';
+
+const path = '/academy/';
+const title = 'Shadowrocket 小火箭使用教程｜正版安装、订阅配置与网络知识';
+const desc = 'Shadowrocket 小火箭教学学院：三个阶段十二节课，从认识客户端、正版下载、Apple ID 核对、各设备安装，到订阅配置、协议与线路、测速优化、故障排查和机场选购，按顺序系统学习小火箭使用教程。';
+
+const faq = [
+  { q: '小火箭使用教程应该从哪里开始看？', a: '完全没接触过的读者从第 1 课开始，按顺序看前四课就能把小火箭装好。已经装好、手里有订阅的读者可以直接从第 8 课的订阅与配置开始。遇到具体故障时跳到第 11 课。' },
+  { q: '这些课程收费吗？需要注册吗？', a: '不收费，也不需要注册。课程就是站内的文章和指南页面，按学习顺序排好。学习进度只记录在你自己的浏览器里，本站不收集任何个人信息。' },
+  { q: '课程里有真实的操作截图吗？', a: '目前没有。站内使用的是文字步骤和流程示意，没有使用任何虚构的界面截图。涉及具体按钮位置的地方，以 App 当前版本的界面为准。' },
+  { q: '学完能知道该买哪家机场吗？', a: '第 12 课讲的是判断方法，不是结论。站内有站长的推荐排序和每家机场的资料，但本站没有可比的测试数据，建议按课程里的顺序自己确认订阅、协议和退路，再用最短周期验证。' },
+];
+---
+<Base
+  title={title}
+  description={desc}
+  path={path}
+  crumbs={[{ name: '教学学院', href: path }]}
+  jsonld={clean([
+    { '@type': 'CollectionPage', name: 'Shadowrocket 小火箭教学学院', url: SITE.url + path, inLanguage: 'zh-CN' },
+    { '@type': 'ItemList', name: 'Shadowrocket 小火箭教学学院课程目录', numberOfItems: LESSONS.length, itemListElement: LESSONS.map((l) => ({ '@type': 'ListItem', position: l.no, name: `LESSON ${pad2(l.no)}：${l.title}`, url: SITE.url + l.href })) },
+    faqLd(faq),
+  ])}
+>
+  <div class="wrap page">
+    <header class="page-h">
+      <p class="kicker">SHADOWROCKET LEARNING ACADEMY</p>
+      <h1>Shadowrocket 小火箭教学学院</h1>
+      <p class="lead">从正版下载、设备安装到订阅配置与网络优化，系统学习小火箭客户端知识。三个阶段，十二节课，每一节对应站内一篇完整的文章或指南。</p>
+      <p class="small muted"><span id="academy-progress">进度只记录在你自己的浏览器里，不上传，不需要注册。</span> <button type="button" class="copy" id="academy-reset" hidden>清除进度</button></p>
+    </header>
+
+    <nav class="filters" aria-label="课程目录导航">
+      {STAGES.map((s) => <a class="chip" href={`#stage-${s.no}`}>第 {s.no} 阶段 · {s.name}</a>)}
+      <a class="chip" href="#route">三条学习路线</a>
+      <a class="chip" href="#about-academy">关于课程</a>
+    </nav>
+
+    <h2 id="lessons">课程目录：三个阶段，十二节课</h2>
+    <LessonCards h="h3" />
+
+    <div class="cols" style="margin-top:2rem">
+      <article class="prose">
+        <h2 id="route">三条学习路线</h2>
+        <p>不必十二节全看。按你现在的情况选一条：</p>
+        <div class="tbl"><table>
+          <thead><tr><th>你的情况</th><th>建议的课程</th><th>学完能做到</th></tr></thead>
+          <tbody>
+            <tr><td>还没有小火箭</td><td><a href="#lesson-01">01</a> → <a href="#lesson-02">02</a> → <a href="#lesson-03">03</a> → <a href="#lesson-04">04</a></td><td>从正规渠道装到设备上</td></tr>
+            <tr><td>装好了，有订阅</td><td><a href="#lesson-08">08</a> → <a href="#lesson-11">11</a></td><td>导入订阅、连上节点、会查常见故障</td></tr>
+            <tr><td>准备选机场</td><td><a href="#lesson-12">12</a> → <a href="#lesson-09">09</a> → <a href="#lesson-10">10</a></td><td>知道该确认什么、怎么读线路名词和测速图</td></tr>
+            <tr><td>不用苹果设备</td><td><a href="#lesson-06">06</a> 或 <a href="#lesson-07">07</a></td><td>了解所用系统上的替代客户端与来源核查</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="flow">从零到用上的全过程</h2>
+        <ol class="flow"><li>认识客户端</li><li>核对账户地区</li><li>App Store 购买</li><li>安装并授权</li><li>向机场拿订阅</li><li>导入并连接</li><li>按需调规则</li></ol>
+        <p>前四步解决“装上”，对应第一阶段。第五到七步解决“用起来”，对应第二阶段。第三阶段讲的是用了一段时间之后才会关心的事：线路名词到底是什么意思、慢了怎么查、下一次该怎么选机场。</p>
+
+        <h2 id="about-academy">关于这些课程</h2>
+        <ul>
+          <li><strong>课程不是新写的十二篇文章。</strong>每一节都指向站内已有的文章或指南页，学院做的是排好顺序、写明每节的目标和准备。打开任一节，页面顶部有课程信息，底部有小结和上一节、下一节。</li>
+          <li><strong>内容依据。</strong>客户端的官方信息来自 App Store 应用页面和开发者网站，账户地区的规则来自 Apple 官方支持文档，机场资料来自站长整理的资料库。每页末尾列有参考资料。</li>
+          <li><strong>没有截图。</strong>目前使用文字步骤和流程示意。本站不会用生成的图片冒充真实界面。</li>
+          <li><strong>没有证书、没有学员人数、没有评分。</strong>这些东西本站没有，也不会编。</li>
+          <li><strong>进度记录。</strong>看过的课程会在本页标出，数据只存在你浏览器的本地存储里，清除浏览器数据即消失。</li>
+        </ul>
+        <p>本站是第三方资讯与教学站，不代表 Shadowrocket 的开发团队。客户端全貌见<a href="/shadowrocket/">Shadowrocket 客户端知识中心</a>，正版获取见<a href="/download/">下载中心</a>，全部文章见<a href="/blog/">文章目录</a>。</p>
+
+        <Faq items={faq} />
+        <AuthorCard />
+      </article>
+      <aside>
+        <div class="toc">
+          <p>课程目录</p>
+          <ol>
+            {LESSONS.map((l) => <li><a href={`#lesson-${pad2(l.no)}`}>{pad2(l.no)} · {l.title}</a></li>)}
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>

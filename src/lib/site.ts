@@ -15,10 +15,11 @@ export const SITE = {
 
 export const NAV = [
   { href: '/jichang/', label: '机场推荐' },
-  { href: '/jianrong/', label: '订阅兼容性' },
+  { href: '/download/', label: '下载' },
+  { href: '/academy/', label: '教学学院' },
+  { href: '/jianrong/', label: '兼容性' },
   { href: '/jiage/', label: '价格' },
   { href: '/ceshi/', label: '测速' },
-  { href: '/xiaohuojian-jiaocheng/', label: '教程' },
   { href: '/xieyi/', label: '协议' },
   { href: '/guzhang/', label: '排障' },
   { href: '/blog/', label: '博客' },

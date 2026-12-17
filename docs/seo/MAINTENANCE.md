@@ -66,6 +66,14 @@ node scripts/make-brand.mjs   # 重新生成分享图
 | Shadowrocket 大版本更新后 | 对照 App 核对导入订阅、全局路由、延迟测试、按需连接等描述 |
 | 2027 年底前 | 更新首页与相关页面中的年份 |
 
+### 客户端官方信息（每 90 天）
+
+打开 App Store 的 Shadowrocket 页面和开发者网站，对照 `src/data/academy.ts` 里的 `APP`：价格、版本、大小、适用设备、系统要求、家人共享。有变化就改字段和 `checked` 日期，再执行 `npm run verify`。核查清单见 `SOFTWARE-SOURCE-VERIFICATION.md`。
+
+### 新写的 Markdown
+
+写完执行 `node scripts/fix-bold.mjs`。中文标点后面紧跟文字时，`**粗体。**` 不会被渲染，脚本会把句末标点移到粗体外面。审计的 V3 项会拦住漏网的。
+
 ## 8. 需要站长手动在 Bing Webmaster Tools 检查的内容
 
 1. 站点验证与 sitemap 提交状态。

@@ -93,3 +93,46 @@
 - 品牌卡片顶部与档案页加入站长桌面 LOGO 文件夹中的 29 张品牌图（`scripts/import-logos.mjs`）。
 - 占位词“未收录”全站统一为“待更新”。
 - **风险记录（WARNING）**：站长提供的 Logo 图形与 Shadowrocket 应用图标的样式相近。本站仍在每页页眉声明非官方，但以相近图形作为站标会增加被误认为官方、或被权利人投诉的可能。
+
+## 9. 2026-12-17 追加：下载中心、Apple ID 核对与教学学院
+
+### 首页
+
+- 修掉“关于本站”和推荐模块之间的空白：两个模块的上下留白由 64px 降到约 42px，右侧目录补到 16 项。
+- 在两者之间新增三个模块：`#download` Shadowrocket 下载与正版购买说明（含 `#zhengban` 身份核对框、`#devices` 六张设备卡片）、`#apple-id` 商店地区与 Apple ID 核对（四张卡片）、`#academy` 教学学院（十二节课）。
+- 推荐模块 H2 改为“2027 小火箭机场推荐｜Shadowrocket 订阅兼容性与品牌选购”，上方加 21 家的快捷跳转，每张卡片有 `#b-{slug}` 锚点。
+- 首页 Title、H1、描述没有改。
+
+### 新增页面（10 个）
+
+`/download/`、`/download/iphone/`、`/download/ipad/`、`/download/mac/`、`/download/windows/`、`/download/android/`、`/download/linux/`、`/apple-id/`、`/academy/`、`/shadowrocket/`。
+
+### 合并的页面（2 个）
+
+`/shadowrocket-xiazai/` → `/download/`，`/xiaohuojian-jiaocheng/` → `/academy/`。可索引页由 114 变为 122。
+
+### 品牌卡片
+
+新增三行：小火箭订阅（兼容性等级 + 订阅申请方式）、需联系客服、适用套餐；“最低实际订阅申请条件”沿用原有的“小火箭可用的最低套餐”一行，没有重复再列；底部新增相关课程与使用指南入口。资料库没有按套餐注明的字段显示“待更新”，没有填推测值。
+
+### 导航
+
+顶部导航改为：机场推荐、下载、教学学院、兼容性、价格、测速、协议、排障、博客。页脚“小火箭知识”一栏加入客户端知识中心、下载中心、Apple ID 核对、教学学院。
+
+### 事实更正
+
+Mac 支持的说法按 App Store 当前标注（macOS 10.15 或更高版本）更正，涉及 6 个文件 16 处，清单见 `SHADOWROCKET-DOWNLOAD-AUDIT.md`。
+
+### 修复的旧问题
+
+55 个 Markdown 文件里 372 处粗体因中文标点没有渲染，页面上直接显示星号。新增 `scripts/fix-bold.mjs` 修正，并在审计中加入 V3 防止再次出现。
+
+### 新增与修改的文件
+
+- 新增：`src/data/academy.ts`、`src/components/{DeviceCards,LessonCards,LessonHead,LessonFoot}.astro`、`src/pages/[...guide].astro`、`src/pages/download/index.astro`、`src/pages/academy/index.astro`、`src/content/guides/` 8 个文件、`scripts/fix-bold.mjs`、`docs/seo/` 3 份报告。
+- 修改：`src/content.config.ts`（guides 集合）、`src/pages/index.astro`、`src/components/BrandCard.astro`、`src/layouts/Base.astro`、`src/lib/site.ts`、`src/styles/global.css`、`src/pages/sitemap.xml.ts`、`src/pages/blog/[slug].astro`、`src/pages/guzhang/index.astro`、`src/pages/xieyi/index.astro`、`scripts/audit.mjs`（V3、V4）。
+- 删除：`src/content/topics/shadowrocket-xiazai.md`、`src/content/topics/xiaohuojian-jiaocheng.md`。
+
+### 没有做的事
+
+没有部署；没有提交 IndexNow；没有提供任何安装文件或第三方客户端下载地址；没有使用截图；没有使用 Course 结构化数据（原因见 `ACADEMY-CONTENT-PLAN.md`）。

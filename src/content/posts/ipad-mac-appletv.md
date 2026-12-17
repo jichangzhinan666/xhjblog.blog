@@ -1,6 +1,6 @@
 ---
 title: 小火箭在 iPad、Mac 和 Apple TV 上怎么用：买一次能装几台
-description: 小火箭买一次，同一个 Apple ID 下的 iPhone 和 iPad 都能装。本文说明 Apple 芯片 Mac 安装 iPad 版的前提、Apple TV 版的情况、订阅怎么带到每台设备，以及各设备在使用上的差别和限制。
+description: 小火箭买一次，同一个 Apple ID 下的 iPhone 和 iPad 都能装。本文说明 Mac 版的系统要求、Apple TV 版的情况、订阅怎么带到每台设备，以及各设备在使用上的差别和限制。
 category: rumen
 intent: 弄清小火箭多设备怎么装怎么用
 published: 2026-12-17
@@ -9,10 +9,10 @@ order: 2.5
 faq:
   - q: 小火箭在 iPhone 上买过了，iPad 上还要再买一次吗？
     a: 不用。iPhone 和 iPad 上是同一个应用，购买记录跟着 Apple ID 走。在 iPad 的 App Store 里登录当初购买用的那个账号，到已购项目里找到它重新下载即可，不会再次扣费。
-  - q: Intel 芯片的 Mac 能装小火箭吗？
-    a: 不能。Mac 上运行的其实是小火箭的 iPad 版，这依赖 Apple 芯片。Intel 芯片的 Mac 在 App Store 里找不到它，网上所谓的 Mac 安装包也不是开发者的渠道，需要改用其他支持 macOS 的客户端。
+  - q: 我的 Mac 能装小火箭吗？
+    a: 以 App Store 页面为准。2026-12-17 核对时，页面的适用设备里列有 Mac，系统要求是 macOS 10.15 或更高版本。在 Mac App Store 里打开应用页面，下载按钮可用就能装。网上所谓的 Mac 安装包不是开发者的渠道。
   - q: 小火箭有 Windows 版或安卓版吗？
-    a: 没有。它只在 App Store 销售，能用的设备是 iPhone、iPad、Apple 芯片的 Mac 和 Apple TV。提供 Windows 版、安卓版或官网安装包的网站都与开发者无关，不要下载，也不要付款。
+    a: 没有。它只在 App Store 销售，能用的设备是 iPhone、iPad、Mac 和 Apple TV。提供 Windows 版、安卓版或官网安装包的网站都与开发者无关，不要下载，也不要付款。
   - q: 一个机场订阅可以同时在几台设备上用吗？
     a: 由机场决定。资料库记录的 34 家里有 33 家写明不限设备数，另有 1 家按套餐档位限制台数。不管限不限，所有设备共用同一份套餐流量，设备多了消耗自然更快。
 ---
@@ -21,13 +21,13 @@ faq:
 
 小火箭在 App Store 是一次性买断。用购买时的那个 Apple ID 登录 App Store，名下的 iPhone 和 iPad 都可以下载，不用再付一次钱。
 
-Apple 芯片的 Mac 可以安装它的 iPad 版，另外还有 Apple TV 版。它没有 Windows 版和安卓版，也没有官网安装包。
+App Store 页面的适用设备里还列有 Mac 和 Apple TV。它没有 Windows 版和安卓版，也没有官网安装包。
 
 | 设备 | 能不能装 | 前提 |
 |---|---|---|
 | iPhone | 能 | 用非中国大陆区的 Apple ID 购买 |
 | iPad | 能 | 与 iPhone 是同一个应用，同一账号直接下载 |
-| Mac | 看芯片 | 必须是 Apple 芯片，装的是 iPad 版 |
+| Mac | 能 | App Store 页面标注需要 macOS 10.15 或更高版本 |
 | Apple TV | 有 Apple TV 版 | 系统版本要求以 App Store 页面为准 |
 | Windows、安卓 | 不能 | 没有对应版本 |
 
@@ -41,27 +41,27 @@ Apple TV 版是否包含在同一次购买里，以 App Store 页面上显示的
 
 有两点容易弄错：
 
-- **换一个 Apple ID 就等于没买过。**购买记录不能在账号之间转移。
-- **家人共享能不能用，看 App Store 页面的说明。**页面上没有标注支持的，就按不支持处理。
+- **换一个 Apple ID 就等于没买过**。购买记录不能在账号之间转移。
+- **家人共享能不能用，看 App Store 页面的说明**。页面上没有标注支持的，就按不支持处理。
 
 借用别人的账号下载也能装上，但以后的更新和重装都要依赖对方，风险见[共享账号的风险](/blog/gongxiang-zhanghao-fengxian/)。
 
-## Mac：只有 Apple 芯片可以装
+## Mac：从 Mac App Store 安装
 
-Mac 上的小火箭不是单独开发的 macOS 应用，而是 iPad 版直接运行在 Mac 上。这项能力依赖 Apple 芯片，Intel 芯片的 Mac 装不了。
+2026-12-17 核对美国区 App Store 的应用页面，适用设备里列有 Mac，系统要求标注为 macOS 10.15 或更高版本。本文早先写的是“只有 Apple 芯片的 Mac 可以装”，这个说法已经过时。
 
-确认芯片的方法：点屏幕左上角的苹果菜单，打开“关于本机”。芯片一栏写的是 Apple M 系列，就符合条件。
+确认系统版本的方法：点屏幕左上角的苹果菜单，打开“关于本机”。你的 Mac 能不能装，最终以 Mac App Store 里应用页面的下载按钮是否可用为准。
 
 安装步骤：
 
 1. 在 Mac 的 App Store 里登录购买小火箭的那个 Apple ID。
-2. 搜索 Shadowrocket。搜索结果通常要切换到 iPhone 与 iPad 应用那一栏才看得到，以当前版本的界面为准。
+2. 搜索 Shadowrocket，进入应用页面，核对开发者是 Shadow Launch Technology Limited。
 3. 下载后打开，添加订阅。
 4. 第一次打开连接开关时，系统会询问是否允许添加 VPN 配置，选择允许。
 
-用起来和 iPad 基本一样，只是界面装在一个窗口里，用鼠标点。Mac 上如果还开着其他 VPN 类软件，两者可能互相干扰，排查时先关掉另一个。
+基本操作和 iPad 上一致。近期版本的更新说明里提到为 macOS 增加了在菜单栏启动的选项。更完整的说明见[Mac 安装指南](/download/mac/)。Mac 上如果还开着其他 VPN 类软件，两者可能互相干扰，排查时先关掉另一个。
 
-Intel 芯片的 Mac 需要用其他支持 macOS 的客户端，两类客户端的区别见[小火箭和 Clash 的区别](/blog/xiaohuojian-he-clash/)。
+装不了或者更习惯其他工具的话，也可以用别的支持 macOS 的客户端，两类客户端的区别见[小火箭和 Clash 的区别](/blog/xiaohuojian-he-clash/)。
 
 ## Apple TV：能装，但操作方式不同
 
@@ -80,9 +80,9 @@ Apple TV 没有摄像头，不能扫码。用遥控器输入一长串订阅网�
 
 常用的办法有三种：
 
-1. **每台设备各加一次。**首页右上角加号，类型选 Subscribe，粘贴订阅 URL。这是最不容易出错的办法，步骤见[导入订阅](/blog/daoru-dingyue/)。
-2. **用二维码面对面传。**在已有订阅的设备上显示二维码，用另一台设备的小火箭扫描。
-3. **借助 iCloud。**配置文件可以存到 iCloud，在另一台设备上取回。入口以 App 当前版本为准。
+1. **每台设备各加一次**。首页右上角加号，类型选 Subscribe，粘贴订阅 URL。这是最不容易出错的办法，步骤见[导入订阅](/blog/daoru-dingyue/)。
+2. **用二维码面对面传**。在已有订阅的设备上显示二维码，用另一台设备的小火箭扫描。
+3. **借助 iCloud**。配置文件可以存到 iCloud，在另一台设备上取回。入口以 App 当前版本为准。
 
 把链接从一台设备传到另一台时，用隔空投送或自己的备忘录就够了。订阅链接等同于账号凭证，不要为了图方便发到群聊里中转。
 
@@ -102,7 +102,7 @@ Apple TV 没有摄像头，不能扫码。用遥控器输入一长串订阅网�
 |---|---|---|
 | iPhone | 粘贴、扫码、剪贴板识别 | Wi-Fi 和蜂窝数据切换时连接会短暂中断 |
 | iPad | 同 iPhone | 数据不会从 iPhone 自动同步过来 |
-| Mac | 以粘贴为主 | 仅限 Apple 芯片，界面是 iPad 版的样子 |
+| Mac | 以粘贴为主 | 系统要求以 App Store 页面为准，可从菜单栏操作 |
 | Apple TV | 以界面提示为准 | 输入不便，出了问题难排查 |
 
 每台设备都要各自打开开关、各自选节点。在 iPhone 和 iPad 上，同一时间只有一个 VPN 配置在工作，别的 VPN 类应用会把小火箭顶掉。

@@ -1,0 +1,16 @@
+---
+import { lessonOf, STAGES, pad2 } from '../data/academy';
+interface Props { path: string }
+const l = lessonOf(Astro.props.path);
+const stage = l ? STAGES.find((s) => s.no === l.stage)! : null;
+---
+{l && stage && (
+  <aside class="lesson" aria-label="课程信息">
+    <p class="lesson-k"><a href="/academy/">教学学院</a> · 第 {stage.no} 阶段 {stage.name} · <strong>LESSON {pad2(l.no)}</strong></p>
+    <dl>
+      <dt>课程目标</dt><dd>{l.goal}</dd>
+      <dt>适用设备</dt><dd>{l.devices}</dd>
+      <dt>学习前准备</dt><dd>{l.prep}</dd>
+    </dl>
+  </aside>
+)}

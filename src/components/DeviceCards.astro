@@ -1,0 +1,29 @@
+---
+import { DEVICES, APP, pad2 } from '../data/academy';
+interface Props { h?: 'h2' | 'h3' }
+const { h: H = 'h3' } = Astro.props;
+---
+<div class="dgrid">
+  {DEVICES.map((d) => (
+    <article class={`dcard ${d.status}`}>
+      <header>
+        <svg class="dicon" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={d.icon} />
+        <div>
+          <H class="dcard-t"><a href={`/download/${d.slug}/`}>{d.cardTitle}</a></H>
+          <span class={`tag ${d.status === 'official' ? 'tag-listed' : 'tag-unlisted'}`}>{d.statusText}</span>
+        </div>
+      </header>
+      <dl>
+        <dt>系统要求</dt><dd>{d.system}</dd>
+        <dt>获取方式</dt><dd>{d.get}</dd>
+        <dt>费用</dt><dd>{d.cost}</dd>
+        <dt>核查日期</dt><dd>{APP.checked}</dd>
+      </dl>
+      <footer>
+        <a class="btn btn-o" href={`/download/${d.slug}/`}>安装教程<span class="vh">：{d.name}</span></a>
+        {d.status === 'official' && <a class="btn btn-d" href={APP.store} rel="noopener" target="_blank">App Store<span class="vh">：{d.name}</span></a>}
+        <a class="dcard-l" href={`/academy/#lesson-${pad2(d.lesson)}`}>LESSON {pad2(d.lesson)}</a>
+      </footer>
+    </article>
+  ))}
+</div>

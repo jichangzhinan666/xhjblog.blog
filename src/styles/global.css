@@ -277,6 +277,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
 .bcard-dl dt, .bcard-dl dd { margin: 0; padding: .42em 0; border-bottom: 1px solid var(--line); line-height: 1.55; }
 .bcard-dl dt { color: var(--muted); padding-right: .6em; }
 .bcard-dl dd { overflow-wrap: anywhere; }
+.bcard-links { margin: 0; font-size: .8rem; color: var(--muted); line-height: 1.7; }
 .bcard-f { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: auto; padding-top: .2rem; }
 .bcard-f .btn { font-size: .84rem; padding: .5em .9em; }
 .copy { font: inherit; font-size: .76rem; padding: .1em .6em; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--info); cursor: pointer; }
@@ -299,6 +300,79 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
 .fsel select { font: inherit; font-size: .88rem; padding: .35em .6em; border: 1px solid #cfc8e4; border-radius: 8px; background: #fff; color: var(--text); max-width: 100%; }
 .fsel .sp { margin-left: auto; color: var(--muted); }
 .empty { background: #fff; border: 1px dashed #cfc8e4; border-radius: var(--r); padding: 1.1rem 1.2rem; color: var(--muted); }
+
+/* 下载中心：设备卡片 */
+.dgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; margin: 0 0 1.4em; }
+@media (max-width: 900px) { .dgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.dcard { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.05rem; display: flex; flex-direction: column; gap: .7rem; min-width: 0; box-shadow: 0 1px 2px rgba(21, 15, 51, .05); }
+.dcard header { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: .7rem; align-items: center; }
+.dicon { width: 44px; height: 44px; padding: 8px; border-radius: 12px; background: #efe9fe; color: var(--info); box-sizing: border-box; }
+.dcard.none .dicon { background: #f1eff7; color: var(--muted); }
+.dcard-t { margin: 0 0 .25rem; font-size: 1rem; line-height: 1.35; }
+.dcard-t a { color: var(--text); text-decoration: none; }
+.dcard-t a:hover { color: var(--info); }
+.dcard dl { margin: 0; display: grid; grid-template-columns: 4.6em minmax(0, 1fr); font-size: .84rem; border-top: 1px solid var(--line); }
+.dcard dt, .dcard dd { margin: 0; padding: .36em 0; border-bottom: 1px solid var(--line); line-height: 1.5; }
+.dcard dt { color: var(--muted); }
+.dcard dd { overflow-wrap: anywhere; }
+.dcard footer { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: auto; }
+.dcard footer .btn { font-size: .82rem; padding: .45em .85em; }
+.dcard-l { margin-left: auto; font-family: var(--mono); font-size: .72rem; color: var(--muted); text-decoration: none; }
+.dcard-l:hover { color: var(--info); }
+@media (max-width: 480px) { .dcard { padding: .8rem; } .dcard header { grid-template-columns: 1fr; } .dcard dl { grid-template-columns: 1fr; } .dcard dt { border-bottom: 0; padding-bottom: 0; } .dcard-l { margin-left: 0; } }
+
+/* 教学学院：课程卡片 */
+.lstages { display: grid; gap: 1.3rem; }
+.lstage-h { margin: 0 0 .6rem; font-size: 1rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2em .6em; }
+.lstage-h b { font-family: var(--mono); font-size: .74rem; letter-spacing: .06em; color: #fff; background: linear-gradient(90deg, #4bb8ee, #8a5cf0); padding: .15em .7em; border-radius: 999px; }
+.lstage-h span { font-size: .86rem; color: var(--muted); font-weight: 400; }
+.lgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+@media (max-width: 1000px) { .lgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .lgrid { grid-template-columns: minmax(0, 1fr); } .lstages.compact .lgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.lcard { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .95rem 1rem; display: flex; flex-direction: column; gap: .45rem; min-width: 0; scroll-margin-top: 90px; }
+.lcard.done { border-color: #cbbcf7; background: #faf8ff; }
+.lcard-no { margin: 0; font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; color: var(--info); font-weight: 700; display: flex; justify-content: space-between; gap: .5em; }
+.lcard-done { color: var(--ok); font-weight: 600; letter-spacing: 0; }
+.lcard-t { margin: 0; font-size: 1rem; line-height: 1.4; }
+.lcard-t a { color: var(--text); text-decoration: none; }
+.lcard-t a:hover { color: var(--info); }
+.lcard-b { margin: 0; font-size: .86rem; color: var(--muted); line-height: 1.6; }
+.lcard-d { margin: 0; }
+.lcard-d .tag { white-space: normal; }
+.lcard .btn { margin-top: auto; align-self: flex-start; font-size: .82rem; padding: .42em .9em; }
+.lstages.compact .lcard { padding: .7rem .85rem; gap: .25rem; }
+.lstages.compact .lcard-t { font-size: .92rem; }
+.lstage { scroll-margin-top: 90px; }
+
+/* 课程信息框与上下节导航 */
+.lesson { border: 1px solid #d6c9fa; background: #f7f3ff; border-radius: 14px; padding: .9rem 1.1rem; margin: 0 0 1.5em; }
+.lesson-k { margin: 0 0 .5rem; font-size: .84rem; color: var(--muted); }
+.lesson-k strong { font-family: var(--mono); color: var(--info); letter-spacing: .04em; }
+.lesson dl { margin: 0; display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: .25em .8em; font-size: .9rem; }
+.lesson dt { color: var(--muted); }
+.lesson dd { margin: 0; }
+.lesson-foot { margin: 2rem 0 0; }
+.lesson-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin: 1rem 0 0; }
+.lesson-nav a { display: block; border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: .75rem .95rem; text-decoration: none; color: var(--text); font-weight: 600; font-size: .95rem; line-height: 1.45; }
+.lesson-nav a:hover { border-color: #cbbcf7; color: var(--info); }
+.lesson-nav a span { display: block; font-family: var(--mono); font-size: .72rem; font-weight: 500; color: var(--muted); letter-spacing: .04em; margin-bottom: .15rem; }
+.lesson-nav a[rel="next"] { text-align: right; }
+@media (max-width: 520px) { .lesson-nav { grid-template-columns: 1fr; } .lesson-nav a[rel="next"] { text-align: left; } .lesson dl { grid-template-columns: 1fr; } }
+
+/* 流程示意 */
+.flow { list-style: none; counter-reset: fl; display: flex; flex-wrap: wrap; gap: .5rem .35rem; padding: 0; margin: 0 0 1.4em; }
+.flow li { counter-increment: fl; margin: 0; display: inline-flex; align-items: center; gap: .45em; font-size: .86rem; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: .3em .85em .3em .35em; }
+.flow li::before { content: counter(fl); width: 1.55em; height: 1.55em; border-radius: 50%; background: linear-gradient(135deg, #4bb8ee, #8a5cf0); color: #fff; font-family: var(--mono); font-size: .78em; font-weight: 700; display: grid; place-items: center; }
+.flow li:not(:last-child)::after { content: "→"; color: #b7aee0; margin-left: .55em; margin-right: -.35em; }
+
+/* 首页：紧凑模块 */
+.sec.tight { padding: clamp(1.8rem, 4vw, 2.6rem) 0; }
+.sub-en { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; color: var(--info); text-transform: uppercase; display: block; margin-bottom: .35rem; }
+.jump { display: flex; flex-wrap: wrap; gap: .4rem; margin: .2rem 0 0; }
+.jump a { font-size: .84rem; padding: .28em .8em; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--text); text-decoration: none; }
+.jump a:hover { border-color: #cbbcf7; color: var(--info); }
+.jump a b { font-family: var(--mono); font-size: .74rem; color: var(--info); margin-right: .35em; }
+.bcard { scroll-margin-top: 84px; }
 
 /* 测速记录 */
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: .6rem; margin: 0 0 1.2em; }

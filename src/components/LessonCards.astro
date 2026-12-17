@@ -1,0 +1,37 @@
+---
+import { LESSONS, STAGES, pad2 } from '../data/academy';
+interface Props { compact?: boolean; h?: 'h3' | 'h4' }
+const { compact = false, h: H = 'h3' } = Astro.props;
+---
+<div class={`lstages${compact ? ' compact' : ''}`}>
+  {STAGES.map((s) => (
+    <section class="lstage" id={compact ? undefined : `stage-${s.no}`} aria-label={`第 ${s.no} 阶段 ${s.name}`}>
+      <p class="lstage-h"><b>第 {s.no} 阶段</b> {s.name}<span>{s.desc}</span></p>
+      <div class="lgrid">
+        {LESSONS.filter((l) => l.stage === s.no).map((l) => (
+          <article class="lcard" id={compact ? undefined : `lesson-${pad2(l.no)}`} data-lesson={l.no}>
+            <p class="lcard-no">LESSON {pad2(l.no)}<span class="lcard-done" hidden>已看过</span></p>
+            <H class="lcard-t"><a href={l.href}>{l.title}</a></H>
+            {!compact && <p class="lcard-b">{l.brief}</p>}
+            {!compact && <p class="lcard-d"><span class="tag tag-n">{l.devices}</span></p>}
+            {!compact && <a class="btn btn-o" href={l.href}>开始学习<span class="vh">：{l.title}</span></a>}
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+</div>
+<script is:inline>
+  (function () {
+    try {
+      var d = JSON.parse(localStorage.getItem('xhj-academy') || '[]');
+      document.querySelectorAll('.lcard[data-lesson]').forEach(function (c) {
+        if (d.indexOf(Number(c.dataset.lesson)) > -1) { c.classList.add('done'); var m = c.querySelector('.lcard-done'); if (m) m.hidden = false; }
+      });
+      var p = document.getElementById('academy-progress');
+      if (p) { p.textContent = d.length ? '你在这台设备上看过 ' + d.length + ' / 12 节。记录只保存在本机浏览器里。' : '进度只记录在你自己的浏览器里，不上传，不需要注册。'; }
+      var r = document.getElementById('academy-reset');
+      if (r) { r.hidden = !d.length; r.addEventListener('click', function () { localStorage.removeItem('xhj-academy'); location.reload(); }); }
+    } catch (e) {}
+  })();
+</script>
