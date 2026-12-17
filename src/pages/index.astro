@@ -14,7 +14,7 @@ const protos = (await getCollection('protocols')).sort((a, b) => a.data.order - 
 const total = BRANDS.length;
 const listed = BRANDS.filter((b) => b.protocols.length).length;
 const withTest = BRANDS.filter((b) => b.test).length;
-const top = FEATURED.slice(0, 6);
+const top = FEATURED; // 首页展示站长推荐排序的全部 21 家
 const levels = Object.keys(COMPAT) as CompatLevel[];
 const entries = BRANDS.filter((b) => b.entry);
 const minE = Math.min(...entries.map((b) => b.entry!.monthly));
@@ -127,13 +127,13 @@ const symptoms = [
   <section class="sec alt" id="tuijian">
     <div class="wrap">
       <div class="sec-h">
-        <div><span class="kicker">小火箭机场推荐</span><h2>站长推荐排序前 {top.length} 家</h2></div>
+        <div><span class="kicker">小火箭机场推荐</span><h2>站长推荐的 {top.length} 家小火箭机场</h2></div>
         <p>顺序是站长的主观推荐，不是测速名次；站长与这些机场存在推广合作关系。每张卡片把“最低价”和“小火箭可用的最低套餐”分开列出。</p>
       </div>
       <div class="bgrid">
         {top.map((b) => <BrandCard b={b} />)}
       </div>
-      <p class="center" style="margin-top:1.4rem"><a class="btn btn-d" href="/jichang/">查看全部 {total} 家机场并筛选</a></p>
+      <p class="center" style="margin-top:1.4rem"><a class="btn btn-d" href="/jichang/">按价格、流量、线路筛选全部 {total} 家机场</a></p>
     </div>
   </section>
 
