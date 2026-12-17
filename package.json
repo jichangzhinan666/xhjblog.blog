@@ -10,6 +10,7 @@
     "build": "npm run import && astro build",
     "preview": "astro preview",
     "audit": "node scripts/audit.mjs",
+    "readme": "node scripts/make-readme.mjs",
     "verify": "npm run build && npm run audit",
     "indexnow": "node scripts/indexnow.mjs"
   },
