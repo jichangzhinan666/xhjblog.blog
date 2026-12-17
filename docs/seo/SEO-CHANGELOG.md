@@ -85,3 +85,11 @@
 - 页头、页脚、分享图改用新图形；`<head>` 增加 ico、apple-touch-icon、manifest。
 - 配色收敛：橙色只用于主按钮、Logo 与推荐名次标签，其余强调色统一为科技蓝；导航当前项改为浅蓝底；页头改白底；首屏去掉暖色光晕并减弱星点。
 - 首页推荐区由前 6 家改为全部 21 家卡片。
+
+## 8. 2026-12-17 追加：站长提供的 Logo 与紫色配色
+
+- 第 7 节的自绘 Logo 已弃用。站长提供的 Logo 原图保存为 `source/logo-original.webp`；`scripts/make-brand.mjs` 改为从原图裁切生成 `logo-mark.png` `favicon.ico` `favicon-32.png` `icon-192.png` `icon-512.png` `apple-touch-icon.png` `logo.png` `logo-dark.png` `og.png`，并删除旧的 svg 图形与 `make-og.mjs`。
+- 强调色由蓝 / 橙改为 Logo 的紫色系：链接与小标题 `#6d47e8`，主按钮与推荐名次标签为青到紫的渐变，深色区块改为深靛紫 `#150f33`，浅底改为淡紫灰 `#f7f6fc`。
+- 品牌卡片顶部与档案页加入站长桌面 LOGO 文件夹中的 29 张品牌图（`scripts/import-logos.mjs`）。
+- 占位词“未收录”全站统一为“待更新”。
+- **风险记录（WARNING）**：站长提供的 Logo 图形与 Shadowrocket 应用图标的样式相近。本站仍在每页页眉声明非官方，但以相近图形作为站标会增加被误认为官方、或被权利人投诉的可能。
