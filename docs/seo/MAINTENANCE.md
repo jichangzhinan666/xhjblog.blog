@@ -86,3 +86,11 @@ node scripts/make-brand.mjs   # 重新生成分享图
 ## 9. 不做的事
 
 测速排行、性能评分、未执行的“实测”、免费节点、订阅转换、共享账号、安装包分发、站群互链、隐藏文字与关键词堆砌。
+
+
+## 测速图更换或新增
+
+1. 把延迟图放到 `public/ceshi/`，命名为 `{slug}-yanchi-{时段四位数}.webp`。
+2. 在 `src/data/tests.ts` 里核对图片宽高和各项读数；`zones`（区块读法）和 `panel`（时段与人群建议的分析）要按新图重写，图上没有的内容不补。
+3. 运行 `node scripts/make-test-thumbs.mjs` 重新生成列表页缩略图。
+4. 运行 `npm run verify`。

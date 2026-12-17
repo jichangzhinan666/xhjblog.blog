@@ -16,7 +16,7 @@ const rate = ((t.sample.ok / t.sample.nodes) * 100).toFixed(1).replace('.0', '')
 const lowest = [...t.regions].filter((r) => r.avg != null).sort((x, y) => x.avg! - y.avg!)[0];
 const highest = [...t.regions].filter((r) => r.avg != null).sort((x, y) => y.avg! - x.avg!)[0];
 const title = `${t.brand}测速记录｜${t.window} ${t.sample.nodes} 节点延迟图解读`;
-const desc = `${t.brand}节点延迟测试记录：北京时间 ${t.window}，${t.sample.nodes} 个节点中 ${t.sample.ok} 个有读数，平均 ${t.avg} ms，${lowest.name}最低、${highest.name}最高。附原图、各地区数据${t.speedtest ? '、Cloudflare 测速结果' : ''}，以及这些数字放到小火箭里该怎么理解。`;
+const desc = `${t.brand}节点延迟测试记录：北京时间 ${t.window}，${t.sample.nodes} 个节点中 ${t.sample.ok} 个有读数，平均 ${t.avg} ms，${lowest.name}最低、${highest.name}最高。附原图、图上各区块的读法、各地区数据${t.speedtest ? '、Cloudflare 测速结果' : ''}，以及这些数字放到小火箭里该怎么理解。`;
 const others = TESTS.filter((x) => x.slug !== t.slug);
 const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
 
@@ -65,8 +65,13 @@ const faq = [
         <h2 id="img">测速原图</h2>
         <figure class="fig">
           <a href={t.image.src}><img src={t.image.src} width={t.image.w} height={t.image.h} alt={t.image.alt} loading="lazy" decoding="async" /></a>
-          <figcaption>{t.brand}节点延迟测试图，北京时间 {t.window}。点击图片查看原尺寸。图中“适合人群”一类的文字是制图时的说明，本页只采用其中的数据部分。</figcaption>
+          <figcaption>{t.brand}节点延迟测试图，北京时间 {t.window}。点击图片查看原尺寸。图上的网址字样是制图方“机场节点数据中心”的标注。下半部分的“适合购买人群建议”是制图方写的文字，不是测试数据，<a href="#fit">下文单独分析</a>。</figcaption>
         </figure>
+
+        <h2 id="zones">这张图分几块，各看什么</h2>
+        <p>图是把客户端里的测试结果重新排版整理出来的，从上到下分成 {t.zones.length} 块：</p>
+        <ol>{t.zones.map(([k, v]) => <li><strong>{k}：</strong>{v}</li>)}</ol>
+        <p>读图的顺序建议是：先看测试条件栏，弄清楚这是哪个时段、在什么条件下测的；再看地区表，了解各地区的高低；最后看超时和异常节点。总览里的平均延迟最显眼，参考价值反而最小，因为它把远近不同的地区混在了一起。</p>
 
         <h2 id="region">各地区延迟</h2>
         <div class="tbl"><table>
@@ -98,6 +103,16 @@ const faq = [
             <p>小火箭的通用订阅只包含节点，不带策略组，所以导入之后看不到“自动选择”和“故障转移”，这是正常的。</p>
           </>
         )}
+
+        <h2 id="fit">图上的“时段匹配与适合人群”该怎么看</h2>
+        <p>图的下半部分有一栏“时段使用匹配 &amp; 适合购买人群建议”。它不是测出来的数据，而是制图方根据上面的读数写的使用建议。先看它说了什么：</p>
+        <ul>{t.panel.says.map((o) => <li>{o}</li>)}</ul>
+        <p><strong>图上列出的适合人群：</strong>{t.panel.audience.join('；')}。</p>
+        <h3>有数据支撑的部分</h3>
+        <ul>{t.panel.holds.map((o) => <li>{o}</li>)}</ul>
+        <h3>超出这张图数据的部分</h3>
+        <ul>{t.panel.beyond.map((o) => <li>{o}</li>)}</ul>
+        <p>站长与{t.brand}存在推广合作关系，这一栏可以当作线索，不能当作结论。适不适合自己，还是要用最短周期的套餐，在自己常用的时段和常用的服务上试过才知道。</p>
 
         <h2 id="sr">放到小火箭里怎么理解</h2>
         <ul>{t.srNotes.map((o) => <li>{o}</li>)}</ul>
@@ -164,9 +179,11 @@ const faq = [
           <ol>
             <li><a href="#key">核心数字</a></li>
             <li><a href="#img">测速原图</a></li>
+            <li><a href="#zones">图上各区块怎么看</a></li>
             <li><a href="#region">各地区延迟</a></li>
             <li><a href="#read">图上能读出什么</a></li>
             {t.aux && <li><a href="#aux">辅助策略读数</a></li>}
+            <li><a href="#fit">时段与适合人群建议</a></li>
             <li><a href="#sr">放到小火箭里怎么理解</a></li>
             {t.speedtest && <li><a href="#speed">Cloudflare 测速报告</a></li>}
             {t.otherRecords && <li><a href="#other">其他站长记录</a></li>}

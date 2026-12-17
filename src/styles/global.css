@@ -408,6 +408,9 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
 .fig a { display: block; }
 .fig img { display: block; width: 100%; height: auto; border-radius: 8px; }
 .fig figcaption { font-size: .84rem; color: var(--muted); padding: .7rem .3rem .1rem; }
+.fig figcaption a { display: inline; }
+.fig-s { max-width: 560px; }
+.tcard .tthumb { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid var(--line); margin-bottom: .8rem; }
 
 /* 页脚 */
 .ft { background: var(--ink); color: #aab4da; font-size: .9rem; padding: 2.6rem 0 1.4rem; margin-top: 0; }

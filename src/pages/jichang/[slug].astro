@@ -171,11 +171,16 @@ const testKind = b.test ? (/品牌方/.test(b.test.label) ? '品牌方提供' : 
         {tr ? (
           <>
             <p>站长提供了一张{b.name}的节点延迟测试图：北京时间 {tr.window}（{tr.windowLabel}），{tr.sample.nodes} 个节点里 {tr.sample.ok} 个有读数{tr.sample.timeout ? `、${tr.sample.timeout} 个超时（${tr.timeouts.join('、')}）` : '、没有超时'}，平均延迟 {tr.avg} ms，最低 {tr.min} ms，最高 {tr.max} ms。{tr.speedtest ? '另有一份四个节点的 Cloudflare 测速报告。' : ''}</p>
+            <figure class="fig fig-s">
+              <a href={`/ceshi/${b.slug}/`}><img src={tr.image.src} width={tr.image.w} height={tr.image.h} alt={tr.image.alt} loading="lazy" decoding="async" /></a>
+              <figcaption>{b.name}节点延迟测试图，北京时间 {tr.window}，站长提供。图从上到下依次是测试条件、总览数字、各地区延迟、需要留意的节点，最后一栏“适合购买人群建议”是制图方写的文字，不是测试数据。点击图片进入逐项解读。</figcaption>
+            </figure>
+            <p>图上各地区的读数整理如下：</p>
             <div class="tbl"><table>
               <thead><tr><th>地区</th><th>节点数</th><th>有读数</th><th>平均延迟</th><th>最低 / 最高</th></tr></thead>
               <tbody>{tr.regions.map((r) => <tr><td>{r.name}</td><td>{r.nodes}</td><td>{r.ok}</td><td>{r.avg != null ? `${r.avg.toFixed(1)} ms` : '无读数'}</td><td>{r.min != null ? `${r.min} / ${r.max} ms` : '—'}</td></tr>)}</tbody>
             </table></div>
-            <p><a class="btn btn-o" href={`/ceshi/${b.slug}/`}>查看{b.name}测速原图与逐项解读</a></p>
+            <p><a class="btn btn-o" href={`/ceshi/${b.slug}/`}>查看{b.name}测速图的逐项解读</a></p>
             <p class="small muted">这是站长的测试记录，测试地点只标注为中国，未注明省市与运营商，未经第三方独立核验。读数是客户端显示的延迟，不是下载速度；单次样本只反映当时的情况，不能用来和其他机场比较快慢。</p>
           </>
         ) : b.test ? (

@@ -185,3 +185,19 @@ Mac 支持的说法按 App Store 当前标注（macOS 10.15 或更高版本）�
 三个设备页改的只是标题、H1 和描述开头，正文结论不变：Windows 和 Android 没有官方版本，页面不提供下载。
 
 可索引页 122 → 116。修改的文件：`src/pages/zhuanti/[cat].astro`、`src/pages/sitemap.xml.ts`、`src/pages/jichang/[slug].astro`、`src/pages/ceshi/[slug].astro`、`src/pages/academy/index.astro`、`src/pages/index.astro`、`src/content/guides/` 4 个、`src/content/posts/` 6 个、`src/content/topics/iphone-xiaohuojian.md`。
+
+
+## 12. 测速图换新版并补充读图解读（2026-12-17）
+
+站长重新提供了五张延迟图（灵动云、暮光加速、飞V、隐形人、梯子云）。与旧图相比，数字和版式不变，标题栏和右下角多了制图方标注。
+
+| 项目 | 处理 |
+|---|---|
+| 图片 | `public/ceshi/` 下五张 `*-yanchi-*.webp` 换为新版，文件名不变；宽度有 1 像素的变化，已同步到 `src/data/tests.ts` |
+| 灵动云 Cloudflare 测速报告图 | 站长没有提供新版，沿用旧图（无制图方标注） |
+| 测速页 `/ceshi/{slug}/` | 新增“这张图分几块，各看什么”（逐区块读法）和“图上的时段匹配与适合人群该怎么看”（哪些建议有数据支撑、哪些超出数据）两节 |
+| 品牌档案页 `/jichang/{slug}/` | 五家的“测试记录”一节直接放入测速图，点击进入解读页 |
+| 测速列表页 `/ceshi/` | 五张卡片加缩略图（`*-thumb.webp`，由 `scripts/make-test-thumbs.mjs` 生成） |
+| 读数补充 | 灵动云、飞V 的新加坡读数（9–18 ms）低于大陆到新加坡的传播往返时间，页面注明它量到的更可能是入口或中转段 |
+
+未做的事：没有新增任何测试数据；没有给图片上的网址加链接；图上的结论性用语（如连通率、适合 4K）没有照抄为本站结论。

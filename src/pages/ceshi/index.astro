@@ -68,7 +68,8 @@ const faq = [
 
     <div class="grid g3">
       {TESTS.map((t) => (
-        <div class="card link">
+        <div class="card link tcard">
+          <img class="tthumb" src={t.image.src.replace('.webp', '-thumb.webp')} width="640" height="480" alt={`${t.brand}节点延迟测试图上半部分：测试条件与总览数字`} loading="lazy" decoding="async" />
           <div class="num">{t.window} · {t.windowLabel}</div>
           <h3><a href={`/ceshi/${t.slug}/`}>{t.brand}测速记录</a></h3>
           <p>{t.sample.nodes} 个节点，{t.sample.ok} 个有读数，平均 {t.avg.toFixed(1)} ms。{t.timeouts.length ? `超时节点：${t.timeouts.join('、')}。` : '这次没有超时节点。'}{t.speedtest ? '另附 Cloudflare 测速报告。' : ''}</p>
