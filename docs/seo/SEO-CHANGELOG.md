@@ -78,3 +78,10 @@
 - 没有添加指向站长其他站点的互链。
 - 没有使用任何品牌 Logo 图片（未提供）。
 - 没有新增任何未经验证的优惠信息。
+
+## 7. 2026-12-17 追加：Logo 与界面收敛
+
+- 新增 `scripts/make-brand.mjs`，生成 `favicon.svg` `favicon.ico` `apple-touch-icon.png` `icon-192.png` `icon-512.png` `logo-mark.svg` `logo.svg` `logo.png` `logo-dark.png` `site.webmanifest`。
+- 页头、页脚、分享图改用新图形；`<head>` 增加 ico、apple-touch-icon、manifest。
+- 配色收敛：橙色只用于主按钮、Logo 与推荐名次标签，其余强调色统一为科技蓝；导航当前项改为浅蓝底；页头改白底；首屏去掉暖色光晕并减弱星点。
+- 首页推荐区由前 6 家改为全部 21 家卡片。

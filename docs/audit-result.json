@@ -1,6 +1,6 @@
 {
  "summary": {
-  "ranAt": "2026-12-17T09:57:45.938Z",
+  "ranAt": "2026-12-17T10:09:30.436Z",
   "htmlPages": 115,
   "indexable": 114,
   "pass": 22,
@@ -134,7 +134,7 @@
    "id": "I1",
    "name": "图片带 alt",
    "status": "PASS",
-   "detail": "img 标签共 6 个，缺 alt 0 个",
+   "detail": "img 标签共 121 个，缺 alt 0 个",
    "evidence": []
   },
   {

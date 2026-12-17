@@ -18,6 +18,7 @@ export const websiteLd = () => ({
   alternateName: ['Shadowrocket Blog', 'xhjblog'],
   description: '第三方资讯站：小火箭机场推荐、Shadowrocket 订阅选购与苹果设备客户端知识。',
   inLanguage: 'zh-CN',
+  image: abs('/icon-512.png'),
   publisher: { '@id': abs('/about/#author') },
 });
 
