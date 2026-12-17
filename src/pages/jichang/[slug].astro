@@ -4,6 +4,7 @@ import AuthorCard from '../../components/AuthorCard.astro';
 import { BRANDS, FEATURED, COMPAT, type CompatLevel, FIT, fitOf, subShort, yuan, or, PROTO_SLUG, SOURCE_DATE, AUDIT_DATE, hasIOS, askList, SITE, type Brand } from '../../lib/site';
 import { articleLd } from '../../lib/schema';
 import { testOf } from '../../data/tests';
+import logos from '../../data/logos.json';
 
 export function getStaticPaths() {
   return BRANDS.map((b) => ({ params: { slug: b.slug }, props: { b } }));
@@ -30,6 +31,7 @@ const related = (sameProto.length ? sameProto : BRANDS.filter((x) => x.slug !== 
 const prev = BRANDS.find((x) => x.rank === b.rank - 1);
 const next = BRANDS.find((x) => x.rank === b.rank + 1);
 const tr = testOf(b.slug);
+const logo = (logos as Record<string, { w: number; h: number }>)[b.slug];
 const testKind = b.test ? (/品牌方/.test(b.test.label) ? '品牌方提供' : '站长记录') : null;
 ---
 <Base
@@ -44,6 +46,7 @@ const testKind = b.test ? (/品牌方/.test(b.test.label) ? '品牌方提供' : 
 >
   <div class="wrap page">
     <header class="page-h">
+      {logo && <img class="brand-banner" src={`/logos/${b.slug}.webp`} width={logo.w} height={logo.h} alt={`${b.name}品牌标识`} decoding="async" />}
       <h1>{b.name}小火箭使用档案：订阅获取、协议与套餐资料</h1>
       <p class="lead">
         {b.name}{b.enName ? `（${b.enName}）` : ''}{b.founded ? `，资料记录的成立时间为 ${b.founded}` : ''}。

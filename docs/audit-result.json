@@ -1,6 +1,6 @@
 {
  "summary": {
-  "ranAt": "2026-12-17T10:09:30.436Z",
+  "ranAt": "2026-12-17T10:14:59.869Z",
   "htmlPages": 115,
   "indexable": 114,
   "pass": 22,
@@ -134,7 +134,7 @@
    "id": "I1",
    "name": "图片带 alt",
    "status": "PASS",
-   "detail": "img 标签共 121 个，缺 alt 0 个",
+   "detail": "img 标签共 199 个，缺 alt 0 个",
    "evidence": []
   },
   {
@@ -162,7 +162,7 @@
    "id": "W1",
    "name": "可索引页正文汉字数 ≥ 400",
    "status": "PASS",
-   "detail": "偏薄 0 个；全站正文汉字约 229493",
+   "detail": "偏薄 0 个；全站正文汉字约 229450",
    "evidence": []
   },
   {
@@ -550,7 +550,7 @@
    "title": "2027小火箭机场推荐｜Shadowrocket订阅、VPN与梯子选购指南",
    "descLen": 85,
    "h1": "2027 小火箭机场推荐",
-   "hans": 10770
+   "hans": 10753
   },
   {
    "path": "/iphone-xiaohuojian/",
@@ -641,7 +641,7 @@
    "title": "小火箭机场大全｜34 家机场品牌、套餐价格与订阅兼容性 - 小火箭博客",
    "descLen": 98,
    "h1": "小火箭机场品牌库：34 家机场的套餐、协议与订阅兼容性",
-   "hans": 10151
+   "hans": 10125
   },
   {
    "path": "/jichang/jilianyun/",

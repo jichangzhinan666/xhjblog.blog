@@ -261,7 +261,11 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
 @media (max-width: 680px) { .bgrid { grid-template-columns: minmax(0, 1fr); } }
 .bcard { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem 1.15rem 1rem; display: flex; flex-direction: column; gap: .7rem; min-width: 0; box-shadow: 0 1px 0 rgba(7, 26, 61, .03); }
 .bcard[hidden] { display: none; }
+.bcard-banner { display: block; margin: -1.1rem -1.15rem 0; border-radius: 15px 15px 0 0; overflow: hidden; background: #0a1430; aspect-ratio: 3 / 1; }
+.bcard-banner img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .bcard-h { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: .75rem; align-items: center; }
+.bcard-h.has-logo { grid-template-columns: minmax(0, 1fr); }
+.brand-banner { display: block; width: min(100%, 420px); height: auto; border-radius: 12px; margin: 0 0 1rem; border: 1px solid var(--line); }
 .logo-m { width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg, var(--ink-3), var(--info)); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 1.05rem; letter-spacing: .02em; }
 .bcard-n { margin: 0; font-size: 1.12rem; line-height: 1.3; display: flex; flex-wrap: wrap; align-items: baseline; gap: .1em .5em; }
 .bcard-n a { color: var(--text); text-decoration: none; }
