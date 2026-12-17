@@ -164,3 +164,24 @@ Mac 支持的说法按 App Store 当前标注（macOS 10.15 或更高版本）�
 样式：H1 字号改为随宽度变化（桌面 2.5rem 封顶），Shadowrocket 与年份用蓝紫渐变字；窄屏下 H1 在“Shadowrocket”和“小火箭机场推荐”之间换行，不会断在词中间；480px 以下两个按钮各占一行。没有新增图片、字体或脚本。
 
 修改的文件：`src/pages/index.astro`、`src/styles/global.css`、`scripts/make-brand.mjs`、`public/og.png`、`docs/seo/KEYWORD-MAP.md`。
+
+## 11. 2026-12-17 追加：关键词争夺检查与第 1–4 项修复
+
+检查报告见 `KEYWORD-CONFLICT-AUDIT.md`，新增脚本 `scripts/keyword-audit.mjs`。
+
+| 页面 | 修改前的标题 | 修改后的标题 |
+|---|---|---|
+| `/zhuanti/` 六页 | 可收录 | noindex, follow；移出 sitemap |
+| `/zhuanti/paizhang/` | 小火箭故障排查｜节点超时、连不上、订阅失败 | 小火箭排障文章合集｜节点超时、连不上、订阅失败 |
+| `/shadowrocket/` | Shadowrocket 小火箭｜客户端功能、正版下载与使用教程 | Shadowrocket 客户端知识中心｜功能、适用设备与机场的区别 |
+| `/blog/guanwang-zhenjia/` | 小火箭官网是哪个？假官网、电脑版与安卓版怎么辨别 | 小火箭官网是哪个？真假官网的常见特征与五条辨别方法 |
+| `/blog/xiazai-he-meiqu-apple-id/` | 小火箭怎么下载：非国区 Apple ID 与正规购买流程 | 小火箭美区 ID 怎么准备：注册账号、礼品卡付款与购买流程 |
+| `/iphone-xiaohuojian/` | 苹果手机小火箭怎么用｜iPhone安装、设置与省电 | 苹果手机小火箭怎么用｜iPhone（iOS）设置、授权与省电 |
+| `/download/windows/` | Windows 网络代理客户端指南｜没有 Shadowrocket 版本怎么办 | 小火箭有 Windows 电脑版吗｜替代客户端与安装包来源核查 |
+| `/download/android/` | Android 网络代理客户端指南｜安卓上的“小火箭”是什么 | 小火箭有安卓版吗｜Android 同名应用辨别与替代客户端 |
+| `/download/mac/` | Mac Shadowrocket 安装指南｜App Store 获取与系统授权 | Mac 小火箭下载与安装｜苹果电脑版 Shadowrocket 指南 |
+| `/jichang/{品牌}/` 34 页 | 某某小火箭怎么用｜订阅获取、协议与套餐资料 | 某某机场｜套餐价格、优惠码与小火箭订阅方式 |
+
+三个设备页改的只是标题、H1 和描述开头，正文结论不变：Windows 和 Android 没有官方版本，页面不提供下载。
+
+可索引页 122 → 116。修改的文件：`src/pages/zhuanti/[cat].astro`、`src/pages/sitemap.xml.ts`、`src/pages/jichang/[slug].astro`、`src/pages/ceshi/[slug].astro`、`src/pages/academy/index.astro`、`src/pages/index.astro`、`src/content/guides/` 4 个、`src/content/posts/` 6 个、`src/content/topics/iphone-xiaohuojian.md`。

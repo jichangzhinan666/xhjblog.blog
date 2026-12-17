@@ -1,8 +1,8 @@
 ---
 route: download/android
-title: Android 网络代理客户端指南｜安卓上的“小火箭”是什么
-h1: Android 网络代理客户端指南
-description: Shadowrocket 没有安卓版本。本页说明应用商店里同名应用为什么不是它、安卓上可选的两类客户端、APK 安装前应核对的来源、签名与权限，以及首次连接时系统的 VPN 授权。本站不提供任何 APK 文件。
+title: 小火箭有安卓版吗｜Android 同名应用辨别与替代客户端
+h1: 小火箭有安卓版吗？Android 代理客户端指南
+description: 小火箭（Shadowrocket）没有安卓版。本页说明应用商店里同名应用为什么不是它、安卓上可选的两类客户端、APK 安装前应核对的来源、签名与权限，以及首次连接时系统的 VPN 授权。本站不提供任何 APK 文件。
 crumbs:
   - { name: 下载中心, href: /download/ }
   - { name: Android, href: /download/android/ }

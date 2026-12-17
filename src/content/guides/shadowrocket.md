@@ -1,8 +1,8 @@
 ---
 route: shadowrocket
-title: Shadowrocket 小火箭｜客户端功能、正版下载与使用教程
+title: Shadowrocket 客户端知识中心｜功能、适用设备与机场的区别
 h1: Shadowrocket 小火箭客户端知识中心
-description: Shadowrocket（小火箭）是什么样的客户端：它的功能、支持的设备与系统要求、正版获取渠道、和机场服务的区别、客户端费用与订阅费用的区别，以及从下载、安装到配置、排障的全部教程入口。第三方整理，非官方网站。
+description: Shadowrocket（小火箭）是什么样的客户端：它的功能、支持的设备与系统要求、正版获取渠道、和机场服务的区别、客户端费用与订阅费用的区别，以及站内各专题的入口。第三方整理，非官方网站。
 crumbs:
   - { name: Shadowrocket 小火箭, href: /shadowrocket/ }
 lead: 这一页是站内所有客户端知识的总入口。先用几分钟弄清 Shadowrocket 是什么、能做什么、从哪里来，再按需要进入下载、教程或排障。

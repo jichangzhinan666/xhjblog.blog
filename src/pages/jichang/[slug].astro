@@ -21,8 +21,8 @@ const PROTO_NOTE: Record<string, string> = {
   Hysteria2: '在小火箭里对应 Hysteria2 节点类型，走 QUIC（UDP）。所在网络如果限制 UDP，这类节点会全部超时，换成同一机场的 TCP 类协议节点即可判断。',
 };
 
-const title = `${b.name}小火箭怎么用｜订阅获取、协议与套餐资料`;
-const desc = `${b.name}在 Shadowrocket（小火箭）上的使用档案：订阅${subShort(b)}，${protoText ? `资料所列协议为 ${protoText}` : '节点协议待更新'}${b.entry ? `，周期套餐月付 ¥${b.entry.monthly} 起（${b.entry.gbPerMonth} GB/月）` : ''}。资料日期 ${SOURCE_DATE}，以官网为准。`;
+const title = `${b.name}机场｜套餐价格、优惠码与小火箭订阅方式`;
+const desc = `${b.name}机场在 Shadowrocket（小火箭）上的使用档案：订阅${subShort(b)}，${protoText ? `资料所列协议为 ${protoText}` : '节点协议待更新'}${b.entry ? `，周期套餐月付 ¥${b.entry.monthly} 起（${b.entry.gbPerMonth} GB/月）` : ''}。资料日期 ${SOURCE_DATE}，以官网为准。`;
 
 const asks = askList(b);
 const sameProto = BRANDS.filter((x) => x.slug !== b.slug && x.protocols.length && x.protocols.some((p) => b.protocols.includes(p)));
@@ -47,7 +47,7 @@ const testKind = b.test ? (/品牌方/.test(b.test.label) ? '品牌方提供' : 
   <div class="wrap page">
     <header class="page-h">
       {logo && <img class="brand-banner" src={`/logos/${b.slug}.webp`} width={logo.w} height={logo.h} alt={`${b.name}品牌标识`} decoding="async" />}
-      <h1>{b.name}小火箭使用档案：订阅获取、协议与套餐资料</h1>
+      <h1>{b.name}机场资料：套餐价格、协议与小火箭订阅获取</h1>
       <p class="lead">
         {b.name}{b.enName ? `（${b.enName}）` : ''}{b.founded ? `，资料记录的成立时间为 ${b.founded}` : ''}。
         从小火箭用户的角度看这家机场：订阅{subShort(b)}；{protoText ? `资料所列节点协议为 ${protoText}，小火箭均有对应的节点类型` : '资料没有收录节点协议，需要向客服确认'}。

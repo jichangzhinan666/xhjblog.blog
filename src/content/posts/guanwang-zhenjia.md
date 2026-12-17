@@ -1,5 +1,5 @@
 ---
-title: 小火箭官网是哪个？假官网、电脑版与安卓版怎么辨别
+title: 小火箭官网是哪个？真假官网的常见特征与五条辨别方法
 description: Shadowrocket 唯一的正规获取渠道是苹果 App Store，没有可供下载安装包的官网，也没有 Windows 版和安卓版。本文说明搜索结果里那些小火箭官网的常见特征、它们实际提供的是什么，以及五条辨别方法。
 category: anquan
 intent: 识别冒充小火箭官网的站点
@@ -69,7 +69,7 @@ Shadowrocket 的正规获取渠道只有一个：**苹果的 App Store**。
 
 ## 正规的做法
 
-用非国区 Apple ID 在 App Store 购买，流程见[小火箭怎么下载](/blog/xiazai-he-meiqu-apple-id/)。一次买断，价格不高，而且之后的更新都来自 App Store，不需要再信任任何第三方网站。
+用非国区 Apple ID 在 App Store 购买，流程见[小火箭美区 ID 怎么准备](/blog/xiazai-he-meiqu-apple-id/)。一次买断，价格不高，而且之后的更新都来自 App Store，不需要再信任任何第三方网站。
 
 节点和订阅则来自你自己选择的机场，这是另一件事，见[小火箭是什么](/blog/shadowrocket-shi-shenme/)里关于两者关系的说明。
 

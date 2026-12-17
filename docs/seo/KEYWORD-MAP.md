@@ -40,18 +40,19 @@
 | `/zhuanxian-jichang/` | 专线小火箭机场、IEPL 机场、IPLC 机场 | 专线机场 |
 | `/xiaohuojian-jiedian/` | 小火箭节点推荐、小火箭节点、小火箭机场节点 | 节点地区选择 |
 | `/daliuliang-jichang/` | 小火箭大流量机场、大流量机场 | 大流量套餐 |
-| `/iphone-xiaohuojian/` | 苹果手机小火箭、iPhone 小火箭、小火箭ios | iPhone 使用 |
+| `/iphone-xiaohuojian/` | 苹果手机小火箭怎么用、小火箭 iOS | iPhone 日常设置与使用（安装归 `/download/iphone/`） |
 | `/download/` | Shadowrocket下载、小火箭下载、小火箭app官方下载、小火箭正版购买 | 官方下载与正版核对（原 `/shadowrocket-xiazai/` 并入） |
-| `/academy/` | 小火箭使用教程、小火箭怎么用、Shadowrocket教程 | 系统学习路线（原 `/xiaohuojian-jiaocheng/` 并入） |
-| `/shadowrocket/` | Shadowrocket 小火箭、Shadowrocket 是什么、小火箭客户端 | 客户端全貌与站内入口（2026-12-17 新增） |
+| `/academy/` | 小火箭使用教程、小火箭怎么用、Shadowrocket教程、小火箭配置教程、小火箭入门 | 系统学习路线（原 `/xiaohuojian-jiaocheng/` 并入；分类页不收录后，配置教程与入门也归这里） |
+| `/shadowrocket/` | Shadowrocket 客户端、Shadowrocket 功能、小火箭客户端 | 客户端全貌与站内入口。品牌词“Shadowrocket 小火箭”归首页 |
 | `/apple-id/` | 小火箭 Apple ID、Shadowrocket 正版购买、App Store 地区 | 购买前核对账户与商店地区（新增） |
 | `/download/iphone/` | iPhone 小火箭下载、iPhone 小火箭安装 | iPhone 安装步骤（新增） |
 | `/download/ipad/` | iPad 小火箭下载、iPad Shadowrocket | 已购恢复与家人共享（新增） |
-| `/download/mac/` | Mac Shadowrocket、Mac 小火箭、小火箭电脑版 | Mac 获取与授权（新增） |
-| `/download/windows/` | Windows 小火箭、小火箭 Windows 版、Windows 代理客户端 | 说明没有官方版本及替代办法（新增） |
-| `/download/android/` | 安卓小火箭、Android Shadowrocket、安卓代理客户端 | 说明没有官方版本及替代办法（新增） |
+| `/download/mac/` | Mac 小火箭下载、Mac Shadowrocket、苹果电脑版小火箭 | Mac 获取与授权 |
+| `/download/windows/` | 小火箭 Windows 版、小火箭电脑版、Shadowrocket Windows | 回答没有这个版本，并给出替代办法 |
+| `/download/android/` | 小火箭安卓版、安卓小火箭、Android Shadowrocket | 回答没有这个版本，并给出替代办法 |
 | `/download/linux/` | Linux 小火箭、Linux 代理客户端 | 说明没有官方版本及替代办法（新增） |
-| `/zhuanti/dingyue/` | 小火箭配置教程、小火箭配置、小火箭怎么设置 | 配置进阶（原页面改题） |
+| `/blog/peizhi-wenjian-guize/` | 小火箭配置文件、小火箭规则 | 配置文件结构与规则写法 |
+| `/blog/xiazai-he-meiqu-apple-id/` | 小火箭美区 ID、美区账号、小火箭 id | 账号准备与付款流程（原承接
 | `/guzhang/` | 小火箭故障排查、小火箭用不了、小火箭连不上 | 排障（原页面改题） |
 | `/blog/xiaohuojian-he-clash/` | 小火箭与Clash对比、小火箭和clash哪个好 | 对比（原文章承接） |
 

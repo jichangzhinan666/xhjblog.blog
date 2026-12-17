@@ -25,9 +25,9 @@ const INTRO: Record<string, { title: string; description: string; h1: string; bo
     body: ['装好小火箭之后的工作只有两件：把机场的订阅加进去，让该走代理的流量走代理。前者是订阅管理，后者是配置文件和规则。', '这个专题按操作顺序排列。只想尽快用上，看导入订阅那一篇就够；想弄明白“为什么这个网站没走代理”，再看配置文件和全局路由。'],
   },
   paizhang: {
-    title: '小火箭故障排查｜节点超时、连不上、订阅失败',
+    title: '小火箭排障文章合集｜节点超时、连不上、订阅失败',
     description: '小火箭故障排查专题：节点全部超时或全红、显示已连接却打不开网页、订阅更新失败或提示失效，按症状给出从易到难的排查顺序和每一步的判断依据。',
-    h1: '小火箭故障排查：按症状找原因',
+    h1: '小火箭排障文章合集：按症状找原因',
     body: ['小火箭的故障大致分三层：手机当前的网络、小火箭自己的设置、机场那一侧的订阅和节点。排查的原则是从离你最近、最容易验证的一层开始。', '每篇文章对应一种症状。如果不确定自己属于哪一种，先看故障症状索引。'],
   },
   xuangou: {
@@ -49,6 +49,9 @@ const INTRO: Record<string, { title: string; description: string; h1: string; bo
     body: ['围绕小火箭的搜索结果里，冒充官网的下载站、兜售共享账号的商城、每日更新的免费节点，占了很大比例。它们解决的是“省事”和“省钱”，带来的问题往往在之后才出现。', '这个专题不做道德评判，只把每种做法的机制和可能的后果摆出来。'],
   },
 };
+// 2026-12-17：六个分类页设为 noindex, follow，不进 sitemap。
+// 原因：它们的正文有一半以上和 /blog/ 文章目录重复，paizhang 还与 /guzhang/ 同题，见 docs/seo/KEYWORD-CONFLICT-AUDIT.md。
+// 页面和链接都保留，读者照常可以按分类浏览；要恢复收录，去掉下面 Base 上的 noindex 并在 sitemap.xml.ts 里加回来。
 const meta = INTRO[cat];
 const others = Object.entries(CATEGORIES).filter(([k]) => k !== cat);
 ---
@@ -56,6 +59,7 @@ const others = Object.entries(CATEGORIES).filter(([k]) => k !== cat);
   title={meta.title}
   description={meta.description}
   path={path}
+  noindex
   crumbs={[{ name: '博客', href: '/blog/' }, { name: c.name, href: path }]}
   jsonld={[{ '@type': 'CollectionPage', name: meta.title, url: SITE.url + path, inLanguage: 'zh-CN', hasPart: list.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `${SITE.url}/blog/${p.id}/` })) }]}
 >

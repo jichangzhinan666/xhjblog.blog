@@ -1,7 +1,7 @@
 ---
-title: 苹果手机小火箭怎么用｜iPhone安装、设置与省电
-h1: 苹果手机小火箭：在 iPhone 上从安装到日常使用
-description: 苹果手机上使用小火箭的完整说明：iPhone 怎么安装 Shadowrocket、第一次连接时的系统授权、日常需要动的三处设置、与其他 VPN 应用的冲突、耗电与后台表现，以及 iPad、Mac 上的使用差别。
+title: 苹果手机小火箭怎么用｜iPhone（iOS）设置、授权与省电
+h1: 苹果手机小火箭：iPhone（iOS）上的设置与日常使用
+description: 苹果手机（iOS）上日常使用小火箭的说明：第一次连接时的系统授权、日常需要动的三处设置、与其他 VPN 应用的冲突、耗电与后台表现，以及 iPad、Mac 上的使用差别。
 crumb: 苹果手机小火箭
 lead: 小火箭是为苹果设备做的。在 iPhone 上用它，要动的设置其实很少，更多的是理解 iOS 给它划的边界：一个 VPN 配置、一份系统授权、一个后台。
 list: none
@@ -25,7 +25,7 @@ faq:
 
 ## 安装
 
-小火箭只能从 App Store 获取，一次性买断。大陆区没有上架，需要用其他地区的 Apple ID 购买。官方应用信息和安全提示见[Shadowrocket 下载](/download/)，账号和付款的具体流程见[小火箭怎么下载](/blog/xiazai-he-meiqu-apple-id/)。
+小火箭只能从 App Store 获取，一次性买断。大陆区没有上架，需要用其他地区的 Apple ID 购买。官方应用信息和安全提示见[Shadowrocket 下载](/download/)，账号和付款的具体流程见[小火箭美区 ID 怎么准备](/blog/xiazai-he-meiqu-apple-id/)。
 
 装好之后打开，节点列表是空的。这是正常状态，小火箭不带任何节点。
 

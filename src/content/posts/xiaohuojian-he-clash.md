@@ -64,7 +64,7 @@ faq:
 - 导入订阅后几乎不需要设置。
 - 中文资料多，出问题容易找到答案。
 
-它的门槛在于获取：要用非国区 Apple ID 付费购买，见[小火箭怎么下载](/blog/xiazai-he-meiqu-apple-id/)。
+它的门槛在于获取：要用非国区 Apple ID 付费购买，见[小火箭美区 ID 怎么准备](/blog/xiazai-he-meiqu-apple-id/)。
 
 以下情况可以考虑 iOS 上的 Clash 内核客户端：
 

@@ -78,7 +78,7 @@ iPhone 上有两个地方可以登录 Apple ID：
 
 ## 更稳妥的做法
 
-自己注册一个非国区 Apple ID，用礼品卡购买。完整流程见[小火箭怎么下载](/blog/xiazai-he-meiqu-apple-id/)。
+自己注册一个非国区 Apple ID，用礼品卡购买。完整流程见[小火箭美区 ID 怎么准备](/blog/xiazai-he-meiqu-apple-id/)。
 
 成本对比很直接：
 

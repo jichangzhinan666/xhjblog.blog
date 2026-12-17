@@ -71,6 +71,6 @@ faq:
 
 ## 接下来看什么
 
-- 还没装：[小火箭怎么下载](/blog/xiazai-he-meiqu-apple-id/)。
+- 还没装：[Shadowrocket 下载中心](/download/)，账号怎么准备见[小火箭美区 ID 怎么准备](/blog/xiazai-he-meiqu-apple-id/)。
 - 装好了，手里有订阅：[怎么导入订阅链接](/blog/daoru-dingyue/)。
 - 还没选机场：[34 家机场适配档案](/jichang/)。

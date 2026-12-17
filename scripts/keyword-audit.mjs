@@ -37,11 +37,11 @@ const TARGETS = [
   ['小火箭机场推荐', '/'], ['机场推荐小火箭', '/'], ['Shadowrocket机场推荐', '/'], ['小火箭机场', '/'], ['机场推荐', '/'],
   // 品牌词与客户端
   ['Shadowrocket小火箭', '/shadowrocket/'], ['Shadowrocket是什么', '/blog/shadowrocket-shi-shenme/'], ['小火箭是什么', '/blog/shadowrocket-shi-shenme/'],
-  ['Shadowrocket下载', '/download/'], ['小火箭下载', '/download/'], ['小火箭app官方下载', '/download/'], ['Shadowrocket安装', '/download/'], ['小火箭安装', '/download/'],
+  ['Shadowrocket下载', '/download/'], ['iPhone小火箭下载', '/download/iphone/'], ['小火箭app官方下载', '/download/'], ['Shadowrocket安装', '/download/'], ['小火箭安装', '/download/'],
   ['小火箭官网', '/blog/guanwang-zhenjia/'], ['Shadowrocket官网', '/blog/guanwang-zhenjia/'],
-  ['小火箭ios', '/iphone-xiaohuojian/'], ['苹果手机小火箭', '/iphone-xiaohuojian/'], ['iPhone小火箭', '/iphone-xiaohuojian/'],
-  ['小火箭安卓', '/download/android/'], ['小火箭Windows', '/download/windows/'], ['小火箭电脑版', '/download/mac/'], ['小火箭Mac', '/download/mac/'], ['小火箭iPad', '/download/ipad/'],
-  ['小火箭AppleID', '/apple-id/'], ['美区AppleID', '/blog/xiazai-he-meiqu-apple-id/'], ['小火箭共享账号', '/blog/gongxiang-zhanghao-fengxian/'], ['小火箭多少钱', null], ['小火箭价格', null],
+  ['小火箭ios', '/iphone-xiaohuojian/'], ['苹果手机小火箭', '/iphone-xiaohuojian/'], ['苹果手机小火箭怎么用', '/iphone-xiaohuojian/'],
+  ['小火箭有安卓版', '/download/android/'], ['小火箭有Windows', '/download/windows/'], ['Windows电脑版', '/download/windows/'], ['Mac小火箭', '/download/mac/'], ['iPad小火箭', '/download/ipad/'],
+  ['小火箭AppleID', '/apple-id/'], ['小火箭美区ID', '/blog/xiazai-he-meiqu-apple-id/'], ['小火箭共享账号', '/blog/gongxiang-zhanghao-fengxian/'], ['小火箭多少钱', null], ['小火箭价格', null],
   // 订阅
   ['Shadowrocket订阅', '/shadowrocket-dingyue/'], ['小火箭订阅', '/shadowrocket-dingyue/'], ['小火箭订阅链接', '/shadowrocket-dingyue/'], ['小火箭订阅推荐', '/shadowrocket-dingyue/'],
   ['小火箭订阅怎么导入', '/blog/daoru-dingyue/'], ['小火箭免费订阅', '/blog/mianfei-dingyue-he-zhuanhuan/'], ['小火箭免费节点', '/blog/mianfei-dingyue-he-zhuanhuan/'], ['订阅转换', '/blog/mianfei-dingyue-he-zhuanhuan/'],
@@ -49,7 +49,7 @@ const TARGETS = [
   // VPN / 梯子 / 节点
   ['小火箭VPN', '/xiaohuojian-vpn/'], ['小火箭梯子', '/xiaohuojian-tizi/'], ['小火箭节点', '/xiaohuojian-jiedian/'], ['小火箭节点推荐', '/xiaohuojian-jiedian/'], ['小火箭加速器', null],
   // 教程与配置
-  ['小火箭使用教程', '/academy/'], ['小火箭怎么用', '/academy/'], ['小火箭教程', '/academy/'], ['小火箭配置', '/zhuanti/dingyue/'], ['小火箭规则', '/blog/quanju-luyou/'], ['全局路由', '/blog/quanju-luyou/'],
+  ['小火箭使用教程', '/academy/'], ['小火箭怎么用', null], ['小火箭教程', '/academy/'], ['小火箭配置文件', '/blog/peizhi-wenjian-guize/'], ['小火箭规则', '/blog/peizhi-wenjian-guize/'], ['全局路由', '/blog/quanju-luyou/'],
   ['小火箭DNS', '/blog/dns-shezhi/'], ['小火箭测速', '/blog/yanchi-ceshi-fangfa/'], ['小火箭延迟', '/blog/yanchi-ceshi-fangfa/'],
   // 排障
   ['小火箭用不了', '/guzhang/'], ['小火箭连不上', '/guzhang/'], ['小火箭超时', '/blog/jiedian-quanbu-chaoshi/'], ['小火箭网速慢', '/blog/wangsu-man-paicha/'], ['小火箭闪退', null], ['小火箭无法下载', null], ['小火箭更新', null],
@@ -60,7 +60,7 @@ const TARGETS = [
   ['机场价格', '/jiage/'], ['机场测速', '/ceshi/'], ['机场怎么选', '/blog/xiaohuojian-jichang-zenme-xuan/'], ['流媒体解锁', '/blog/liumeiti-ai-jiedian/'], ['ChatGPT', '/blog/liumeiti-ai-jiedian/'], ['Netflix', '/blog/liumeiti-ai-jiedian/'],
   ['机场优惠码', '/blog/youhuima-zenme-yong/'], ['机场退款', '/blog/tuikuan-shiyong-zhengce/'], ['免费试用', '/blog/tuikuan-shiyong-zhengce/'], ['机场跑路', null], ['机场安全', '/blog/jichang-neng-kandao-shenme/'],
   // 必应联想词里出现、但前面没列到的（来源：docs/KEYWORD_RESEARCH.md）
-  ['小火箭怎么续费', '/blog/xufei-he-liuliang/'], ['小火箭怎么开全局', '/blog/quanju-luyou/'], ['小火箭怎么添加节点', '/blog/daoru-dingyue/'], ['小火箭配置文件', '/zhuanti/dingyue/'],
+  ['小火箭怎么续费', '/blog/xufei-he-liuliang/'], ['小火箭怎么开全局', '/blog/quanju-luyou/'], ['小火箭怎么添加节点', '/blog/daoru-dingyue/'], 
   ['小火箭为什么是空的', '/blog/shadowrocket-shi-shenme/'], ['小火箭日志', '/blog/rizhi-zenme-kan/'], ['小火箭机场免费试用', '/blog/tuikuan-shiyong-zhengce/'], ['小火箭机场测评', null],
   ['小火箭机场购买', null], ['节点二维码', '/blog/jiedian-erweima-fenxiang/'], ['小火箭美区', '/blog/xiazai-he-meiqu-apple-id/'], ['小火箭id', '/apple-id/'], ['Shadowrocket账号', '/apple-id/'],
   ['小火箭加速', null], ['订阅失效', '/blog/dingyue-gengxin-shibai/'], ['小火箭怎么更新', null], ['规则分流', '/blog/quanju-luyou/'], ['配置和代理的区别', null],

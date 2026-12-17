@@ -1,7 +1,7 @@
 ---
 route: download/mac
-title: Mac Shadowrocket 安装指南｜App Store 获取与系统授权
-h1: Mac Shadowrocket 安装指南
+title: Mac 小火箭下载与安装｜苹果电脑版 Shadowrocket 指南
+h1: Mac 小火箭下载与安装：苹果电脑版 Shadowrocket
 description: 在 Mac 上安装 Shadowrocket 的说明：Mac App Store 的获取方式与系统要求、首次启动时的网络扩展与 VPN 配置授权、菜单栏使用方式、与其他代理软件并存时的冲突，以及和 iPhone 上不一样的地方。
 crumbs:
   - { name: 下载中心, href: /download/ }

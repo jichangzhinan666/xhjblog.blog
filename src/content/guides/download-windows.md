@@ -1,8 +1,8 @@
 ---
 route: download/windows
-title: Windows 网络代理客户端指南｜没有 Shadowrocket 版本怎么办
-h1: Windows 网络代理客户端指南
-description: Shadowrocket 没有 Windows 版本。本页说明 Windows 上可选的三类客户端、怎样用开发者、发布渠道、数字签名与 SHA-256 校验值核对安装包来源，以及机场订阅在 Windows 客户端里的使用方式。本站不提供任何安装包。
+title: 小火箭有 Windows 电脑版吗｜替代客户端与安装包来源核查
+h1: 小火箭有 Windows 电脑版吗？Windows 代理客户端指南
+description: 小火箭（Shadowrocket）没有 Windows 电脑版。本页说明 Windows 上可选的三类客户端、怎样用开发者、发布渠道、数字签名与 SHA-256 校验值核对安装包来源，以及机场订阅在 Windows 客户端里的使用方式。本站不提供任何安装包。
 crumbs:
   - { name: 下载中心, href: /download/ }
   - { name: Windows, href: /download/windows/ }
