@@ -69,15 +69,15 @@ const faq = [
           {BRANDS.map((b) => (
             <tr data-rank={b.rank} data-price={b.entry?.monthly ?? 9999} data-ym={b.yearlyMin?.perMonth ?? 9999} data-pg={b.entry?.gbPerMonth ? b.entry.monthly / b.entry.gbPerMonth : 9999} data-gb={b.maxGb ?? 0}>
               <td><a href={`/jichang/${b.slug}/#plans`}><strong>{b.name}</strong></a></td>
-              <td class="nowrap">{b.entry ? `¥${b.entry.monthly}` : '未收录'}<br /><span class="muted small">{b.entry?.name}</span></td>
-              <td class="nowrap">{b.entry?.gbPerMonth ? `${b.entry.gbPerMonth} GB` : '未收录'}</td>
+              <td class="nowrap">{b.entry ? `¥${b.entry.monthly}` : '待更新'}<br /><span class="muted small">{b.entry?.name}</span></td>
+              <td class="nowrap">{b.entry?.gbPerMonth ? `${b.entry.gbPerMonth} GB` : '待更新'}</td>
               <td class="nowrap">{b.entry && perGb(b.entry.monthly, b.entry.gbPerMonth) ? `¥${perGb(b.entry.monthly, b.entry.gbPerMonth)}` : '—'}</td>
-              <td class="nowrap">{b.yearlyMin ? `¥${b.yearlyMin.yearly}/年` : '未收录'}<br /><span class="muted small">{b.yearlyMin?.name}</span></td>
+              <td class="nowrap">{b.yearlyMin ? `¥${b.yearlyMin.yearly}/年` : '待更新'}<br /><span class="muted small">{b.yearlyMin?.name}</span></td>
               <td class="nowrap">{b.yearlyMin ? `¥${b.yearlyMin.perMonth}/月` : '—'}</td>
-              <td class="nowrap">{b.yearlyMin?.gbPerMonth ? `${b.yearlyMin.gbPerMonth} GB` : '未收录'}</td>
-              <td class="nowrap">{b.maxGb ? `${b.maxGb} GB/月` : '未收录'}</td>
+              <td class="nowrap">{b.yearlyMin?.gbPerMonth ? `${b.yearlyMin.gbPerMonth} GB` : '待更新'}</td>
+              <td class="nowrap">{b.maxGb ? `${b.maxGb} GB/月` : '待更新'}</td>
               <td>{b.hasUnlimitedPack ? '有' : '资料未列'}</td>
-              <td>{b.cycles.join('、') || '未收录'}</td>
+              <td>{b.cycles.join('、') || '待更新'}</td>
             </tr>
           ))}
         </tbody>

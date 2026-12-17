@@ -81,7 +81,7 @@ export function subShort(b: Brand): string {
   if (b.subConfirmed) return '已确认：购买后联系客服索取订阅链接';
   if (/不在用户中心/.test(s)) return '用户中心不显示，联系客服获取';
   if (/联系客服/.test(s)) return '购买后联系客服开通';
-  return s || '未收录';
+  return s || '待更新';
 }
 
 // Shadowrocket 订阅兼容性分级。分级只依据资料库字段与站长确认，本站没有做过实际导入测试。
@@ -103,8 +103,8 @@ export const isBig = (b: Brand) => (b.maxGb ?? 0) >= BIG_MIN;
 export const initial = (b: Brand) => (/^[A-Za-z]/.test(b.name) ? b.name.slice(0, 2).toUpperCase() : b.name.slice(0, 1));
 
 export const hasIOS = (b: Brand) => b.systems.some((s) => /iOS/i.test(s));
-export const yuan = (n: number | null | undefined) => (n == null ? '未收录' : `¥${n}`);
-export const or = (v: string | null | undefined, d = '未收录') => (v && v.trim() ? v : d);
+export const yuan = (n: number | null | undefined) => (n == null ? '待更新' : `¥${n}`);
+export const or = (v: string | null | undefined, d = '待更新') => (v && v.trim() ? v : d);
 
 // 开通订阅前建议向客服确认的问题：只根据该品牌资料里缺失或有条件的字段生成。
 export function askList(b: Brand): string[] {

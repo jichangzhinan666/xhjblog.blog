@@ -22,7 +22,7 @@ const cheap = BRANDS.filter(isCheap).sort((a, b) => a.entry!.monthly - b.entry!.
 const zx = BRANDS.filter((b) => b.isZhuanxian);
 const big = BRANDS.filter(isBig).sort((a, b) => (b.maxGb ?? 0) - (a.maxGb ?? 0) || a.rank - b.rank);
 const tested = BRANDS.filter((b) => b.test);
-const proto = (b: (typeof BRANDS)[number]) => (b.protocols.length ? b.protocols.join(' / ') : '未收录');
+const proto = (b: (typeof BRANDS)[number]) => (b.protocols.length ? b.protocols.join(' / ') : '待更新');
 ---
 <Base
   title={d.title}
@@ -51,43 +51,43 @@ const proto = (b: (typeof BRANDS)[number]) => (b.protocols.length ? b.protocols.
 
             {d.list === 'featured' && (
               <div class="tbl"><table><thead><tr><th>推荐排序</th><th>机场</th><th>订阅兼容性</th><th>资料所列协议</th><th>入门月付</th><th>年付折合月价</th></tr></thead><tbody>
-                {FEATURED.map((b) => <tr><td class="mono">{String(b.rank).padStart(2, '0')}</td><td><a href={`/jichang/${b.slug}/`}><strong>{b.name}</strong></a></td><td><span class={`tag tag-c${b.compat.level}`}>{COMPAT[b.compat.level as CompatLevel].short}</span></td><td>{proto(b)}</td><td class="nowrap">{b.entry ? `¥${b.entry.monthly} · ${b.entry.gbPerMonth} GB` : '未收录'}</td><td class="nowrap">{b.yearlyMin ? `¥${b.yearlyMin.perMonth}/月` : '—'}</td></tr>)}
+                {FEATURED.map((b) => <tr><td class="mono">{String(b.rank).padStart(2, '0')}</td><td><a href={`/jichang/${b.slug}/`}><strong>{b.name}</strong></a></td><td><span class={`tag tag-c${b.compat.level}`}>{COMPAT[b.compat.level as CompatLevel].short}</span></td><td>{proto(b)}</td><td class="nowrap">{b.entry ? `¥${b.entry.monthly} · ${b.entry.gbPerMonth} GB` : '待更新'}</td><td class="nowrap">{b.yearlyMin ? `¥${b.yearlyMin.perMonth}/月` : '—'}</td></tr>)}
               </tbody></table></div>
             )}
 
             {d.list === 'cheap' && (
               <div class="tbl"><table><thead><tr><th>机场</th><th>入门月付</th><th>每月流量</th><th>年付最低（实付）</th><th>折合月价</th><th>年付档流量</th><th>订阅兼容性</th></tr></thead><tbody>
-                {cheap.map((b) => <tr><td><a href={`/jichang/${b.slug}/`}><strong>{b.name}</strong></a></td><td class="nowrap">¥{b.entry!.monthly}</td><td class="nowrap">{b.entry!.gbPerMonth} GB</td><td class="nowrap">{b.yearlyMin ? `¥${b.yearlyMin.yearly}/年` : '未收录'}</td><td class="nowrap">{b.yearlyMin ? `¥${b.yearlyMin.perMonth}/月` : '—'}</td><td class="nowrap">{b.yearlyMin?.gbPerMonth ? `${b.yearlyMin.gbPerMonth} GB/月` : '未收录'}</td><td><span class={`tag tag-c${b.compat.level}`}>{COMPAT[b.compat.level as CompatLevel].short}</span></td></tr>)}
+                {cheap.map((b) => <tr><td><a href={`/jichang/${b.slug}/`}><strong>{b.name}</strong></a></td><td class="nowrap">¥{b.entry!.monthly}</td><td class="nowrap">{b.entry!.gbPerMonth} GB</td><td class="nowrap">{b.yearlyMin ? `¥${b.yearlyMin.yearly}/年` : '待更新'}</td><td class="nowrap">{b.yearlyMin ? `¥${b.yearlyMin.perMonth}/月` : '—'}</td><td class="nowrap">{b.yearlyMin?.gbPerMonth ? `${b.yearlyMin.gbPerMonth} GB/月` : '待更新'}</td><td><span class={`tag tag-c${b.compat.level}`}>{COMPAT[b.compat.level as CompatLevel].short}</span></td></tr>)}
               </tbody></table></div>
             )}
 
             {d.list === 'zhuanxian' && (
               <div class="tbl"><table><thead><tr><th>机场</th><th>资料所写线路类型</th><th>节点地区</th><th>倍率</th><th>入门月付</th></tr></thead><tbody>
-                {zx.map((b) => <tr><td><a href={`/jichang/${b.slug}/`}><strong>{b.name}</strong></a></td><td>{b.lineType}</td><td>{b.regions ?? '未收录'}</td><td>{b.multiplier ?? '未收录'}</td><td class="nowrap">{b.entry ? `¥${b.entry.monthly} · ${b.entry.gbPerMonth} GB` : '未收录'}</td></tr>)}
+                {zx.map((b) => <tr><td><a href={`/jichang/${b.slug}/`}><strong>{b.name}</strong></a></td><td>{b.lineType}</td><td>{b.regions ?? '待更新'}</td><td>{b.multiplier ?? '待更新'}</td><td class="nowrap">{b.entry ? `¥${b.entry.monthly} · ${b.entry.gbPerMonth} GB` : '待更新'}</td></tr>)}
               </tbody></table></div>
             )}
 
             {d.list === 'big' && (
               <div class="tbl"><table><thead><tr><th>机场</th><th>周期套餐最高档</th><th>入门档</th><th>不限时流量包</th><th>设备数</th></tr></thead><tbody>
-                {big.map((b) => <tr><td><a href={`/jichang/${b.slug}/#plans`}><strong>{b.name}</strong></a></td><td class="nowrap">{b.maxGb} GB/月</td><td class="nowrap">{b.entry ? `¥${b.entry.monthly} · ${b.entry.gbPerMonth} GB` : '未收录'}</td><td>{b.hasUnlimitedPack ? '有' : '资料未列'}</td><td>{b.devices ?? '未收录'}</td></tr>)}
+                {big.map((b) => <tr><td><a href={`/jichang/${b.slug}/#plans`}><strong>{b.name}</strong></a></td><td class="nowrap">{b.maxGb} GB/月</td><td class="nowrap">{b.entry ? `¥${b.entry.monthly} · ${b.entry.gbPerMonth} GB` : '待更新'}</td><td>{b.hasUnlimitedPack ? '有' : '资料未列'}</td><td>{b.devices ?? '待更新'}</td></tr>)}
               </tbody></table></div>
             )}
 
             {d.list === 'dingyue' && (
               <div class="tbl"><table><thead><tr><th>机场</th><th>订阅提供方式</th><th>资料所列协议</th><th>官方客户端</th><th>等级</th></tr></thead><tbody>
-                {FEATURED.map((b) => <tr><td><a href={`/jichang/${b.slug}/`}><strong>{b.name}</strong></a></td><td>{b.subGet ?? '未收录'}</td><td>{b.protocols.length ? b.protocols.map((p) => <><a href={`/xieyi/${PROTO_SLUG[p]}/`}>{p}</a>{' '}</>) : '未收录'}</td><td>{b.ownClient ? '有' : '未收录'}</td><td><span class={`tag tag-c${b.compat.level}`}>{COMPAT[b.compat.level as CompatLevel].short}</span></td></tr>)}
+                {FEATURED.map((b) => <tr><td><a href={`/jichang/${b.slug}/`}><strong>{b.name}</strong></a></td><td>{b.subGet ?? '待更新'}</td><td>{b.protocols.length ? b.protocols.map((p) => <><a href={`/xieyi/${PROTO_SLUG[p]}/`}>{p}</a>{' '}</>) : '待更新'}</td><td>{b.ownClient ? '有' : '待更新'}</td><td><span class={`tag tag-c${b.compat.level}`}>{COMPAT[b.compat.level as CompatLevel].short}</span></td></tr>)}
               </tbody></table></div>
             )}
 
             {d.list === 'wending' && (
               <div class="tbl"><table><thead><tr><th>机场</th><th>记录类型</th><th>记录概况</th><th>退款</th><th>试用</th></tr></thead><tbody>
-                {tested.map((b) => { const t = TESTS.find((x) => x.slug === b.slug); return (<tr><td><a href={t ? `/ceshi/${b.slug}/` : `/jichang/${b.slug}/`}><strong>{b.name}</strong></a></td><td>{/品牌方/.test(b.test!.label) ? '品牌方提供' : t ? '站长测速图' : '站长文字记录'}</td><td>{t ? `${t.window}，${t.sample.nodes} 个节点 ${t.sample.ok} 个有读数，${t.sample.timeout} 个超时` : b.test!.label.replace(/[【】]/g, ' ').trim()}</td><td>{b.support.refund ?? '未收录'}</td><td>{b.support.trial ?? '未收录'}</td></tr>); })}
+                {tested.map((b) => { const t = TESTS.find((x) => x.slug === b.slug); return (<tr><td><a href={t ? `/ceshi/${b.slug}/` : `/jichang/${b.slug}/`}><strong>{b.name}</strong></a></td><td>{/品牌方/.test(b.test!.label) ? '品牌方提供' : t ? '站长测速图' : '站长文字记录'}</td><td>{t ? `${t.window}，${t.sample.nodes} 个节点 ${t.sample.ok} 个有读数，${t.sample.timeout} 个超时` : b.test!.label.replace(/[【】]/g, ' ').trim()}</td><td>{b.support.refund ?? '待更新'}</td><td>{b.support.trial ?? '待更新'}</td></tr>); })}
               </tbody></table></div>
             )}
 
             {d.list === 'jiedian' && (
               <div class="tbl"><table><thead><tr><th>机场</th><th>节点地区</th><th>各地区节点数</th><th>倍率</th></tr></thead><tbody>
-                {FEATURED.map((b) => <tr><td><a href={`/jichang/${b.slug}/`}><strong>{b.name}</strong></a></td><td>{b.regions ?? '未收录'}</td><td>{b.nodeCounts ?? '未收录'}</td><td>{b.multiplier ?? '未收录'}</td></tr>)}
+                {FEATURED.map((b) => <tr><td><a href={`/jichang/${b.slug}/`}><strong>{b.name}</strong></a></td><td>{b.regions ?? '待更新'}</td><td>{b.nodeCounts ?? '待更新'}</td><td>{b.multiplier ?? '待更新'}</td></tr>)}
               </tbody></table></div>
             )}
 

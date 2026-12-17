@@ -67,11 +67,11 @@ const faq = [
             <tr>
               <td><a href={`/jichang/${b.slug}/`}><strong>{b.name}</strong></a></td>
               <td><span class={`tag tag-c${b.compat.level}`}>{COMPAT[b.compat.level as CompatLevel].short}</span></td>
-              <td>{b.subGet ?? '未收录'}</td>
+              <td>{b.subGet ?? '待更新'}</td>
               <td>{b.compat.planScope ?? '资料未按套餐注明'}</td>
-              <td>{b.compat.minCondition ?? '未收录'}</td>
-              <td>{b.ownClient ? `有${b.systems.length ? (hasIOS(b) ? '，含 iOS' : '，未列 iOS') : ''}` : '未收录'}</td>
-              <td>{b.protocols.length ? b.protocols.map((p) => <><a href={`/xieyi/${PROTO_SLUG[p]}/`}>{p}</a>{' '}</>) : '未收录'}</td>
+              <td>{b.compat.minCondition ?? '待更新'}</td>
+              <td>{b.ownClient ? `有${b.systems.length ? (hasIOS(b) ? '，含 iOS' : '，未列 iOS') : ''}` : '待更新'}</td>
+              <td>{b.protocols.length ? b.protocols.map((p) => <><a href={`/xieyi/${PROTO_SLUG[p]}/`}>{p}</a>{' '}</>) : '待更新'}</td>
               <td>{b.compat.evidence.map((e) => e.type).join(' + ')}</td>
               <td class="nowrap">{b.compat.checked}</td>
             </tr>
@@ -93,13 +93,13 @@ const faq = [
         <p>只满足第一条就宣传“支持小火箭”，在技术上不算错，但对用户没有帮助。所以这个数据库把第二条单独拿出来分级，第三条放在每家档案页的“开通前要问客服的问题”里。</p>
 
         <h2 id="unknown">资料里没有的三项</h2>
-        <p>表里有三列大面积写着“未收录”或“未注明”，这是资料库的现状，不是遗漏：</p>
+        <p>表里有三列大面积写着“待更新”或“未注明”，这是资料库的现状，不是遗漏：</p>
         <ul>
           <li><strong>套餐限制。</strong>资料记录了每家的套餐价格，但没有逐档标明哪些可以申请订阅。年付小包、不限时流量包这类特殊套餐尤其需要问。</li>
           <li><strong>最低申请条件。</strong>是否要求特定付款周期或金额，资料没有记录。</li>
           <li><strong>协议。</strong>{noProto} 家没有收录协议信息。</li>
         </ul>
-        <p>本站的做法是如实标成未收录，不替机场补上，也不因为“别家都这样”就推断它也一样。</p>
+        <p>本站的做法是如实标成待更新，不替机场补上，也不因为“别家都这样”就推断它也一样。</p>
 
         <h2 id="lingdong">关于灵动云的记录</h2>
         <p>灵动云的订阅获取方式由站长在 2026-12-17 直接确认为“购买套餐后需联系客服索取订阅链接”，因此归为 B 级。更早的资料库审计备注里曾提到它的订阅政策发生过调整。本页以站长最新的确认为准，同时没有写“所有套餐均可申请”，哪些档位可以申请仍建议下单前向客服确认。</p>

@@ -58,7 +58,7 @@ const faq = [
       <button type="button" data-cat="E" aria-pressed="false">兼容性待核实 <i>{n.E}</i></button>
     </div>
     <div class="fsel">
-      <label>协议 <select id="f-proto"><option value="">不限</option>{protoList.map(([p, c]) => <option value={p}>{p}（{c}）</option>)}<option value="_none">未收录</option></select></label>
+      <label>协议 <select id="f-proto"><option value="">不限</option>{protoList.map(([p, c]) => <option value={p}>{p}（{c}）</option>)}<option value="_none">待更新</option></select></label>
       <label>线路 <select id="f-line"><option value="">不限</option><option value="IEPL">IEPL</option><option value="IPLC">IPLC</option><option value="BGP">BGP</option></select></label>
       <label>付款周期 <select id="f-cycle"><option value="">不限</option>{['月付', '季付', '半年付', '年付', '两年付', '三年付'].map((c) => <option value={c}>{c}</option>)}</select></label>
       <label>排序 <select id="f-sort"><option value="rank">站长推荐排序</option><option value="price">入门月付从低到高</option><option value="ym">年付折合月价从低到高</option><option value="gb">最高月流量从高到低</option></select></label>

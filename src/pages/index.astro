@@ -155,7 +155,7 @@ const symptoms = [
                 <td><span class={`tag tag-c${b.compat.level}`}>{COMPAT[b.compat.level as CompatLevel].short}</span></td>
                 <td>{b.protocols.length ? b.protocols.map((p) => <><a class="tag tag-p" href={`/xieyi/${PROTO_SLUG[p]}/`}>{p}</a>{' '}</>) : <span class="tag tag-n">待更新</span>}</td>
                 <td>{subShort(b)}</td>
-                <td class="nowrap">{b.entry ? `¥${b.entry.monthly} · ${b.entry.gbPerMonth} GB` : '未收录'}</td>
+                <td class="nowrap">{b.entry ? `¥${b.entry.monthly} · ${b.entry.gbPerMonth} GB` : '待更新'}</td>
                 <td class="nowrap">{b.yearlyMin ? `¥${b.yearlyMin.perMonth}/月` : '—'}</td>
               </tr>
             ))}
@@ -220,7 +220,7 @@ const symptoms = [
         <table>
           <thead><tr><th>机场</th><th>入门套餐</th><th>月付</th><th>每月流量</th><th>年付最低（实付）</th><th>折合月价</th></tr></thead>
           <tbody>
-            {cheapest.map((b) => <tr><td><a href={`/jichang/${b.slug}/#plans`}><strong>{b.name}</strong></a></td><td>{b.entry!.name}</td><td class="nowrap">¥{b.entry!.monthly}</td><td class="nowrap">{b.entry!.gbPerMonth} GB</td><td class="nowrap">{b.yearlyMin ? `¥${b.yearlyMin.yearly}/年` : '未收录'}</td><td class="nowrap">{b.yearlyMin ? `¥${b.yearlyMin.perMonth}/月` : '—'}</td></tr>)}
+            {cheapest.map((b) => <tr><td><a href={`/jichang/${b.slug}/#plans`}><strong>{b.name}</strong></a></td><td>{b.entry!.name}</td><td class="nowrap">¥{b.entry!.monthly}</td><td class="nowrap">{b.entry!.gbPerMonth} GB</td><td class="nowrap">{b.yearlyMin ? `¥${b.yearlyMin.yearly}/年` : '待更新'}</td><td class="nowrap">{b.yearlyMin ? `¥${b.yearlyMin.perMonth}/月` : '—'}</td></tr>)}
           </tbody>
         </table>
       </div>

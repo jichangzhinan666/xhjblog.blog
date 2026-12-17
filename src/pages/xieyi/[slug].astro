@@ -43,7 +43,7 @@ const mod = fmtDate(d.updated);
           <>
             <p>下面 {brands.length} 家机场的资料写明使用 {d.dataName}（资料原始日期 {SOURCE_DATE}，按站长推荐排序排列，未列入推荐排序的排在后面）。订阅都需要联系客服获取，详情见各自的档案页。</p>
             <div class="tbl"><table><thead><tr><th>机场</th><th>资料所列协议</th><th>线路类型</th><th>周期套餐月付起</th></tr></thead><tbody>
-              {brands.map((b) => (<tr><td><a href={`/jichang/${b.slug}/`}>{b.name}</a></td><td>{b.protocolsRaw}</td><td>{b.lineType ?? '未收录'}</td><td class="nowrap">{b.entry ? `¥${b.entry.monthly} · ${b.entry.gbPerMonth} GB/月` : '未收录'}</td></tr>))}
+              {brands.map((b) => (<tr><td><a href={`/jichang/${b.slug}/`}>{b.name}</a></td><td>{b.protocolsRaw}</td><td>{b.lineType ?? '待更新'}</td><td class="nowrap">{b.entry ? `¥${b.entry.monthly} · ${b.entry.gbPerMonth} GB/月` : '待更新'}</td></tr>))}
             </tbody></table></div>
           </>
         ) : (

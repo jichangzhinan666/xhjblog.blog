@@ -22,7 +22,7 @@ const PROTO_NOTE: Record<string, string> = {
 };
 
 const title = `${b.name}小火箭怎么用｜订阅获取、协议与套餐资料`;
-const desc = `${b.name}在 Shadowrocket（小火箭）上的使用档案：订阅${subShort(b)}，${protoText ? `资料所列协议为 ${protoText}` : '资料未收录节点协议'}${b.entry ? `，周期套餐月付 ¥${b.entry.monthly} 起（${b.entry.gbPerMonth} GB/月）` : ''}。资料日期 ${SOURCE_DATE}，以官网为准。`;
+const desc = `${b.name}在 Shadowrocket（小火箭）上的使用档案：订阅${subShort(b)}，${protoText ? `资料所列协议为 ${protoText}` : '节点协议待更新'}${b.entry ? `，周期套餐月付 ¥${b.entry.monthly} 起（${b.entry.gbPerMonth} GB/月）` : ''}。资料日期 ${SOURCE_DATE}，以官网为准。`;
 
 const asks = askList(b);
 const sameProto = BRANDS.filter((x) => x.slug !== b.slug && x.protocols.length && x.protocols.some((p) => b.protocols.includes(p)));
@@ -71,7 +71,7 @@ const testKind = b.test ? (/品牌方/.test(b.test.label) ? '品牌方提供' : 
               : '也就是说，买完套餐后小火箭里还不能直接用，要先向客服申请开通第三方客户端或索取订阅链接。'}
           </li>
           <li>
-            <b>节点协议 <span class={`tag tag-${b.protocols.length ? 'listed' : 'unlisted'}`}>{b.protocols.length ? '已列明' : '未收录'}</span></b>
+            <b>节点协议 <span class={`tag tag-${b.protocols.length ? 'listed' : 'unlisted'}`}>{b.protocols.length ? '已列明' : '待更新'}</span></b>
             {b.protocols.length
               ? (<>资料所列协议：{b.protocolsRaw}。{b.protocols.map((p) => (<><br /><a href={`/xieyi/${PROTO_SLUG[p]}/`}><strong>{p}</strong></a>：{PROTO_NOTE[p]}</>))}</>)
               : (<>资料库没有收录{b.name}的节点协议，只写了“{or(b.thirdParty)}”。开通订阅时请客服说明协议类型，对照<a href="/xieyi/">协议手册</a>确认小火箭里对应的节点类型。</>)}
@@ -88,16 +88,16 @@ const testKind = b.test ? (/品牌方/.test(b.test.label) ? '品牌方提供' : 
           <dt>兼容性等级</dt><dd><a class={`tag tag-c${b.compat.level}`} href="/jianrong/">{COMPAT[b.compat.level as CompatLevel].label}</a> {COMPAT[b.compat.level as CompatLevel].desc}</dd>
           <dt>订阅提供方式</dt><dd>{or(b.subGet)}</dd>
           <dt>能否直接导入</dt><dd>{b.compat.level === 'A' ? '用户中心直接提供订阅' : '资料未显示可在用户中心直接获取订阅链接'}</dd>
-          <dt>是否需联系客服</dt><dd>{/客服/.test(b.subGet ?? '') ? '需要' : '未收录'}</dd>
+          <dt>是否需联系客服</dt><dd>{/客服/.test(b.subGet ?? '') ? '需要' : '待更新'}</dd>
           <dt>是否限定套餐</dt><dd>{b.compat.planScope ?? '资料未按套餐注明，下单前向客服确认'}</dd>
-          <dt>最低申请条件</dt><dd>{b.compat.minCondition ?? '未收录'}</dd>
-          <dt>品牌专属客户端</dt><dd>{b.ownClient ? `有官方客户端${b.systems.length ? `（${b.systems.join('、')}）` : ''}` : '未收录'}</dd>
-          <dt>小火箭相关已知限制</dt><dd>{b.protocols.length ? '资料所列协议小火箭均有对应节点类型' : '节点协议未收录，需向客服确认'}{b.unlimitedDevices ? '' : `；${or(b.devices)}`}</dd>
+          <dt>最低申请条件</dt><dd>{b.compat.minCondition ?? '待更新'}</dd>
+          <dt>品牌专属客户端</dt><dd>{b.ownClient ? `有官方客户端${b.systems.length ? `（${b.systems.join('、')}）` : ''}` : '待更新'}</dd>
+          <dt>小火箭相关已知限制</dt><dd>{b.protocols.length ? '资料所列协议小火箭均有对应节点类型' : '节点协议待更新，需向客服确认'}{b.unlimitedDevices ? '' : `；${or(b.devices)}`}</dd>
           <dt>证据来源</dt><dd>{b.compat.evidence.map((e) => `${e.type}（${e.date}）`).join('；')}</dd>
           <dt>本站导入测试</dt><dd>未执行。本站没有在小火箭里实际导入过{b.name}的订阅</dd>
           <dt>最后核查日期</dt><dd>{b.compat.checked}</dd>
         </dl>
-        <p><strong>两个价格要分开看：</strong>资料库记录的最低价是{b.yearlyMin ? `年付 ¥${b.yearlyMin.yearly}（${b.yearlyMin.name}，折合 ¥${b.yearlyMin.perMonth}/月）` : '未收录'}{b.entry ? `，月付最低 ¥${b.entry.monthly}（${b.entry.name}）` : ''}。能开通小火箭订阅的最低套餐是哪一档，资料没有记录，不能把最低价直接当作小火箭可用的价格。{b.isZhuanxian ? <>线路类型里的专线名词见<a href="/blog/iepl-iplc-zhuanxian/">IEPL 和 IPLC 专线是什么</a>。</> : ''}</p>
+        <p><strong>两个价格要分开看：</strong>资料库记录的最低价是{b.yearlyMin ? `年付 ¥${b.yearlyMin.yearly}（${b.yearlyMin.name}，折合 ¥${b.yearlyMin.perMonth}/月）` : '待更新'}{b.entry ? `，月付最低 ¥${b.entry.monthly}（${b.entry.name}）` : ''}。能开通小火箭订阅的最低套餐是哪一档，资料没有记录，不能把最低价直接当作小火箭可用的价格。{b.isZhuanxian ? <>线路类型里的专线名词见<a href="/blog/iepl-iplc-zhuanxian/">IEPL 和 IPLC 专线是什么</a>。</> : ''}</p>
 
         <h2 id="ask">开通订阅前，建议向{b.name}客服确认的 {asks.length} 个问题</h2>
         <p>这份清单是根据{b.name}资料里缺失或带条件的字段生成的，可以直接复制发给客服。</p>
@@ -143,13 +143,13 @@ const testKind = b.test ? (/品牌方/.test(b.test.label) ? '品牌方提供' : 
           <dt>线路类型</dt><dd>{or(b.lineType)}</dd>
           <dt>倍率</dt><dd>{or(b.multiplier)}</dd>
           <dt>设备数</dt><dd>{or(b.devices)}</dd>
-          <dt>支持系统</dt><dd>{b.systems.length ? b.systems.join('、') : '未收录'}</dd>
+          <dt>支持系统</dt><dd>{b.systems.length ? b.systems.join('、') : '待更新'}</dd>
           <dt>第三方客户端</dt><dd>{or(b.thirdParty)}</dd>
           <dt>客服渠道</dt><dd>{or(b.support.channel)}{b.support.hours ? `（${b.support.hours}）` : ''}</dd>
           <dt>付款方式</dt><dd>{or(b.support.pay)}</dd>
           <dt>退款</dt><dd>{or(b.support.refund)}</dd>
           <dt>试用</dt><dd>{or(b.support.trial)}</dd>
-          <dt>付款周期</dt><dd>{b.cycles.length ? b.cycles.join('、') : '未收录'}</dd>
+          <dt>付款周期</dt><dd>{b.cycles.length ? b.cycles.join('、') : '待更新'}</dd>
           <dt>资料来源</dt><dd>站长整理的品牌资料库（原始日期 {SOURCE_DATE}），“优势”“适用人群”为资料中的品牌表述，未经本站验证</dd>
         </dl>
 
@@ -211,7 +211,7 @@ const testKind = b.test ? (/品牌方/.test(b.test.label) ? '品牌方提供' : 
         <div class="side-box">
           <p><strong>{sameProto.length ? '资料所列协议相同的机场' : '同一适配状态的机场'}</strong></p>
           <ul>
-            {related.map((r) => <li><a href={`/jichang/${r.slug}/`}>{r.name}</a> <span class="muted small">{r.protocols.join(' / ') || '协议未收录'}</span></li>)}
+            {related.map((r) => <li><a href={`/jichang/${r.slug}/`}>{r.name}</a> <span class="muted small">{r.protocols.join(' / ') || '协议待更新'}</span></li>)}
           </ul>
         </div>
         <div class="side-box">
