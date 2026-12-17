@@ -51,7 +51,7 @@ function fields(arr = []) {
   }
   return o;
 }
-const clean = (v) => { const s = (v ?? '').replace(/（历史记录[^）]*）/g, '').trim(); return s ? s : null; };
+const clean = (v) => { const s = (v ?? '').replace(/（历史记录[^）]*）/g, '').replace(/（待复核）/g, '').trim(); return s ? s : null; };
 // 按顿号/逗号拆分，但不拆括号里的内容
 const list = (v) => {
   if (!v) return [];
@@ -79,7 +79,7 @@ function parsePlans(arr = []) {
       const name = nm ? nm[1].trim() : raw;
       const detail = nm ? nm[2].trim() : '';
       const monthly = detail.match(/月付\s*¥\s*([\d.]+)/) || detail.match(/¥\s*([\d.]+)\s*\/\s*月/);
-      const yearly = detail.match(/年付\s*¥\s*([\d.]+)/) || detail.match(/¥\s*([\d.]+)\s*\/\s*年/);
+      const yearly = detail.match(/(?<![半两二三])年付\s*¥\s*([\d.]+)/) || detail.match(/¥\s*([\d.]+)\s*\/\s*年/);
       const gb = detail.match(/([\d.]+)\s*(GB|TB)\s*\/\s*月/);
       g.items.push({
         name, detail,
@@ -101,6 +101,16 @@ for (const sec of sections) {
   const media = fields(sub['六']);
   const coupon = fields(sub['七']);
   const svc = fields(sub['八']);
+  // 个别品牌的“最大优势 / 适合人群”写成多段编号列表而不是单行字段，这里只取各条的小标题
+  const s1 = sub['一'] ?? [];
+  if (!base['最大优势']) {
+    const heads = s1.filter((l) => /^\d+\.\s*\S/.test(l)).map((l) => l.replace(/^\d+\.\s*/, '').trim());
+    if (heads.length) base['最大优势'] = heads.join('；');
+  }
+  if (!base['适合人群']) {
+    const heads = s1.filter((l) => /^[①②③④⑤⑥⑦⑧⑨⑩]\s*\S/.test(l)).map((l) => l.replace(/^[①②③④⑤⑥⑦⑧⑨⑩]\s*/, '').trim());
+    if (heads.length) base['适合人群'] = heads.join('，');
+  }
   const aff = base['推广链接'];
   const ov = overview.find((o) => o.aff === aff);
   if (!ov) throw new Error('总览表里找不到推广链接：' + sec.title);
@@ -126,6 +136,7 @@ for (const sec of sections) {
     founded: clean(base['成立时间']),
     aff,
     positioning: clean(base['品牌定位']),
+    advantage: clean(base['最大优势']),
     audience: clean(base['适合人群']),
     auditStatus: auditLine,
     regions: clean(line['节点地区']),
@@ -136,7 +147,6 @@ for (const sec of sections) {
     multiplier: clean(line['倍率']),
     plans,
     entry: entry ? { name: entry.name, monthly: entry.monthly, gbPerMonth: entry.gbPerMonth } : null,
-    minMonthly: allMonthlies.length ? Math.min(...allMonthlies) : null,
     maxGb: Math.max(0, ...(periodic?.items ?? []).map((i) => i.gbPerMonth ?? 0)) || null,
     periodicCount: periodic?.items.length ?? 0,
     trafficRules: rules,
@@ -174,6 +184,49 @@ const OVERRIDES = {
 for (const b of brands) {
   b.subConfirmed = null;
   if (OVERRIDES[b.slug]) Object.assign(b, OVERRIDES[b.slug]);
+}
+
+// ---- 派生字段：只做计算和归类，不新增事实 ----
+const round2 = (n) => Math.round(n * 100) / 100;
+for (const b of brands) {
+  const all = b.plans.flatMap((g) => g.items.map((i) => ({ ...i, group: g.group })));
+  // 年付总价最低的一档，以及折合月价（年付 ÷ 12）
+  const yearly = all.filter((i) => i.yearly != null).sort((x, y) => x.yearly - y.yearly)[0];
+  b.yearlyMin = yearly ? { name: yearly.name, group: yearly.group, yearly: yearly.yearly, perMonth: round2(yearly.yearly / 12), gbPerMonth: yearly.gbPerMonth } : null;
+  b.hasYearlySmall = b.plans.some((g) => /年付/.test(g.group) && g.items.length > 0);
+  b.hasUnlimitedPack = b.plans.some((g) => /不限时/.test(g.group) && g.items.length > 0);
+  b.cycles = ['月付', '季付', '半年付', '年付', '两年付', '三年付'].filter((c) => all.some((i) => i.detail.includes(c)) || b.plans.some((g) => (g.note ?? '').includes(c) || g.items.some((i) => i.name.includes(c))));
+  // 有的资料把月付写成“¥24/月”而不是“月付 ¥24”，按已解析出的价格补上周期
+  const periodicItems = b.plans.find((g) => /周期套餐/.test(g.group))?.items ?? [];
+  if (!b.cycles.includes('月付') && periodicItems.some((i) => i.monthly != null)) b.cycles.unshift('月付');
+  if (!b.cycles.includes('年付') && all.some((i) => i.yearly != null)) b.cycles.push('年付');
+  b.isZhuanxian = /IEPL|IPLC/.test(b.lineType ?? '');
+  b.lineTags = ['IEPL', 'IPLC', 'BGP'].filter((t) => (b.lineType ?? '').includes(t));
+  b.unlimitedDevices = /不限/.test(b.devices ?? '');
+  b.ownClient = /官方客户端/.test(b.usage ?? '');
+  b.nodeTotal = (() => { const m = (b.regions ?? '').match(/(\d+)\+?\s*个节点/); return m ? Number(m[1]) : null; })();
+
+  // Shadowrocket 兼容性分级。A 直接导入｜B 需联系客服｜C 仅指定套餐｜D 仅专属客户端｜E 待核实。
+  // 依据只有资料库的两个字段和站长确认；“支持导入小火箭”的品牌说法本身不足以判为 A。
+  const sub = b.subGet ?? '';
+  const third = b.thirdParty ?? '';
+  let level = 'E';
+  if (/政策变更|资格待|冲突/.test(sub)) level = 'E';
+  else if (/不支持/.test(third) && !/小火箭|Shadowrocket/i.test(third)) level = 'D';
+  else if (/仅.{0,12}套餐|指定套餐|门槛/.test(sub)) level = 'C';
+  else if (/联系客服/.test(sub)) level = 'B';
+  else if (/用户中心.{0,8}(复制|显示|获取)|一键导入/.test(sub) && !/不在用户中心/.test(sub)) level = 'A';
+  const evidence = [];
+  if (b.subConfirmed) evidence.push({ type: '站长确认', date: b.subConfirmed, text: sub });
+  evidence.push({ type: '品牌资料（站长资料库）', date: '2026-12-09', text: [third, b.subConfirmed ? null : sub].filter(Boolean).join('；') });
+  b.compat = {
+    level,
+    evidence,
+    siteTested: false,                 // 本站没有做过任何一家的实际导入测试
+    planScope: null,                   // 资料没有按套餐注明哪些档位可申请订阅
+    minCondition: null,                // 最低申请条件：资料未收录
+    checked: b.subConfirmed ?? '2026-12-09',
+  };
 }
 
 // 站长指定的推荐排序（2026-12-17 提供）。只列前 21 位，其余按资料序号接在后面、不计入推荐排序。

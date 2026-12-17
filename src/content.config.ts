@@ -9,7 +9,7 @@ const posts = defineCollection({
   schema: z.object({
     title: z.string().min(8).max(42),
     description: z.string().min(50).max(140),
-    category: z.enum(['rumen', 'dingyue', 'paizhang', 'xuangou', 'anquan']),
+    category: z.enum(['rumen', 'dingyue', 'paizhang', 'xuangou', 'xianlu', 'anquan']),
     intent: z.string(),
     published: z.coerce.date(),
     updated: z.coerce.date(),
@@ -33,4 +33,23 @@ const protocols = defineCollection({
   }),
 });
 
-export const collections = { posts, protocols };
+// 独立专题页：/{slug}/。list 决定正文之后附哪一张由资料库计算的表。
+const topics = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/topics' }),
+  schema: z.object({
+    title: z.string().min(8).max(40),
+    h1: z.string().min(6).max(40),
+    description: z.string().min(50).max(150),
+    crumb: z.string(),
+    lead: z.string(),
+    list: z.enum(['none', 'featured', 'cheap', 'zhuanxian', 'big', 'dingyue', 'wending', 'jiedian']),
+    listTitle: z.string().optional(),
+    listNote: z.string().optional(),
+    order: z.number(),
+    updated: z.coerce.date(),
+    related: z.array(z.object({ href: z.string(), label: z.string() })).default([]),
+    faq,
+  }),
+});
+
+export const collections = { posts, protocols, topics };

@@ -15,8 +15,8 @@ export const websiteLd = () => ({
   '@id': abs('/#website'),
   url: abs('/'),
   name: SITE.name,
-  alternateName: ['小火箭机场手册', 'xhjblog'],
-  description: '面向 Shadowrocket（小火箭）用户的独立机场手册。',
+  alternateName: ['Shadowrocket Blog', 'xhjblog'],
+  description: '第三方资讯站：小火箭机场推荐、Shadowrocket 订阅选购与苹果设备客户端知识。',
   inLanguage: 'zh-CN',
   publisher: { '@id': abs('/about/#author') },
 });

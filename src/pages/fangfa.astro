@@ -6,7 +6,7 @@ import { TESTS } from '../data/tests';
 
 const path = '/fangfa/';
 const title = '编辑方法与披露｜资料来源、适配状态划分与推广关系';
-const desc = '说明小火箭机场（xhjblog.blog）的资料从哪里来、机场适配状态按什么字段划分、哪些事情本站没有做，以及站内推广链接的佣金关系。读机场档案之前，建议先看这一页。';
+const desc = '说明小火箭博客（xhjblog.blog）的资料从哪里来、机场适配状态按什么字段划分、哪些事情本站没有做，以及站内推广链接的佣金关系。读机场档案之前，建议先看这一页。';
 const withTest = BRANDS.filter((b) => b.test);
 const brandTest = withTest.filter((b) => /品牌方/.test(b.test!.label)).length;
 ---
@@ -66,6 +66,15 @@ const brandTest = withTest.filter((b) => /品牌方/.test(b.test!.label)).length
       </table></div>
       <p>个别字段由站长直接确认后覆盖了资料库的原文，例如灵动云的订阅获取方式（{BRANDS.find((b) => b.slug === 'lingdongyun')?.subConfirmed} 确认）。这类字段在档案页上标注“站长已确认”和确认日期。</p>
       <p>这不是质量评级。“协议已列明”的机场不一定比“协议待确认”的好用，只是你下单前需要问客服的问题少一个。</p>
+
+      <h2 id="compat">兼容性核查方法</h2>
+      <p>站内的 Shadowrocket 订阅兼容性分为 A 到 E 五级，完整定义与逐家记录见<a href="/jianrong/">订阅兼容性数据库</a>。核查的原则有四条：</p>
+      <ul>
+        <li><strong>品牌说“支持小火箭”，不等于可直接导入。</strong>只有资料显示用户中心直接提供订阅链接，才会归为 A 级。目前没有一家达到。</li>
+        <li><strong>证据分四类并分别标注：</strong>品牌资料、站长确认、本站导入测试、第三方资料。本站尚未做过任何一家的导入测试，所以没有“本站实测兼容”的说法。</li>
+        <li><strong>来源冲突时不自动判为支持。</strong>资料互相矛盾的会标为待核实；站长直接确认过的以确认为准，并写明日期。</li>
+        <li><strong>最低价与小火箭可用的最低套餐分开显示。</strong>资料没有按套餐记录订阅资格，后者一律提示向客服确认。</li>
+      </ul>
 
       <h2 id="test">关于测试记录</h2>
       <p>资料库里有 {withTest.length} 家机场附带测试记录，分两类：</p>

@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import AuthorCard from '../../components/AuthorCard.astro';
-import { BRANDS, FEATURED, FIT, fitOf, subShort, yuan, or, PROTO_SLUG, SOURCE_DATE, AUDIT_DATE, hasIOS, askList, SITE, type Brand } from '../../lib/site';
+import { BRANDS, FEATURED, COMPAT, type CompatLevel, FIT, fitOf, subShort, yuan, or, PROTO_SLUG, SOURCE_DATE, AUDIT_DATE, hasIOS, askList, SITE, type Brand } from '../../lib/site';
 import { articleLd } from '../../lib/schema';
 import { testOf } from '../../data/tests';
 
@@ -80,6 +80,22 @@ const testKind = b.test ? (/品牌方/.test(b.test.label) ? '品牌方提供' : 
           </li>
         </ul>
 
+        <h2 id="compat">{b.name}的 Shadowrocket 兼容性记录</h2>
+        <dl class="kv">
+          <dt>兼容性等级</dt><dd><a class={`tag tag-c${b.compat.level}`} href="/jianrong/">{COMPAT[b.compat.level as CompatLevel].label}</a> {COMPAT[b.compat.level as CompatLevel].desc}</dd>
+          <dt>订阅提供方式</dt><dd>{or(b.subGet)}</dd>
+          <dt>能否直接导入</dt><dd>{b.compat.level === 'A' ? '用户中心直接提供订阅' : '资料未显示可在用户中心直接获取订阅链接'}</dd>
+          <dt>是否需联系客服</dt><dd>{/客服/.test(b.subGet ?? '') ? '需要' : '未收录'}</dd>
+          <dt>是否限定套餐</dt><dd>{b.compat.planScope ?? '资料未按套餐注明，下单前向客服确认'}</dd>
+          <dt>最低申请条件</dt><dd>{b.compat.minCondition ?? '未收录'}</dd>
+          <dt>品牌专属客户端</dt><dd>{b.ownClient ? `有官方客户端${b.systems.length ? `（${b.systems.join('、')}）` : ''}` : '未收录'}</dd>
+          <dt>小火箭相关已知限制</dt><dd>{b.protocols.length ? '资料所列协议小火箭均有对应节点类型' : '节点协议未收录，需向客服确认'}{b.unlimitedDevices ? '' : `；${or(b.devices)}`}</dd>
+          <dt>证据来源</dt><dd>{b.compat.evidence.map((e) => `${e.type}（${e.date}）`).join('；')}</dd>
+          <dt>本站导入测试</dt><dd>未执行。本站没有在小火箭里实际导入过{b.name}的订阅</dd>
+          <dt>最后核查日期</dt><dd>{b.compat.checked}</dd>
+        </dl>
+        <p><strong>两个价格要分开看：</strong>资料库记录的最低价是{b.yearlyMin ? `年付 ¥${b.yearlyMin.yearly}（${b.yearlyMin.name}，折合 ¥${b.yearlyMin.perMonth}/月）` : '未收录'}{b.entry ? `，月付最低 ¥${b.entry.monthly}（${b.entry.name}）` : ''}。能开通小火箭订阅的最低套餐是哪一档，资料没有记录，不能把最低价直接当作小火箭可用的价格。{b.isZhuanxian ? <>线路类型里的专线名词见<a href="/blog/iepl-iplc-zhuanxian/">IEPL 和 IPLC 专线是什么</a>。</> : ''}</p>
+
         <h2 id="ask">开通订阅前，建议向{b.name}客服确认的 {asks.length} 个问题</h2>
         <p>这份清单是根据{b.name}资料里缺失或带条件的字段生成的，可以直接复制发给客服。</p>
         <ol>
@@ -114,6 +130,11 @@ const testKind = b.test ? (/品牌方/.test(b.test.label) ? '品牌方提供' : 
 
         <h2 id="line">线路、设备与客服</h2>
         <dl class="kv">
+          <dt>品牌名称</dt><dd>{b.name}{b.enName ? ` / ${b.enName}` : ''}</dd>
+          <dt>成立时间</dt><dd>{or(b.founded)}</dd>
+          <dt>品牌定位</dt><dd>{or(b.positioning)}</dd>
+          <dt>资料所述优势</dt><dd>{or(b.advantage)}</dd>
+          <dt>适用人群</dt><dd>{or(b.audience)}</dd>
           <dt>节点地区</dt><dd>{or(b.regions)}</dd>
           <dt>各地区节点数</dt><dd>{or(b.nodeCounts)}</dd>
           <dt>线路类型</dt><dd>{or(b.lineType)}</dd>
@@ -125,6 +146,8 @@ const testKind = b.test ? (/品牌方/.test(b.test.label) ? '品牌方提供' : 
           <dt>付款方式</dt><dd>{or(b.support.pay)}</dd>
           <dt>退款</dt><dd>{or(b.support.refund)}</dd>
           <dt>试用</dt><dd>{or(b.support.trial)}</dd>
+          <dt>付款周期</dt><dd>{b.cycles.length ? b.cycles.join('、') : '未收录'}</dd>
+          <dt>资料来源</dt><dd>站长整理的品牌资料库（原始日期 {SOURCE_DATE}），“优势”“适用人群”为资料中的品牌表述，未经本站验证</dd>
         </dl>
 
         {SITE.showCoupons && b.coupon.code && (
@@ -173,6 +196,7 @@ const testKind = b.test ? (/品牌方/.test(b.test.label) ? '品牌方提供' : 
           <p>{b.name}档案目录</p>
           <ol>
             <li><a href="#fit">小火箭适配三项</a></li>
+            <li><a href="#compat">兼容性记录</a></li>
             <li><a href="#ask">开通前问客服</a></li>
             <li><a href="#import">导入步骤</a></li>
             <li><a href="#plans">套餐资料</a></li>

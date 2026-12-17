@@ -1,0 +1,64 @@
+---
+import { COMPAT, PROTO_SLUG, SITE, isCheap, isBig, initial, hasIOS, or, type Brand } from '../lib/site';
+
+interface Props { b: Brand; h?: 'h2' | 'h3' }
+const { b, h: H = 'h3' } = Astro.props;
+const c = b.compat;
+const audience = (b.audience ?? '').split(/[，,、]/).map((s) => s.trim()).filter(Boolean).slice(0, 4);
+const limits: string[] = [];
+if (!b.protocols.length) limits.push('资料未收录节点协议');
+if (!b.unlimitedDevices && b.devices) limits.push(b.devices);
+if (b.systems.length && !hasIOS(b)) limits.push('支持系统未列 iOS');
+if (!b.systems.length) limits.push('资料未列支持系统');
+if (b.coupon.excludes) limits.push(`优惠码不适用：${b.coupon.excludes}`);
+if (!b.multiplier) limits.push('倍率未收录');
+const core = (b.positioning ?? '').replace(/（[^）]*）/g, '');
+---
+<article
+  class="bcard"
+  data-rank={b.rank}
+  data-feat={b.featured ? '1' : '0'}
+  data-compat={c.level}
+  data-proto={b.protocols.join(',')}
+  data-line={b.lineTags.join(',')}
+  data-cycles={b.cycles.join(',')}
+  data-price={b.entry?.monthly ?? 9999}
+  data-ym={b.yearlyMin?.perMonth ?? 9999}
+  data-gb={b.maxGb ?? 0}
+  data-cheap={isCheap(b) ? '1' : '0'}
+  data-zx={b.isZhuanxian ? '1' : '0'}
+  data-big={isBig(b) ? '1' : '0'}
+  data-pack={b.hasUnlimitedPack ? '1' : '0'}
+  data-dev={b.unlimitedDevices ? '1' : '0'}
+>
+  <header class="bcard-h">
+    <span class="logo-m" aria-hidden="true">{initial(b)}</span>
+    <div>
+      <H class="bcard-n"><a href={`/jichang/${b.slug}/`}>{b.name}</a>{b.enName && <small>{b.enName.split('/')[0].trim()}</small>}</H>
+      <p class="bcard-tags">
+        {b.featured ? <span class="tag tag-rank">站长推荐 第 {b.rank} 位</span> : <span class="tag tag-n">收录资料</span>}
+        <a class={`tag tag-c${c.level}`} href="/jianrong/">兼容性 {COMPAT[c.level as 'A'].label}</a>
+      </p>
+    </div>
+  </header>
+  <p class="bcard-core">{core || '资料未收录品牌定位。'}</p>
+  <dl class="bcard-dl">
+    <dt>线路类型</dt><dd>{or(b.lineType)}</dd>
+    <dt>协议</dt><dd>{b.protocols.length ? b.protocols.map((p) => <><a href={`/xieyi/${PROTO_SLUG[p]}/`}>{p}</a>{' '}</>) : '未收录'}</dd>
+    <dt>订阅申请</dt><dd>{b.subConfirmed ? `站长已确认：${b.subGet}` : or(b.subGet)}</dd>
+    <dt>设备限制</dt><dd>{or(b.devices)}</dd>
+    <dt>入门套餐</dt><dd>{b.entry ? `${b.entry.name}：¥${b.entry.monthly}/月，${b.entry.gbPerMonth} GB/月` : '未收录'}</dd>
+    <dt>年付最低</dt><dd>{b.yearlyMin ? `${b.yearlyMin.name}：实付 ¥${b.yearlyMin.yearly}/年，折合 ¥${b.yearlyMin.perMonth}/月${b.yearlyMin.gbPerMonth ? `，${b.yearlyMin.gbPerMonth} GB/月` : ''}` : '未收录'}</dd>
+    <dt>流量额度</dt><dd>{b.entry && b.maxGb ? `周期套餐每月 ${b.entry.gbPerMonth}–${b.maxGb} GB` : '未收录'}{b.hasUnlimitedPack ? '；另有不限时流量包' : ''}</dd>
+    <dt>小火箭可用的最低套餐</dt><dd>资料未按套餐注明，下单前向客服确认</dd>
+    {SITE.showCoupons && b.coupon.code && (<><dt>优惠码</dt><dd><code>{b.coupon.code}</code> <button type="button" class="copy" data-copy={b.coupon.code} aria-label={`复制${b.name}优惠码`}>复制</button><span class="muted small">{b.coupon.discount ? ` 资料记录 ${b.coupon.discount}，` : ' '}未在结算页复核</span></dd></>)}
+    <dt>适用人群</dt><dd>{audience.length ? audience.join('、') : '未收录'}</dd>
+    <dt>已知限制</dt><dd>{limits.length ? limits.join('；') : '资料中未见特别限制'}</dd>
+    <dt>资料核查</dt><dd>{c.checked}{b.subConfirmed ? '（订阅方式由站长确认）' : '（资料库记录，未重新核实）'}</dd>
+  </dl>
+  <footer class="bcard-f">
+    <a class="btn btn-d" href={`/jichang/${b.slug}/`}>完整品牌档案<span class="vh">：{b.name}</span></a>
+    <a class="btn btn-o" href={`/jichang/${b.slug}/#plans`}>套餐与订阅详情<span class="vh">：{b.name}</span></a>
+    <a class="btn btn-o" href={b.aff} rel="sponsored nofollow noopener" target="_blank">品牌官网<span class="vh">：{b.name}</span>（推广）</a>
+  </footer>
+</article>

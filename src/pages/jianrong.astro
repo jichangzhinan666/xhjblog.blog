@@ -1,0 +1,144 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import AuthorCard from '../components/AuthorCard.astro';
+import { BRANDS, COMPAT, compatCount, PROTO_SLUG, SOURCE_DATE, SITE, hasIOS, type CompatLevel } from '../lib/site';
+import { articleLd, faqLd, clean } from '../lib/schema';
+
+const path = '/jianrong/';
+const title = '小火箭订阅兼容性数据库｜34 家机场订阅提供方式';
+const desc = '逐家列出 34 家机场的 Shadowrocket 订阅兼容性：是否能直接导入、是否需要联系客服、是否限定套餐、有无品牌专属客户端，并标明每条结论的证据来源与核查日期。品牌宣传的“支持”不等于本站实测兼容。';
+const levels = Object.keys(COMPAT) as CompatLevel[];
+const total = BRANDS.length;
+const confirmed = BRANDS.filter((b) => b.subConfirmed);
+const noProto = BRANDS.filter((b) => !b.protocols.length).length;
+
+const faq = [
+  { q: '哪些机场支持小火箭直接导入订阅？', a: '按本站资料库，目前没有一家被确认可以在用户中心直接复制订阅链接。' + total + ' 家机场都写明支持导入小火箭等第三方客户端，但订阅链接需要购买后联系客服开通或索取，所以全部归为 B 级。如果某家后来改为直接提供，以它官网的实际情况为准。' },
+  { q: '机场写着支持 Shadowrocket，为什么还要找客服？', a: '这些机场默认让用户使用它们自己的官方客户端，账号登录就能连接，订阅链接不在用户中心展示。“支持小火箭”指的是节点协议小火箭可以使用，订阅链接则要另外申请。两件事不是一回事。' },
+  { q: '本站测试过这些机场能不能导入小火箭吗？', a: '没有。本站没有对任何一家做过实际导入测试，表格里“本站导入测试”一列全部标为未执行。分级依据只有站长资料库里的品牌资料，以及站长对个别品牌的直接确认，每条结论后面都写了证据类型。' },
+  { q: '协议写着 VLESS 或 Shadowsocks，是不是就一定能在小火箭里用？', a: '不一定。协议受支持只说明小火箭有对应的节点类型。能不能用还取决于三件事：客服是否给你的套餐开通订阅、订阅是不是小火箭能识别的通用格式、REALITY 公钥这类必要参数是否随订阅下发。' },
+];
+---
+<Base
+  title={title}
+  description={desc}
+  path={path}
+  ogType="article"
+  crumbs={[{ name: '订阅兼容性数据库', href: path }]}
+  jsonld={clean([articleLd({ path, title, description: desc, published: SITE.updated, modified: SITE.updated, type: 'Article' }), faqLd(faq)])}
+  published={SITE.updated}
+  modified={SITE.updated}
+>
+  <div class="wrap page">
+    <header class="page-h">
+      <h1>小火箭订阅兼容性数据库：{total} 家机场的订阅提供方式</h1>
+      <p class="lead">“支持小火箭”这四个字，在机场页面上几乎人人都写。这一页只回答更具体的问题：订阅链接怎么拿到、有没有套餐条件、结论的依据是什么。</p>
+      <p class="byline"><span>资料原始日期 {SOURCE_DATE}</span><span>整理 <a href="/about/">孟子南</a></span><span>更新 {SITE.updated}</span></p>
+    </header>
+
+    <div class="callout warn">
+      <p><strong>证据边界：</strong>本站没有对任何一家机场做过实际导入测试。下表的分级依据是站长资料库里的品牌资料，以及站长对个别品牌的直接确认。品牌方的说法、站长的确认、本站的测试是三种不同的证据，表中分别标注。站长与这些机场存在推广合作关系。</p>
+    </div>
+
+    <h2 id="level">五个兼容性等级</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>等级</th><th>含义</th><th>当前家数</th></tr></thead>
+      <tbody>
+        {levels.map((l) => <tr><td><span class={`tag tag-c${l}`}>{COMPAT[l].label}</span></td><td>{COMPAT[l].desc}</td><td>{compatCount(l)} 家</td></tr>)}
+      </tbody>
+    </table></div>
+    <p>目前 {total} 家全部是 B 级：资料写明支持导入小火箭等第三方客户端，订阅需要购买后联系客服。没有一家达到 A 级的证据，也没有资料显示哪家只能用专属客户端。这个分布来自同一份资料库的同一种写法，不代表各家的实际流程完全一样，差别要问客服才知道。</p>
+
+    <h2 id="evidence">四种证据，分量不同</h2>
+    <ul class="checks">
+      <li><b>品牌资料 <span class="tag tag-n">{total} 家</span></b>站长资料库里整理的品牌说法，例如“支持导入 Clash、小火箭等兼容客户端”。这是品牌自己的表述，本站没有验证。</li>
+      <li><b>站长确认 <span class="tag tag-listed">{confirmed.length} 家</span></b>站长直接确认的订阅获取方式，页面上标注确认日期。目前有：{confirmed.map((b) => `${b.name}（${b.subConfirmed}）`).join('、') || '无'}。</li>
+      <li><b>本站导入测试 <span class="tag tag-n">0 家</span></b>在小火箭里实际添加订阅并连通。本站还没有做过，所以不会出现“本站实测兼容”的说法。</li>
+      <li><b>第三方资料 <span class="tag tag-n">未采用</span></b>其他网站的说法没有被用作分级依据。</li>
+    </ul>
+
+    <h2 id="table">全部 {total} 家的兼容性记录</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>机场</th><th>等级</th><th>订阅提供方式</th><th>套餐限制</th><th>最低申请条件</th><th>专属客户端</th><th>资料所列协议</th><th>证据来源</th><th>核查日期</th></tr></thead>
+        <tbody>
+          {BRANDS.map((b) => (
+            <tr>
+              <td><a href={`/jichang/${b.slug}/`}><strong>{b.name}</strong></a></td>
+              <td><span class={`tag tag-c${b.compat.level}`}>{COMPAT[b.compat.level as CompatLevel].short}</span></td>
+              <td>{b.subGet ?? '未收录'}</td>
+              <td>{b.compat.planScope ?? '资料未按套餐注明'}</td>
+              <td>{b.compat.minCondition ?? '未收录'}</td>
+              <td>{b.ownClient ? `有${b.systems.length ? (hasIOS(b) ? '，含 iOS' : '，未列 iOS') : ''}` : '未收录'}</td>
+              <td>{b.protocols.length ? b.protocols.map((p) => <><a href={`/xieyi/${PROTO_SLUG[p]}/`}>{p}</a>{' '}</>) : '未收录'}</td>
+              <td>{b.compat.evidence.map((e) => e.type).join(' + ')}</td>
+              <td class="nowrap">{b.compat.checked}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">“本站导入测试”一项对全部 {total} 家都是未执行，表中不再逐行重复。表格顺序为站长推荐排序在前、其余收录在后。</p>
+
+    <div class="cols">
+      <article class="prose">
+        <h2 id="why">为什么“支持某协议”不等于“提供小火箭订阅”</h2>
+        <p>小火箭能连接一个节点，需要三样东西同时具备：</p>
+        <ol>
+          <li><strong>协议受支持。</strong>资料库里写明协议的 {total - noProto} 家，用的是 VLESS、Shadowsocks、Trojan、Hysteria2，小火箭都有对应的节点类型。这一关基本没有问题。</li>
+          <li><strong>拿得到订阅链接。</strong>这是实际卡住人的地方。机场默认让你用官方客户端登录，订阅链接要另外向客服申请。</li>
+          <li><strong>订阅格式和参数合适。</strong>小火箭需要通用订阅（节点链接列表）。只给 Clash 格式、或者 REALITY 公钥没随订阅下发，都会导入成功却连不上。</li>
+        </ol>
+        <p>只满足第一条就宣传“支持小火箭”，在技术上不算错，但对用户没有帮助。所以这个数据库把第二条单独拿出来分级，第三条放在每家档案页的“开通前要问客服的问题”里。</p>
+
+        <h2 id="unknown">资料里没有的三项</h2>
+        <p>表里有三列大面积写着“未收录”或“未注明”，这是资料库的现状，不是遗漏：</p>
+        <ul>
+          <li><strong>套餐限制。</strong>资料记录了每家的套餐价格，但没有逐档标明哪些可以申请订阅。年付小包、不限时流量包这类特殊套餐尤其需要问。</li>
+          <li><strong>最低申请条件。</strong>是否要求特定付款周期或金额，资料没有记录。</li>
+          <li><strong>协议。</strong>{noProto} 家没有收录协议信息。</li>
+        </ul>
+        <p>本站的做法是如实标成未收录，不替机场补上，也不因为“别家都这样”就推断它也一样。</p>
+
+        <h2 id="lingdong">关于灵动云的记录</h2>
+        <p>灵动云的订阅获取方式由站长在 2026-12-17 直接确认为“购买套餐后需联系客服索取订阅链接”，因此归为 B 级。更早的资料库审计备注里曾提到它的订阅政策发生过调整。本页以站长最新的确认为准，同时没有写“所有套餐均可申请”，哪些档位可以申请仍建议下单前向客服确认。</p>
+
+        <h2 id="ask">自己确认只需要问四句话</h2>
+        <ol class="steps">
+          <li>我要买的这一档套餐，可以申请第三方客户端的订阅链接吗？</li>
+          <li>有没有付款周期或金额的条件？年付小包和流量包可以吗？</li>
+          <li>订阅是通用订阅，还是只有 Clash 格式？我用的是 Shadowrocket。</li>
+          <li>节点是什么协议？如果是 REALITY，公钥和 Short ID 会随订阅下发吗？</li>
+        </ol>
+        <p>四句话都得到明确回答，再买最短周期。拿到订阅后的操作见<a href="/blog/daoru-dingyue/">小火箭怎么导入订阅链接</a>，选机场的完整思路见<a href="/blog/xiaohuojian-jichang-zenme-xuan/">小火箭机场怎么选</a>，订阅类型的区别见<a href="/shadowrocket-dingyue/">Shadowrocket 订阅推荐</a>。</p>
+
+        <Faq items={faq} />
+        <AuthorCard />
+      </article>
+      <aside>
+        <div class="toc">
+          <p>本页目录</p>
+          <ol>
+            <li><a href="#level">五个等级</a></li>
+            <li><a href="#evidence">四种证据</a></li>
+            <li><a href="#table">全部记录</a></li>
+            <li><a href="#why">协议不等于订阅</a></li>
+            <li><a href="#unknown">资料里没有的三项</a></li>
+            <li><a href="#lingdong">灵动云的记录</a></li>
+            <li><a href="#ask">自己确认</a></li>
+          </ol>
+        </div>
+        <div class="side-box">
+          <p><strong>相关页面</strong></p>
+          <ul>
+            <li><a href="/jichang/">小火箭机场品牌库</a></li>
+            <li><a href="/jiage/">机场套餐价格对比</a></li>
+            <li><a href="/xieyi/">协议手册</a></li>
+            <li><a href="/fangfa/">编辑方法与披露</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>

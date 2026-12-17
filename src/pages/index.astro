@@ -3,59 +3,71 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import AuthorCard from '../components/AuthorCard.astro';
-import { BRANDS, FEATURED, rankLabel, FIT, fitOf, subShort, yuan, PROTO_SLUG, SOURCE_DATE, CATEGORIES, fmtDate } from '../lib/site';
+import BrandCard from '../components/BrandCard.astro';
+import { BRANDS, FEATURED, rankLabel, COMPAT, compatCount, type CompatLevel, subShort, PROTO_SLUG, SOURCE_DATE, AUDIT_DATE, CATEGORIES, CHEAP_MAX, BIG_MIN, isCheap, isBig, fmtDate } from '../lib/site';
 import { websiteLd, personLd, faqLd, clean } from '../lib/schema';
 import { TESTS } from '../data/tests';
 
-const posts = (await getCollection('posts')).sort((a, b) => a.data.order - b.data.order);
+const posts = (await getCollection('posts')).sort((a, b) => b.data.updated.getTime() - a.data.updated.getTime() || a.data.order - b.data.order);
 const protos = (await getCollection('protocols')).sort((a, b) => a.data.order - b.data.order);
 
 const total = BRANDS.length;
 const listed = BRANDS.filter((b) => b.protocols.length).length;
 const withTest = BRANDS.filter((b) => b.test).length;
-const csSub = BRANDS.filter((b) => /客服/.test(b.subGet ?? '')).length;
-const sample = FEATURED.slice(0, 10);
+const top = FEATURED.slice(0, 6);
+const levels = Object.keys(COMPAT) as CompatLevel[];
+const entries = BRANDS.filter((b) => b.entry);
+const minE = Math.min(...entries.map((b) => b.entry!.monthly));
+const maxE = Math.max(...entries.map((b) => b.entry!.monthly));
+const ymin = BRANDS.filter((b) => b.yearlyMin).sort((a, b) => a.yearlyMin!.perMonth - b.yearlyMin!.perMonth)[0];
+const cheapN = BRANDS.filter(isCheap).length;
+const bigN = BRANDS.filter(isBig).length;
+const zxN = BRANDS.filter((b) => b.isZhuanxian).length;
+const packN = BRANDS.filter((b) => b.hasUnlimitedPack).length;
+const cheapest = [...entries].sort((a, b) => a.entry!.monthly - b.entry!.monthly || a.rank - b.rank).slice(0, 6);
 
 const faq = [
-  { q: '小火箭和机场是什么关系？', a: '小火箭（Shadowrocket）是装在 iPhone、iPad 上的代理客户端，本身不带任何节点。机场是提供节点订阅的付费服务。两者的关系类似播放器和片源：小火箭负责读取订阅、按规则转发流量，机场负责提供可连接的服务器。所以“小火箭机场”指的是订阅能被小火箭正常导入和使用的机场。' },
-  { q: '小火箭机场应该怎么选？', a: '先确认三件事：这家机场是否向你的套餐提供订阅链接、节点协议是否在小火箭支持的范围内、订阅用不了时有没有官方 iOS 客户端或退款作为退路。确认完这三项，再比较流量、价格和线路。本站的机场档案按这三项整理了 34 家机场的资料。' },
-  { q: '小火箭支持哪些协议？', a: '常见的 Shadowsocks、VMess、VLESS（含 REALITY）、Trojan、Hysteria2、TUIC 等在小火箭里都有对应的节点类型。本站资料库中写明协议的 ' + listed + ' 家机场，所列协议集中在 VLESS、Shadowsocks、Trojan 和 Hysteria2，均在支持范围内。具体字段见协议手册。' },
-  { q: '为什么小火箭打开是空的，没有节点？', a: '这是正常状态。小火箭只是客户端，不内置节点，需要你自己添加订阅链接或单个节点。点右上角的加号，类型选 Subscribe，粘贴机场给的订阅地址，保存后节点才会出现在首页列表里。' },
-  { q: '小火箭有 Windows、安卓或电脑版吗？', a: '没有。Shadowrocket 只在苹果的 App Store 上架，面向 iPhone 和 iPad，Apple 芯片的 Mac 可以安装 iPad 版。搜索结果里自称“小火箭 Windows 版”“小火箭安卓版”“小火箭官网下载”的站点都不是开发者发布的渠道，安装包来源无法确认。' },
-  { q: '小火箭需要续费吗？', a: '小火箭是 App Store 里的一次性付费应用，买断后不需要续费。需要按月或按年续费的是机场套餐，也就是订阅链接背后的流量和节点服务。两者是两笔不同的支出，付款对象也不同。' },
-  { q: '本站的机场排序是实测排名吗？', a: '不是实测排名。档案前 ' + FEATURED.length + ' 位是站长给出的推荐排序，代表站长本人的推荐意愿，站长与这些机场存在推广合作关系。套餐、协议、订阅获取方式等字段来自站长整理的资料库（原始日期 2026-12-09），没有逐家重新核实，也不给机场打分。站长提供的 ' + TESTS.length + ' 张节点延迟图收在测速记录栏目，它们测于不同时段，不用于排名；其余测试记录会注明是站长记录还是品牌方提供。' },
-  { q: '小火箭有连接日志吗？', a: '有。小火箭可以记录经过它的连接请求，包括域名、命中的规则和走的是代理还是直连，用来排查“某个网站为什么没走代理”很有用。日志只保存在本机，入口位置以 App 当前版本的界面为准。' },
+  { q: '小火箭机场推荐是按什么排的？', a: '首页和品牌库的前 ' + FEATURED.length + ' 位是站长给出的推荐排序，代表站长本人的推荐意愿，不是测速名次，站长与这些机场存在推广合作关系。本站不给机场打分。套餐、协议、订阅方式等字段来自站长整理的资料库，可以按价格、流量、线路自己筛选。' },
+  { q: '小火箭和机场是什么关系？', a: '小火箭（Shadowrocket）是装在 iPhone、iPad 上的代理客户端，本身不带任何节点。机场是提供节点订阅的付费服务。小火箭负责读取订阅、按规则转发流量，机场负责提供可连接的服务器。所以小火箭机场指的是订阅能在小火箭里正常使用的机场。' },
+  { q: '小火箭VPN、小火箭梯子说的是同一个东西吗？', a: '都是围绕 Shadowrocket 的口语叫法。小火箭VPN指的是客户端本身，因为它连接后状态栏会显示 VPN 图标；小火箭梯子通常指能在小火箭里用的机场服务。Shadowrocket 不是 VPN 服务，也不自带线路。' },
+  { q: '买了小火箭就能直接用吗？', a: '不能。在 App Store 买到的只是客户端，打开后节点列表是空的。还需要向机场购买套餐，拿到订阅链接并添加进去。客户端是一次性买断，机场套餐按月、按年或按流量付费，是两笔不同的支出。' },
+  { q: '哪些机场支持小火箭直接导入订阅？', a: '按本站资料库，没有一家被确认可以在用户中心直接复制订阅链接。' + total + ' 家都写明支持导入小火箭等第三方客户端，但订阅需要购买后联系客服开通或索取。本站没有做过实际导入测试，不会把品牌宣传的支持当作已验证的兼容。' },
+  { q: '小火箭支持哪些协议？', a: 'Shadowsocks、VMess、VLESS（含 REALITY）、Trojan、Hysteria2、TUIC 等在小火箭里都有对应的节点类型。资料库中写明协议的 ' + listed + ' 家机场，所列协议集中在 VLESS、Shadowsocks、Trojan 和 Hysteria2，均在支持范围内。' },
+  { q: '小火箭有 Windows、安卓或电脑版吗？', a: '没有。Shadowrocket 只在苹果的 App Store 销售，面向 iPhone 和 iPad，Apple 芯片的 Mac 可以安装 iPad 版。自称小火箭 Windows 版、安卓版或官网下载的站点都不是开发者的渠道。' },
+  { q: '本站是 Shadowrocket 官方网站吗？', a: '不是。小火箭博客是个人运营的第三方资讯站，与 Shadowrocket 的开发者和 App Store 没有隶属或授权关系，不提供安装包、账号或节点。站内机场资料包含推广链接，通过链接购买时站长可能获得佣金。' },
 ];
 
 const symptoms = [
   { t: '节点全部超时 / 全红', d: '先分清是测试方式的问题，还是订阅、网络或套餐的问题。', href: '/blog/jiedian-quanbu-chaoshi/' },
   { t: '显示已连接，但网页打不开', d: '多数出在全局路由、DNS 或所选节点本身。', href: '/blog/lianjie-chenggong-shangbuliao-wang/' },
   { t: '订阅更新失败 / 订阅失效', d: '链接被重置、套餐到期、还是更新请求没发出去。', href: '/blog/dingyue-gengxin-shibai/' },
-  { t: '添加订阅后一个节点都没有', d: '订阅格式不是小火箭能识别的那一种。', href: '/blog/daoru-dingyue/' },
+  { t: '网速慢、晚高峰卡顿', d: '分清慢在本地网络、节点，还是目标网站。', href: '/blog/wangsu-man-paicha/' },
 ];
 ---
 <Base
-  title="小火箭机场怎么选｜Shadowrocket 机场适配档案、协议与排障手册"
-  description="独立的小火箭机场手册：整理 34 家机场的订阅获取方式、节点协议与套餐资料，逐项说明 Shadowrocket 的订阅导入、配置规则和常见故障，并提供三个只在本地运行的小工具。"
+  title="2027小火箭机场推荐｜Shadowrocket订阅、VPN与梯子选购指南"
+  description="小火箭博客提供2027小火箭机场推荐、Shadowrocket订阅选购、小火箭VPN与梯子知识，整理主流机场套餐价格、节点线路、客户端兼容性、订阅配置及网络故障排查指南。"
   path="/"
   jsonld={clean([websiteLd(), personLd(), faqLd(faq)])}
 >
+  <!-- 01 首屏 -->
   <section class="hero">
     <div class="wrap hero-in">
       <div>
-        <span class="eyebrow">独立手册 · 非 Shadowrocket 官方</span>
-        <h1>小火箭机场，先看它能不能在 <em>Shadowrocket</em> 上用好</h1>
-        <p class="lead">小火箭只是客户端，节点来自机场。这份手册从 iPhone 用户的角度整理 {total} 家机场：订阅链接怎么拿、节点是什么协议、出问题时从哪里查，再谈流量和价格。</p>
+        <span class="eyebrow">第三方资讯站 · 非 Shadowrocket 官方</span>
+        <h1>2027 小火箭机场推荐</h1>
+        <p class="hero-sub">Shadowrocket 订阅、VPN 梯子与优质节点选购指南</p>
+        <p class="hero-slogan">从客户端配置到机场服务，探索适合苹果设备的网络连接方案。</p>
         <div class="cta">
-          <a class="btn btn-p" href="/jichang/">查看 {total} 家机场适配档案</a>
-          <a class="btn btn-g" href="/blog/daoru-dingyue/">先学会导入订阅</a>
+          <a class="btn btn-p" href="/jichang/">探索小火箭机场</a>
+          <a class="btn btn-g" href="/xiaohuojian-jiaocheng/">查看小火箭使用指南</a>
         </div>
       </div>
       <div class="pad" aria-label="选小火箭机场前的三项核对">
         <div class="pad-h"><span>PRE-FLIGHT CHECK</span><span>3 项</span></div>
         <ol>
-          <li><b>订阅链接拿得到吗</b><span>资料库里 {csSub} 家都需要联系客服开通或获取，没有一家在用户中心直接显示。</span></li>
-          <li><b>协议小火箭认不认</b><span>{listed} 家写明了协议，集中在 VLESS、Shadowsocks、Trojan、Hysteria2；其余 {total - listed} 家需要向客服确认。</span></li>
+          <li><b>订阅链接拿得到吗</b><span>资料库里 {total} 家都需要购买后联系客服获取，没有一家被确认可直接导入。</span></li>
+          <li><b>协议小火箭认不认</b><span>{listed} 家写明了协议，集中在 VLESS、Shadowsocks、Trojan、Hysteria2；其余 {total - listed} 家需向客服确认。</span></li>
           <li><b>用不了时有没有退路</b><span>官方 iOS 客户端、最短付款周期和退款条件，决定了试错成本。</span></li>
         </ol>
       </div>
@@ -63,41 +75,47 @@ const symptoms = [
     <div class="stats">
       <div class="wrap">
         <dl>
-          <div><dd>{total}<small>家</small></dd><dt>机场资料档案</dt></div>
+          <div><dd>{total}<small>家</small></dd><dt>机场品牌档案</dt></div>
+          <div><dd>{FEATURED.length}<small>家</small></dd><dt>站长推荐排序</dt></div>
           <div><dd>{listed}<small>家</small></dd><dt>资料写明节点协议</dt></div>
-          <div><dd>{csSub}<small>家</small></dd><dt>订阅需联系客服获取</dt></div>
-          <div><dd>{withTest}<small>家</small></dd><dt>附测试记录（{TESTS.length} 家有站长测速图）</dt></div>
+          <div><dd>{posts.length}<small>篇</small></dd><dt>原创文章</dt></div>
         </dl>
       </div>
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec" id="about-site">
     <div class="wrap cols">
       <div class="prose">
-        <span class="kicker">先弄清概念</span>
-        <h2 class="mt0">“小火箭机场”到底指什么</h2>
-        <p>小火箭是 Shadowrocket 的中文俗称，因为图标是一枚火箭。它是 iOS 上的代理客户端，作用是读取节点信息、按规则决定哪些流量走代理、哪些直连。它本身不提供任何服务器，刚装好时列表是空的。</p>
-        <p>机场是提供节点订阅的服务商。你付费购买套餐，对方给你一条订阅链接，里面是一组节点的地址、端口、协议和密钥。把这条链接添加到小火箭里，节点才会出现。</p>
-        <p>所以搜索“小火箭机场”的人，真正要解决的通常是下面三个问题之一：</p>
-        <ul>
-          <li><strong>哪些机场的订阅能在小火箭上用。</strong>关键不在机场“支不支持小火箭”这句宣传语，而在它给不给订阅链接、给的是什么格式和协议。</li>
-          <li><strong>拿到订阅以后怎么导入、怎么设置。</strong>包括订阅类型、全局路由、规则和延迟测试。</li>
-          <li><strong>用着用着出问题了怎么办。</strong>节点超时、连上打不开、订阅更新失败，各有不同的排查顺序。</li>
-        </ul>
-        <p>这个站就按这三个问题组织。机场档案里有一份站长的推荐排序，共 {FEATURED.length} 家。它是站长的主观推荐，不是测速名次，所以这里不打分，也没有“最快”“最稳”的结论。站长提供的 {TESTS.length} 张节点延迟图收在<a href="/ceshi/">测速记录</a>里，它们测于一天中不同的时段，彼此不可比，没有用来排名。排序和测速图之外，能提供的是整理好的资料、逐项说明和可以自己动手验证的方法。</p>
+        <span class="kicker">关于小火箭博客</span>
+        <h2 class="mt0">小火箭机场推荐，从弄清客户端和机场的关系开始</h2>
+        <p>小火箭博客专注于 Shadowrocket 客户端知识、小火箭机场推荐、订阅兼容性及网络服务选购，全面整理主流机场品牌的套餐价格、节点线路、支持协议、设备限制与第三方导入政策，帮助读者了解不同小火箭机场的服务特点，并提供订阅配置、网络优化及常见故障排查指南。</p>
+        <p><strong>Shadowrocket 是独立的网络代理客户端，不附带任何机场服务或服务器资源。</strong>它的中文俗称是小火箭，装好之后节点列表是空的，需要你自己添加机场的订阅。所谓“小火箭机场”，指的是订阅能在小火箭里正常导入和使用的机场。</p>
+        <div class="tbl"><table>
+          <thead><tr><th></th><th>小火箭（客户端）</th><th>机场（订阅服务）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>付给谁</strong></td><td>Apple，在 App Store 购买</td><td>机场，在其官网购买</td></tr>
+            <tr><td><strong>怎么付</strong></td><td>一次性买断，更新不再收费</td><td>按月、按年或按流量，需要续费</td></tr>
+            <tr><td><strong>买到什么</strong></td><td>导入订阅、分流、切换节点的工具</td><td>节点、流量和线路</td></tr>
+            <tr><td><strong>出问题找谁</strong></td><td>自己排查设置</td><td>机场客服</td></tr>
+          </tbody>
+        </table></div>
+        <p>本站是第三方资讯站，不是 Shadowrocket 官方网站，不提供安装包、账号或节点。机场资料包含推广链接，站长可能从中获得佣金；推荐排序是站长的主观推荐，不是测速名次。</p>
       </div>
       <aside>
         <div class="toc">
           <p>本页内容</p>
           <ol>
-            <li><a href="#check">选机场前的三项核对</a></li>
-            <li><a href="#table">推荐排序速查表</a></li>
-            <li><a href="#ceshi">站长测速记录</a></li>
-            <li><a href="#proto">协议手册</a></li>
-            <li><a href="#tools">本地小工具</a></li>
-            <li><a href="#fix">按症状排障</a></li>
-            <li><a href="#posts">博客文章</a></li>
+            <li><a href="#tuijian">小火箭机场推荐</a></li>
+            <li><a href="#all">全部机场与兼容性</a></li>
+            <li><a href="#jianrong">订阅兼容性分类</a></li>
+            <li><a href="#vpn">VPN 与梯子知识</a></li>
+            <li><a href="#jiage">套餐价格比较</a></li>
+            <li><a href="#zhuanxian">专线与网络性能</a></li>
+            <li><a href="#client">Shadowrocket 客户端</a></li>
+            <li><a href="#jiaocheng">苹果设备使用教程</a></li>
+            <li><a href="#fix">故障排查</a></li>
+            <li><a href="#posts">最新文章</a></li>
             <li><a href="#faq">常见问题</a></li>
           </ol>
         </div>
@@ -105,77 +123,149 @@ const symptoms = [
     </div>
   </section>
 
-  <section class="sec alt" id="check">
+  <!-- 02 重点品牌 -->
+  <section class="sec alt" id="tuijian">
     <div class="wrap">
       <div class="sec-h">
-        <div><span class="kicker">核对顺序</span><h2>选小火箭机场前，按这个顺序问清楚</h2></div>
-        <p>价格和流量放在最后比。前三项里任何一项没着落，再便宜的套餐在小火箭上也用不起来。</p>
+        <div><span class="kicker">小火箭机场推荐</span><h2>站长推荐排序前 {top.length} 家</h2></div>
+        <p>顺序是站长的主观推荐，不是测速名次；站长与这些机场存在推广合作关系。每张卡片把“最低价”和“小火箭可用的最低套餐”分开列出。</p>
       </div>
-      <div class="grid g3">
-        <div class="card"><div class="num">01 · 订阅</div><h3>订阅链接怎么拿</h3><p>资料库的 {total} 家机场默认都用官方客户端登录，订阅链接不在用户中心直接显示，需要购买后找客服开通或索取。下单前先问清你要买的那一档能否开通订阅。</p><p class="meta"><a href="/blog/xiaohuojian-jichang-zenme-xuan/">怎么选的完整说明 →</a></p></div>
-        <div class="card"><div class="num">02 · 协议</div><h3>节点是什么协议</h3><p>小火箭对主流协议的支持很全，问题多出在细节：REALITY 的公钥和 Short ID 是否随订阅下发、Hysteria2 是否带混淆。协议没写明的机场，开通前请客服说清。</p><p class="meta"><a href="/xieyi/">查看协议手册 →</a></p></div>
-        <div class="card"><div class="num">03 · 退路</div><h3>订阅用不了怎么办</h3><p>有官方 iOS 客户端的机场，订阅出问题时至少还能用。再看最短付款周期、有没有试用、退款写的是什么条件。第一次购买选月付，验证过晚高峰再考虑长周期。</p><p class="meta"><a href="/blog/xufei-he-liuliang/">续费与流量怎么算 →</a></p></div>
+      <div class="bgrid">
+        {top.map((b) => <BrandCard b={b} />)}
       </div>
+      <p class="center" style="margin-top:1.4rem"><a class="btn btn-d" href="/jichang/">查看全部 {total} 家机场并筛选</a></p>
     </div>
   </section>
 
-  <section class="sec" id="table">
+  <!-- 03 全部品牌 -->
+  <section class="sec" id="all">
     <div class="wrap">
       <div class="sec-h">
-        <div><span class="kicker">站长推荐排序</span><h2>小火箭机场推荐排序：前 {sample.length} 家适配速查</h2></div>
-        <p>顺序是站长给出的推荐排序，属于主观推荐，不是测速名次。完整的 {FEATURED.length} 家排序和全部 {total} 家资料见<a href="/jichang/">机场适配档案</a>。</p>
+        <div><span class="kicker">全部机场品牌</span><h2>{total} 家机场与小火箭兼容性一览</h2></div>
+        <p>前 {FEATURED.length} 位为站长推荐排序，其余为收录资料。点机场名称进入完整档案。</p>
       </div>
       <div class="tbl">
         <table>
-          <thead><tr><th>推荐排序</th><th>机场</th><th>适配状态</th><th>资料所列协议</th><th>订阅获取</th><th>周期套餐月付起</th></tr></thead>
+          <thead><tr><th>排序</th><th>机场</th><th>订阅兼容性</th><th>资料所列协议</th><th>订阅获取</th><th>入门月付</th><th>年付折合月价</th></tr></thead>
           <tbody>
-            {sample.map((b) => (
+            {BRANDS.map((b) => (
               <tr>
-                <td class="mono">{rankLabel(b)}</td>
+                <td class="mono">{b.featured ? rankLabel(b) : <span class="muted">收录</span>}</td>
                 <td><a href={`/jichang/${b.slug}/`}><strong>{b.name}</strong></a></td>
-                <td><span class={`tag tag-${fitOf(b)}`}>{FIT[fitOf(b)].label}</span></td>
-                <td>{b.protocols.map((p) => <><a class="tag tag-p" href={`/xieyi/${PROTO_SLUG[p]}/`}>{p}</a>{' '}</>)}</td>
+                <td><span class={`tag tag-c${b.compat.level}`}>{COMPAT[b.compat.level as CompatLevel].short}</span></td>
+                <td>{b.protocols.length ? b.protocols.map((p) => <><a class="tag tag-p" href={`/xieyi/${PROTO_SLUG[p]}/`}>{p}</a>{' '}</>) : <span class="tag tag-n">未收录</span>}</td>
                 <td>{subShort(b)}</td>
-                <td class="nowrap">{b.entry ? `${yuan(b.entry.monthly)}（${b.entry.gbPerMonth} GB/月）` : '未收录'}</td>
+                <td class="nowrap">{b.entry ? `¥${b.entry.monthly} · ${b.entry.gbPerMonth} GB` : '未收录'}</td>
+                <td class="nowrap">{b.yearlyMin ? `¥${b.yearlyMin.perMonth}/月` : '—'}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p class="small muted">资料原始日期 {SOURCE_DATE}，为历史记录，未经本站逐家复核；价格与政策以各品牌官网结算页为准。站长与表中机场存在推广合作关系。</p>
-      <p><a class="btn btn-d" href="/jichang/">查看完整的 {FEATURED.length} 家推荐排序</a></p>
+      <p class="small muted">资料原始日期 {SOURCE_DATE}，为历史记录，未在各品牌结算页复核。年付折合月价 = 年付最低档总价 ÷ 12，该档不一定可申请小火箭订阅。</p>
     </div>
   </section>
 
-  <section class="sec alt" id="ceshi">
+  <!-- 04 兼容性分类 -->
+  <section class="sec alt" id="jianrong">
     <div class="wrap">
       <div class="sec-h">
-        <div><span class="kicker">站长测速记录</span><h2>{TESTS.length} 家机场的节点延迟图，逐张拆开看</h2></div>
-        <p>每张图测于不同的时段，只含延迟、不含带宽，不能互相比较。<a class="more" href="/ceshi/">测速记录总览 →</a></p>
+        <div><span class="kicker">订阅兼容性</span><h2>小火箭订阅兼容性的五个等级</h2></div>
+        <p>品牌写“支持小火箭”不等于订阅拿得到。本站按订阅的提供方式分级，并标明每条结论的证据来源。<a class="more" href="/jianrong/">兼容性数据库 →</a></p>
       </div>
-      <div class="grid g3">
-        {TESTS.map((t) => (
-          <div class="card link">
-            <div class="num">{t.window} · {t.windowLabel}</div>
-            <h3><a href={`/ceshi/${t.slug}/`}>{t.brand}测速记录</a></h3>
-            <p>{t.sample.nodes} 个节点，{t.sample.ok} 个有读数，平均延迟 {t.avg} ms，最低 {t.min} ms，最高 {t.max} ms。{t.speedtest ? '另附 Cloudflare 测速报告。' : ''}</p>
+      <div class="grid g5">
+        {levels.map((l) => (
+          <div class="card">
+            <div class="num"><span class={`tag tag-c${l}`}>{l} 级</span> {compatCount(l)} 家</div>
+            <h3>{COMPAT[l].short}</h3>
+            <p>{COMPAT[l].desc}</p>
           </div>
         ))}
-        <div class="card link">
-          <div class="num">读图方法</div>
-          <h3><a href="/blog/cesutu-zenme-kan/">机场测速图怎么看</a></h3>
-          <p>延迟为什么不等于速度，响应率为什么不是在线率，这些数字放进小火箭为什么会不一样。</p>
-        </div>
+      </div>
+      <p class="small muted" style="margin-top:1rem">分级依据是站长资料库与站长确认。本站没有对任何一家做过实际导入测试，所以不存在“本站实测兼容”的机场。</p>
+    </div>
+  </section>
+
+  <!-- 05 VPN 与梯子 -->
+  <section class="sec" id="vpn">
+    <div class="wrap">
+      <div class="sec-h">
+        <div><span class="kicker">知识专题</span><h2>小火箭 VPN 与梯子：先把概念分清</h2></div>
+        <p>小火箭不是自带线路的 VPN 服务。弄清工具、服务和订阅各是什么，选购时才不会被名字带偏。</p>
+      </div>
+      <div class="grid g4">
+        <div class="card link"><div class="num">概念</div><h3><a href="/xiaohuojian-vpn/">小火箭 VPN 是什么</a></h3><p>为什么状态栏显示 VPN，代理和传统 VPN 的区别，隐私与安全的真实边界。</p></div>
+        <div class="card link"><div class="num">选购</div><h3><a href="/xiaohuojian-tizi/">小火箭梯子怎么选</a></h3><p>梯子是服务，小火箭是工具。小火箭用户选梯子，要先确认的三件事。</p></div>
+        <div class="card link"><div class="num">订阅</div><h3><a href="/shadowrocket-dingyue/">Shadowrocket 订阅推荐</a></h3><p>通用订阅和 Clash 订阅的区别，订阅链接怎么拿，选订阅时比较什么。</p></div>
+        <div class="card link"><div class="num">节点</div><h3><a href="/xiaohuojian-jiedian/">小火箭节点推荐</a></h3><p>香港、日本、美国节点各适合什么用途，延迟数字怎么看，倍率是什么。</p></div>
       </div>
     </div>
   </section>
 
-  <section class="sec dark" id="proto">
+  <!-- 06 价格 -->
+  <section class="sec alt" id="jiage">
     <div class="wrap">
       <div class="sec-h">
-        <div><span class="kicker">协议手册</span><h2>小火箭里的每种节点类型，字段各是什么意思</h2></div>
-        <p>手动添加节点或者订阅解析出错时，看懂字段才知道该找谁：是机场给的参数不全，还是自己填错了。</p>
+        <div><span class="kicker">套餐价格</span><h2>机场套餐价格比较</h2></div>
+        <p>价格是资料库的历史标价，未在结算页复核。最低价不等于小火箭可用的价格。<a class="more" href="/jiage/">{total} 家完整价格表 →</a></p>
       </div>
+      <div class="tiles">
+        <div><b>¥{minE}–{maxE}</b><span>周期套餐入门月付范围</span></div>
+        <div><b>¥{ymin.yearlyMin!.perMonth}<small>/月</small></b><span>年付折合月价最低（{ymin.name}，实付 ¥{ymin.yearlyMin!.yearly}/年）</span></div>
+        <div><b>{cheapN}<small> 家</small></b><span>入门月付不高于 ¥{CHEAP_MAX}</span></div>
+        <div><b>{bigN}<small> 家</small></b><span>最高档每月不少于 {BIG_MIN} GB</span></div>
+        <div><b>{packN}<small> 家</small></b><span>提供不限时流量包</span></div>
+      </div>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>机场</th><th>入门套餐</th><th>月付</th><th>每月流量</th><th>年付最低（实付）</th><th>折合月价</th></tr></thead>
+          <tbody>
+            {cheapest.map((b) => <tr><td><a href={`/jichang/${b.slug}/#plans`}><strong>{b.name}</strong></a></td><td>{b.entry!.name}</td><td class="nowrap">¥{b.entry!.monthly}</td><td class="nowrap">{b.entry!.gbPerMonth} GB</td><td class="nowrap">{b.yearlyMin ? `¥${b.yearlyMin.yearly}/年` : '未收录'}</td><td class="nowrap">{b.yearlyMin ? `¥${b.yearlyMin.perMonth}/月` : '—'}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">上表是入门月付最低的 {cheapest.length} 家，按月付从低到高排列。</p>
+      <div class="filters">
+        <a class="chip" href="/pianyi-jichang/">便宜小火箭机场</a>
+        <a class="chip" href="/daliuliang-jichang/">大流量机场</a>
+        <a class="chip" href="/jiage/">全部价格对比</a>
+        <a class="chip" href="/blog/xufei-he-liuliang/">续费、流量与倍率</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 专线与性能 -->
+  <section class="sec" id="zhuanxian">
+    <div class="wrap">
+      <div class="sec-h">
+        <div><span class="kicker">专线与网络性能</span><h2>小火箭专线机场与测速记录</h2></div>
+        <p>资料库里有 {zxN} 家的线路类型写了 IEPL 或 IPLC。专线是线路类型，不是速度保证；测速图只代表某一时刻。</p>
+      </div>
+      <div class="grid g3">
+        <div class="card link"><div class="num">线路</div><h3><a href="/zhuanxian-jichang/">小火箭专线机场</a></h3><p>IEPL、IPLC 指什么，哪些机场写了专线，专线这个词能说明什么、不能说明什么。</p></div>
+        <div class="card link"><div class="num">稳定性</div><h3><a href="/wending-jichang/">稳定小火箭机场怎么判断</a></h3><p>没有现成的名单，但有判断的方法：稳定指哪四件事，怎样用一个月自己验证。</p></div>
+        <div class="card link"><div class="num">站长测速记录</div><h3><a href="/ceshi/">{TESTS.length} 家机场的节点延迟图</a></h3><p>{TESTS.map((t) => t.brand).join('、')}。每张图测于不同时段，只含延迟，不能互相比较。</p></div>
+      </div>
+      <div class="filters" style="margin-top:1rem">
+        {TESTS.map((t) => <a class="chip" href={`/ceshi/${t.slug}/`}>{t.brand} {t.window}</a>)}
+        <a class="chip" href="/zhuanti/xianlu/">线路与性能专题</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 客户端 -->
+  <section class="sec dark" id="client">
+    <div class="wrap">
+      <div class="sec-h">
+        <div><span class="kicker">Shadowrocket 客户端</span><h2>小火箭是什么样的工具</h2></div>
+        <p>它只在 App Store 销售，一次性买断，面向 iPhone 和 iPad。没有 Windows 版、安卓版，也没有官网安装包。</p>
+      </div>
+      <div class="grid g3">
+        <div class="card link"><div class="num">获取</div><h3><a href="/shadowrocket-xiazai/">Shadowrocket 下载说明</a></h3><p>App Store 官方应用页面、开发者名称、支持的设备，以及不该使用的获取方式。</p></div>
+        <div class="card link"><div class="num">设备</div><h3><a href="/iphone-xiaohuojian/">苹果手机小火箭怎么用</a></h3><p>iPhone 上的安装、首次授权、日常只需要动的三处设置，以及 iOS 给它划的边界。</p></div>
+        <div class="card link"><div class="num">对比</div><h3><a href="/blog/xiaohuojian-he-clash/">小火箭与 Clash 对比</a></h3><p>两者的平台、订阅格式和规则写法有什么不同，节点能不能共用。</p></div>
+      </div>
+      <h3 style="margin-top:2rem">协议手册：每种节点类型的字段说明</h3>
       <div class="grid g3">
         {protos.map((p) => (
           <div class="card link">
@@ -188,24 +278,33 @@ const symptoms = [
     </div>
   </section>
 
-  <section class="sec alt" id="tools">
+  <!-- 09 教程 -->
+  <section class="sec alt" id="jiaocheng">
     <div class="wrap">
       <div class="sec-h">
-        <div><span class="kicker">本地工具</span><h2>三个只在浏览器里运行的小工具</h2></div>
-        <p>不联网、不上传。你粘贴的内容不会离开当前页面，关闭即清空。</p>
+        <div><span class="kicker">苹果设备使用教程</span><h2>从下载到用顺的七个步骤</h2></div>
+        <p><a class="more" href="/xiaohuojian-jiaocheng/">完整使用教程 →</a></p>
       </div>
-      <div class="grid g3">
-        <div class="card link"><div class="num">TOOL 01</div><h3><a href="/gongju/jiexi/">节点链接解析器</a></h3><p>把 ss://、vless://、trojan://、hysteria2:// 等节点链接拆成可读字段，检查机场给的参数是否完整。</p></div>
-        <div class="card link"><div class="num">TOOL 02</div><h3><a href="/gongju/guize/">规则片段生成器</a></h3><p>勾选几项，生成一份能直接放进小火箭配置文件的最小规则，逐行带说明。</p></div>
-        <div class="card link"><div class="num">TOOL 03</div><h3><a href="/gongju/liuliang/">订阅流量信息解读</a></h3><p>把订阅返回的 upload、download、total、expire 换算成已用流量、剩余天数和每日额度。</p></div>
+      <div class="grid g4">
+        <div class="card link"><div class="num">STEP 1–2</div><h3><a href="/blog/xiazai-he-meiqu-apple-id/">下载小火箭</a></h3><p>非国区 Apple ID、礼品卡付款，以及为什么只在 App Store 登录。</p></div>
+        <div class="card link"><div class="num">STEP 3–4</div><h3><a href="/blog/daoru-dingyue/">导入订阅链接</a></h3><p>四种添加方式、订阅更新设置，添加后没有节点该查什么。</p></div>
+        <div class="card link"><div class="num">STEP 5–6</div><h3><a href="/blog/quanju-luyou/">全局路由与分流</a></h3><p>配置、代理、直连、场景四种模式，什么时候才需要开全局。</p></div>
+        <div class="card link"><div class="num">进阶</div><h3><a href="/zhuanti/dingyue/">小火箭配置教程</a></h3><p>配置文件结构、规则写法、DNS、按需连接、二维码与代理共享。</p></div>
+      </div>
+      <div class="filters" style="margin-top:1rem">
+        <a class="chip" href="/gongju/jiexi/">节点链接解析器</a>
+        <a class="chip" href="/gongju/guize/">规则片段生成器</a>
+        <a class="chip" href="/gongju/liuliang/">订阅流量信息解读</a>
+        <a class="chip" href="/blog/ipad-mac-appletv/">iPad、Mac 与 Apple TV</a>
       </div>
     </div>
   </section>
 
+  <!-- 10 排障 -->
   <section class="sec" id="fix">
     <div class="wrap">
       <div class="sec-h">
-        <div><span class="kicker">排障</span><h2>出问题了，从症状开始查</h2></div>
+        <div><span class="kicker">故障排查</span><h2>小火箭出问题了，从症状开始查</h2></div>
         <p><a class="more" href="/guzhang/">完整故障症状索引 →</a></p>
       </div>
       <div class="grid g4">
@@ -214,10 +313,11 @@ const symptoms = [
     </div>
   </section>
 
+  <!-- 11 文章 -->
   <section class="sec alt" id="posts">
     <div class="wrap">
       <div class="sec-h">
-        <div><span class="kicker">博客</span><h2>写给小火箭用户的文章</h2></div>
+        <div><span class="kicker">原创文章</span><h2>最新文章</h2></div>
         <p><a class="more" href="/blog/">全部 {posts.length} 篇 →</a></p>
       </div>
       <div class="grid g3">
@@ -230,15 +330,28 @@ const symptoms = [
           </div>
         ))}
       </div>
+      <div class="filters" style="margin-top:1rem">
+        {Object.entries(CATEGORIES).map(([k, c]) => <a class="chip" href={`/zhuanti/${k}/`}>{c.name}</a>)}
+      </div>
     </div>
   </section>
 
+  <!-- 12 FAQ + 13 来源与披露 -->
   <section class="sec" id="faq-sec">
-    <div class="wrap" style="max-width:820px">
-      <Faq items={faq} heading="关于小火箭机场的常见问题" />
-      <div class="callout aff">
-        <p><strong>推广关系披露：</strong>本站的机场档案包含推广链接，读者通过链接购买时站长可能获得佣金。档案前 {FEATURED.length} 位的顺序是站长的主观推荐排序，不是测试结果；佣金不改变档案里的字段内容。详见<a href="/fangfa/">编辑方法与披露</a>。</p>
-      </div>
+    <div class="wrap" style="max-width:860px">
+      <Faq items={faq} heading="小火箭机场推荐常见问题" />
+
+      <h2 id="source">数据来源、作者与推广披露</h2>
+      <dl class="kv">
+        <dt>数据来源</dt><dd>机场资料来自站长整理的品牌资料库，原始日期 {SOURCE_DATE}，{AUDIT_DATE} 做过文本审计，未逐家重新核实。价格与优惠码未在结算页复核。</dd>
+        <dt>测试记录</dt><dd>{withTest} 家附有测试记录，其中 {TESTS.length} 家有站长测速图，其余为文字记录或品牌方提供。本站没有做过小火箭实际导入测试。</dd>
+        <dt>推荐排序</dt><dd>前 {FEATURED.length} 位由站长指定，属于主观推荐，不是测试排名。</dd>
+        <dt>推广披露</dt><dd>全部 {total} 家机场均带推广链接，通过链接购买时站长可能获得佣金。推广链接标注“推广”并带 <code>rel="sponsored nofollow"</code>。</dd>
+        <dt>作者</dt><dd><a href="/about/">孟子南</a>，网络连接技术研究爱好者。</dd>
+        <dt>站点身份</dt><dd>第三方资讯站，与 Shadowrocket 开发者及 App Store 无隶属或授权关系。</dd>
+        <dt>联系与勘误</dt><dd>本站暂未开通公开联系渠道，开通后会在<a href="/about/">关于页</a>更新。发现资料与官网不一致时，请以官网为准。</dd>
+      </dl>
+      <p>完整说明见<a href="/fangfa/">编辑方法与披露</a>、<a href="/privacy/">隐私政策</a>与<a href="/terms/">服务条款</a>。</p>
       <AuthorCard />
     </div>
   </section>

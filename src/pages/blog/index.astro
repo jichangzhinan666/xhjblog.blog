@@ -7,7 +7,7 @@ const posts = (await getCollection('posts')).sort((a, b) => a.data.order - b.dat
 const cats = Object.entries(CATEGORIES);
 ---
 <Base
-  title="小火箭博客｜Shadowrocket 使用教程、订阅配置与排障文章"
+  title="小火箭文章目录｜Shadowrocket 教程、订阅配置与排障"
   description="小火箭博客文章目录：Shadowrocket 是什么、怎么下载购买、订阅链接怎么导入与更新、配置文件和规则怎么读、节点超时怎么排查，以及选机场时该避开的坑。全部原创，按专题归类。"
   path="/blog/"
   crumbs={[{ name: '博客', href: '/blog/' }]}
@@ -15,7 +15,7 @@ const cats = Object.entries(CATEGORIES);
 >
   <div class="wrap page">
     <header class="page-h">
-      <h1>小火箭博客：从装上到用顺的 {posts.length} 篇文章</h1>
+      <h1>小火箭文章目录：从装上到用顺的 {posts.length} 篇原创文章</h1>
       <p class="lead">每篇只讲清一个问题，按你现在卡在哪一步来选。文章里的界面名称以小火箭当前版本为准；涉及机场的内容只引用资料库字段，不做测速排名。</p>
     </header>
     <div class="filters">

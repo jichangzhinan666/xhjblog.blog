@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import AuthorCard from '../components/AuthorCard.astro';
+import { BRANDS, SOURCE_DATE, SITE } from '../lib/site';
+import { articleLd, faqLd, clean } from '../lib/schema';
+
+const path = '/jiage/';
+const title = '小火箭机场价格对比｜34 家入门月付与年付折合月价';
+const desc = '34 家机场的套餐价格对比：周期套餐入门月付与每月流量、每 GB 成本、年付最低价与折合月价、最高流量档、是否有不限时流量包。全部由资料库字段计算，价格未在结算页复核，以官网为准。';
+const total = BRANDS.length;
+const entries = BRANDS.filter((b) => b.entry);
+const minE = Math.min(...entries.map((b) => b.entry!.monthly));
+const maxE = Math.max(...entries.map((b) => b.entry!.monthly));
+const ym = BRANDS.filter((b) => b.yearlyMin);
+const minY = Math.min(...ym.map((b) => b.yearlyMin!.yearly));
+const maxY = Math.max(...ym.map((b) => b.yearlyMin!.yearly));
+const packs = BRANDS.filter((b) => b.hasUnlimitedPack).length;
+const perGb = (m: number, g: number | null) => (g ? (m / g).toFixed(3) : null);
+const ex = BRANDS.find((b) => b.yearlyMin?.yearly === 99)!;
+
+const faq = [
+  { q: '表里最便宜的套餐可以直接在小火箭里用吗？', a: '不一定。这张表列的是资料库里的最低价，没有区分哪些套餐可以申请小火箭订阅。资料库没有按套餐记录订阅资格，年付小包和流量包尤其要问。下单前请向客服确认你要买的那一档能否开通第三方客户端订阅。' },
+  { q: '年付折合月价低，是不是比月付划算？', a: '单看单价通常更低，但有两点要一起看。一是年付小包每月流量少，资料库里多在 30 到 80 GB；二是一次付清全年，机场的线路和政策在一年里都可能变化。第一次购买建议先月付验证，再考虑年付。' },
+  { q: '每 GB 成本怎么算？', a: '用入门套餐的月付价格除以每月流量。例如 20 元 100 GB，就是每 GB 0.2 元。它适合用来比较流量单价，但前提是你用得完这些流量。用不完的话，总价更低的小套餐反而更省钱。' },
+  { q: '这些价格是现在的实际价格吗？', a: '是资料库在 ' + SOURCE_DATE + ' 的记录，本站没有在各家的结算页逐一复核，也没有计入优惠码折扣。机场调价很常见，实际金额请以官网结算页显示为准。' },
+];
+---
+<Base
+  title={title}
+  description={desc}
+  path={path}
+  ogType="article"
+  crumbs={[{ name: '价格对比', href: path }]}
+  jsonld={clean([articleLd({ path, title, description: desc, published: SITE.updated, modified: SITE.updated, type: 'Article' }), faqLd(faq)])}
+  published={SITE.updated}
+  modified={SITE.updated}
+>
+  <div class="wrap page">
+    <header class="page-h">
+      <h1>小火箭机场价格对比：{total} 家的入门月付与年付折合月价</h1>
+      <p class="lead">把 {total} 家机场的价格放进同一张表。先看月付入门档试错要花多少，再看年付最低档折合到每月是多少，最后看流量够不够。</p>
+      <p class="byline"><span>资料原始日期 {SOURCE_DATE}</span><span>更新 {SITE.updated}</span></p>
+    </header>
+
+    <div class="callout warn">
+      <p><strong>价格说明：</strong>表中是资料库 {SOURCE_DATE} 的历史标价，未在结算页复核，不含优惠码折扣。最低价的套餐不等于能开通小火箭订阅的套餐，资料库没有按套餐记录订阅资格。实付金额与订阅条件以官网和客服答复为准。</p>
+    </div>
+
+    <div class="tiles">
+      <div><b>¥{minE}–{maxE}</b><span>周期套餐入门月付的范围</span></div>
+      <div><b>¥{minY}–{maxY}</b><span>年付最低档的总价范围</span></div>
+      <div><b>{packs}<small> 家</small></b><span>提供不限时流量包</span></div>
+      <div><b>{total}<small> 家</small></b><span>收录价格资料</span></div>
+    </div>
+
+    <h2 id="table">价格总表</h2>
+    <div class="filters" role="group" aria-label="排序">
+      <button type="button" data-s="rank" aria-pressed="true">站长推荐排序</button>
+      <button type="button" data-s="price" aria-pressed="false">入门月付从低到高</button>
+      <button type="button" data-s="ym" aria-pressed="false">年付折合月价从低到高</button>
+      <button type="button" data-s="pg" aria-pressed="false">每 GB 成本从低到高</button>
+      <button type="button" data-s="gb" aria-pressed="false">最高流量从高到低</button>
+    </div>
+    <div class="tbl">
+      <table id="pt">
+        <thead><tr><th>机场</th><th>入门套餐（月付）</th><th>每月流量</th><th>每 GB 成本</th><th>年付最低（实付）</th><th>折合月价</th><th>年付档每月流量</th><th>周期套餐最高流量</th><th>不限时流量包</th><th>付款周期</th></tr></thead>
+        <tbody>
+          {BRANDS.map((b) => (
+            <tr data-rank={b.rank} data-price={b.entry?.monthly ?? 9999} data-ym={b.yearlyMin?.perMonth ?? 9999} data-pg={b.entry?.gbPerMonth ? b.entry.monthly / b.entry.gbPerMonth : 9999} data-gb={b.maxGb ?? 0}>
+              <td><a href={`/jichang/${b.slug}/#plans`}><strong>{b.name}</strong></a></td>
+              <td class="nowrap">{b.entry ? `¥${b.entry.monthly}` : '未收录'}<br /><span class="muted small">{b.entry?.name}</span></td>
+              <td class="nowrap">{b.entry?.gbPerMonth ? `${b.entry.gbPerMonth} GB` : '未收录'}</td>
+              <td class="nowrap">{b.entry && perGb(b.entry.monthly, b.entry.gbPerMonth) ? `¥${perGb(b.entry.monthly, b.entry.gbPerMonth)}` : '—'}</td>
+              <td class="nowrap">{b.yearlyMin ? `¥${b.yearlyMin.yearly}/年` : '未收录'}<br /><span class="muted small">{b.yearlyMin?.name}</span></td>
+              <td class="nowrap">{b.yearlyMin ? `¥${b.yearlyMin.perMonth}/月` : '—'}</td>
+              <td class="nowrap">{b.yearlyMin?.gbPerMonth ? `${b.yearlyMin.gbPerMonth} GB` : '未收录'}</td>
+              <td class="nowrap">{b.maxGb ? `${b.maxGb} GB/月` : '未收录'}</td>
+              <td>{b.hasUnlimitedPack ? '有' : '资料未列'}</td>
+              <td>{b.cycles.join('、') || '未收录'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">入门套餐取周期套餐中月付最低的一档，不含标注“限时”的活动档。年付最低取资料中年付总价最低的一档，折合月价 = 年付总价 ÷ 12。点击机场名称可查看该机场的全部套餐。</p>
+
+    <div class="cols">
+      <article class="prose">
+        <h2 id="read">这张表怎么读</h2>
+        <p><strong>入门月付</strong>决定试错成本。资料库里各家的入门月付在 ¥{minE} 到 ¥{maxE} 之间。第一次买某家机场，这一列是你最该看的，因为你需要先花一个月的钱确认它在小火箭上能用。</p>
+        <p><strong>年付折合月价</strong>看起来最诱人。以{ex.name}为例，年付小包实付 ¥{ex.yearlyMin!.yearly}/年，折合 ¥{ex.yearlyMin!.perMonth}/月，每月 {ex.yearlyMin!.gbPerMonth} GB。它便宜的原因有两个：流量少，而且要一次付清一年。</p>
+        <p><strong>每 GB 成本</strong>适合用量大的人。入门套餐流量给得多的机场，这一列会更低。但如果你一个月只用三四十 GB，单价再低也用不完。</p>
+        <p><strong>最高流量</strong>和<strong>不限时流量包</strong>是给两头的用户看的：前者适合每月上百 GB 的重度使用，后者适合用得很少、不想按月付费的人。</p>
+
+        <h2 id="two">两个不能混在一起的价格</h2>
+        <p>这张表里的“最低价”，是资料库记录的最低标价。而你真正需要知道的是“能在小火箭里用的最低价”。两者可能不是同一档。</p>
+        <p>原因在于，这些机场默认让用户使用官方客户端，订阅链接要另外向客服申请。资料库没有记录每一档套餐是否都能申请订阅。所以本站在品牌卡片上把两者分开显示，后者统一写“下单前向客服确认”，不会把最低价直接宣传成小火箭可用的价格。各家的订阅提供方式见<a href="/jianrong/">订阅兼容性数据库</a>。</p>
+
+        <h2 id="pick">按用量选，而不是按价格选</h2>
+        <div class="tbl"><table>
+          <thead><tr><th>每月大致用量</th><th>典型使用方式</th><th>可以看的套餐类型</th></tr></thead>
+          <tbody>
+            <tr><td>几十 GB 以内</td><td>查资料、AI 工具、社交媒体，偶尔看视频</td><td>年付小包，或不限时流量包</td></tr>
+            <tr><td>一百多 GB</td><td>每天看一两小时高清视频</td><td>周期套餐的入门档</td></tr>
+            <tr><td>几百 GB 以上</td><td>多人共用、长时间高清视频、大文件</td><td>周期套餐的中高档，见<a href="/daliuliang-jichang/">大流量机场</a></td></tr>
+          </tbody>
+        </table></div>
+        <p>不知道自己用多少，就先买一个月入门档，月底在小火箭的订阅信息里看已用流量，或者用<a href="/gongju/liuliang/">订阅流量信息解读</a>换算。预算优先的读者可以直接看<a href="/pianyi-jichang/">便宜小火箭机场</a>的整理，套餐类型的详细区别见<a href="/blog/xufei-he-liuliang/">续费、流量与倍率</a>。</p>
+
+        <Faq items={faq} />
+        <AuthorCard />
+      </article>
+      <aside>
+        <div class="toc">
+          <p>本页目录</p>
+          <ol>
+            <li><a href="#table">价格总表</a></li>
+            <li><a href="#read">怎么读</a></li>
+            <li><a href="#two">两个价格</a></li>
+            <li><a href="#pick">按用量选</a></li>
+          </ol>
+        </div>
+        <div class="side-box">
+          <p><strong>相关页面</strong></p>
+          <ul>
+            <li><a href="/jichang/">小火箭机场品牌库</a></li>
+            <li><a href="/pianyi-jichang/">便宜小火箭机场</a></li>
+            <li><a href="/daliuliang-jichang/">大流量机场</a></li>
+            <li><a href="/jianrong/">订阅兼容性数据库</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var tb = document.querySelector('#pt tbody'), rows = [].slice.call(tb.rows);
+      document.querySelector('.filters').addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return; var k = b.dataset.s, dir = k === 'gb' ? -1 : 1;
+        rows.slice().sort(function (x, y) { return dir * (x.dataset[k] - y.dataset[k]) || x.dataset.rank - y.dataset.rank; }).forEach(function (r) { tb.appendChild(r); });
+        document.querySelectorAll('.filters button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      });
+    })();
+  </script>
+</Base>

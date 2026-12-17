@@ -2,9 +2,9 @@ import data from '../data/brands.json';
 
 export const SITE = {
   url: 'https://xhjblog.blog',
-  name: '小火箭机场',
+  name: '小火箭博客',
   nameEn: 'xhjblog',
-  tagline: 'Shadowrocket 机场手册',
+  tagline: 'Shadowrocket Blog',
   author: '孟子南',
   built: '2026-12-16',
   updated: '2026-12-17',
@@ -14,13 +14,14 @@ export const SITE = {
 };
 
 export const NAV = [
-  { href: '/jichang/', label: '机场档案' },
-  { href: '/ceshi/', label: '测速记录' },
-  { href: '/xieyi/', label: '协议手册' },
-  { href: '/guzhang/', label: '排障索引' },
-  { href: '/gongju/', label: '本地工具' },
+  { href: '/jichang/', label: '机场推荐' },
+  { href: '/jianrong/', label: '订阅兼容性' },
+  { href: '/jiage/', label: '价格' },
+  { href: '/ceshi/', label: '测速' },
+  { href: '/xiaohuojian-jiaocheng/', label: '教程' },
+  { href: '/xieyi/', label: '协议' },
+  { href: '/guzhang/', label: '排障' },
   { href: '/blog/', label: '博客' },
-  { href: '/about/', label: '关于' },
 ];
 
 export const CATEGORIES: Record<string, { name: string; desc: string }> = {
@@ -28,6 +29,7 @@ export const CATEGORIES: Record<string, { name: string; desc: string }> = {
   dingyue: { name: '订阅与配置', desc: '订阅链接怎么导入和更新，配置文件、规则与全局路由怎么读。' },
   paizhang: { name: '故障排查', desc: '按症状定位：节点超时、连接成功却打不开网页、订阅更新失败。' },
   xuangou: { name: '机场选购', desc: '以小火箭用户的视角看机场：订阅、协议、流量与续费。' },
+  xianlu: { name: '线路与性能', desc: 'IEPL、IPLC、中转这些线路名词是什么意思，延迟怎么测，网速慢和耗电从哪里查。' },
   anquan: { name: '安全与避坑', desc: '假官网、共享账号、免费订阅与订阅转换背后的风险。' },
 };
 
@@ -81,6 +83,24 @@ export function subShort(b: Brand): string {
   if (/联系客服/.test(s)) return '购买后联系客服开通';
   return s || '未收录';
 }
+
+// Shadowrocket 订阅兼容性分级。分级只依据资料库字段与站长确认，本站没有做过实际导入测试。
+export type CompatLevel = 'A' | 'B' | 'C' | 'D' | 'E';
+export const COMPAT: Record<CompatLevel, { label: string; short: string; desc: string }> = {
+  A: { label: 'A · 可直接导入', short: '可直接导入', desc: '用户中心直接提供订阅链接或一键导入入口，购买后无需另行申请。' },
+  B: { label: 'B · 需联系客服', short: '需联系客服', desc: '品牌资料写明支持导入小火箭等第三方客户端，但订阅链接需购买后联系客服开通或索取。' },
+  C: { label: 'C · 仅指定套餐', short: '仅指定套餐', desc: '只有满足条件的套餐可以申请订阅，例如限定付款周期或金额。' },
+  D: { label: 'D · 仅专属客户端', short: '仅专属客户端', desc: '只能使用品牌自己的客户端，不提供可用于小火箭的订阅。' },
+  E: { label: 'E · 待核实', short: '待核实', desc: '资料缺失或不同来源说法冲突，暂时无法归类。' },
+};
+export const compatCount = (l: CompatLevel) => BRANDS.filter((b) => b.compat.level === l).length;
+
+// 筛选用的分类：全部由资料库字段计算，阈值写在这里并在页面上公开。
+export const CHEAP_MAX = 20;      // “便宜”：周期套餐最低月付不高于 20 元
+export const BIG_MIN = 1000;      // “大流量”：周期套餐最高档每月不少于 1000 GB
+export const isCheap = (b: Brand) => b.entry != null && b.entry.monthly <= CHEAP_MAX;
+export const isBig = (b: Brand) => (b.maxGb ?? 0) >= BIG_MIN;
+export const initial = (b: Brand) => (/^[A-Za-z]/.test(b.name) ? b.name.slice(0, 2).toUpperCase() : b.name.slice(0, 1));
 
 export const hasIOS = (b: Brand) => b.systems.some((s) => /iOS/i.test(s));
 export const yuan = (n: number | null | undefined) => (n == null ? '未收录' : `¥${n}`);

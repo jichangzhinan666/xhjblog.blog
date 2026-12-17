@@ -41,7 +41,7 @@ const cur = (href: string) => (path === href || (href !== '/' && path.startsWith
 <link rel="canonical" href={canonical}>
 {noindex ? <meta name="robots" content="noindex, follow"> : <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">}
 <meta name="author" content={SITE.author}>
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#071a3d">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content={SITE.name}>
 <meta property="og:type" content={ogType}>
@@ -84,32 +84,41 @@ const cur = (href: string) => (path === href || (href !== '/' && path.startsWith
   <div class="wrap ft-grid">
     <div>
       <p class="ft-brand">{SITE.name} · {SITE.nameEn}.blog</p>
-      <p>一份写给 iPhone、iPad 用户的 Shadowrocket（小火箭）机场手册：订阅怎么拿、协议怎么读、出了问题从哪查。</p>
+      <p>小火箭机场推荐、Shadowrocket 订阅选购与苹果设备客户端知识：订阅怎么拿、协议怎么读、出了问题从哪查。</p>
       <p class="ft-small">本站不是 Shadowrocket 官方网站，不提供 App 安装包、共享账号或任何节点。品牌资料来自站长整理的资料库（原始日期 {'2026-12-09'}），价格、优惠与政策以各品牌官网结算页为准。</p>
     </div>
     <div>
-      <p class="ft-h">手册</p>
+      <p class="ft-h">机场与订阅</p>
       <ul>
-        <li><a href="/jichang/">34 家机场适配档案</a></li>
-        <li><a href="/ceshi/">机场测速记录</a></li>
-        <li><a href="/xieyi/">小火箭协议手册</a></li>
-        <li><a href="/guzhang/">故障症状索引</a></li>
-        <li><a href="/gongju/">本地小工具</a></li>
+        <li><a href="/jichang/">小火箭机场品牌库</a></li>
+        <li><a href="/jianrong/">订阅兼容性数据库</a></li>
+        <li><a href="/jiage/">机场套餐价格对比</a></li>
+        <li><a href="/ceshi/">站长测速记录</a></li>
+        <li><a href="/pianyi-jichang/">便宜小火箭机场</a></li>
+        <li><a href="/zhuanxian-jichang/">小火箭专线机场</a></li>
+        <li><a href="/daliuliang-jichang/">小火箭大流量机场</a></li>
+        <li><a href="/wending-jichang/">稳定机场怎么判断</a></li>
       </ul>
     </div>
     <div>
-      <p class="ft-h">博客专题</p>
+      <p class="ft-h">小火箭知识</p>
       <ul>
-        <li><a href="/zhuanti/rumen/">入门与获取</a></li>
-        <li><a href="/zhuanti/dingyue/">订阅与配置</a></li>
-        <li><a href="/zhuanti/paizhang/">故障排查</a></li>
-        <li><a href="/zhuanti/xuangou/">机场选购</a></li>
-        <li><a href="/zhuanti/anquan/">安全与避坑</a></li>
+        <li><a href="/xiaohuojian-vpn/">小火箭 VPN</a></li>
+        <li><a href="/xiaohuojian-tizi/">小火箭梯子</a></li>
+        <li><a href="/shadowrocket-dingyue/">Shadowrocket 订阅推荐</a></li>
+        <li><a href="/xiaohuojian-jiedian/">小火箭节点推荐</a></li>
+        <li><a href="/shadowrocket-xiazai/">Shadowrocket 下载</a></li>
+        <li><a href="/iphone-xiaohuojian/">苹果手机小火箭</a></li>
+        <li><a href="/xiaohuojian-jiaocheng/">小火箭使用教程</a></li>
+        <li><a href="/xieyi/">协议手册</a></li>
+        <li><a href="/guzhang/">故障排查</a></li>
+        <li><a href="/gongju/">本地小工具</a></li>
       </ul>
     </div>
     <div>
       <p class="ft-h">本站</p>
       <ul>
+        <li><a href="/blog/">全部文章</a></li>
         <li><a href="/about/">关于作者</a></li>
         <li><a href="/fangfa/">编辑方法与披露</a></li>
         <li><a href="/privacy/">隐私政策</a></li>
