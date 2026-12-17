@@ -153,7 +153,7 @@ const symptoms = [
                 <td class="mono">{b.featured ? rankLabel(b) : <span class="muted">收录</span>}</td>
                 <td><a href={`/jichang/${b.slug}/`}><strong>{b.name}</strong></a></td>
                 <td><span class={`tag tag-c${b.compat.level}`}>{COMPAT[b.compat.level as CompatLevel].short}</span></td>
-                <td>{b.protocols.length ? b.protocols.map((p) => <><a class="tag tag-p" href={`/xieyi/${PROTO_SLUG[p]}/`}>{p}</a>{' '}</>) : <span class="tag tag-n">未收录</span>}</td>
+                <td>{b.protocols.length ? b.protocols.map((p) => <><a class="tag tag-p" href={`/xieyi/${PROTO_SLUG[p]}/`}>{p}</a>{' '}</>) : <span class="tag tag-n">待更新</span>}</td>
                 <td>{subShort(b)}</td>
                 <td class="nowrap">{b.entry ? `¥${b.entry.monthly} · ${b.entry.gbPerMonth} GB` : '未收录'}</td>
                 <td class="nowrap">{b.yearlyMin ? `¥${b.yearlyMin.perMonth}/月` : '—'}</td>
